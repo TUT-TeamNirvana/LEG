@@ -19,8 +19,8 @@ static uint8_t blending;
 #define RL_TWO_PI_RAD 6.28318530718f
 
 /* Policy joint order:
- *   [0] left_crank  (OB) -> Joint_Left_Ahead  (0x003), snapshot idx 0
- *   [1] left_thigh  (OE) -> Joint_Left_Back   (0x004), snapshot idx 1
+ *   [0] left_crank  (OB) -> Joint_Left_Back   (0x004), snapshot idx 1
+ *   [1] left_thigh  (OE) -> Joint_Left_Ahead  (0x003), snapshot idx 0
  *   [2] right_crank (OB) -> Joint_Right_Back  (0x001), snapshot idx 3
  *   [3] right_thigh (OE) -> Joint_Right_Ahead (0x002), snapshot idx 2
  *
@@ -30,9 +30,9 @@ static uint8_t blending;
  *   torque_sign[i] = p_i * joint_sign[i], where p_i = +1 for standard DM-J8009P
  *   (positive torque increases raw Position). Verify p_i on bench before closed-loop!
  * Wheel sign maps LR motor axes (left forward -, right forward +) to policy axis (both +). */
-const uint8_t g_rl_snapshot_joint_idx[4] = { 0U, 1U, 3U, 2U };
+const uint8_t g_rl_snapshot_joint_idx[4] = { 1U, 0U, 3U, 2U };
 const float g_rl_joint_sign[4]           = { +1.0f, +1.0f, -1.0f, -1.0f };
-const float g_rl_joint_offset[4]         = { +1.482224f, +0.433166f, -0.453002f, +1.701571f };
+const float g_rl_joint_offset[4]         = { -3.0382623672f, +0.6765470505f, +0.5976801734f, -3.9938583374f };
 const float g_rl_joint_torque_sign[4]    = { +1.0f, +1.0f, -1.0f, -1.0f };
 const float g_rl_wheel_sign[2]           = { -1.0f, +1.0f };
 
@@ -204,17 +204,17 @@ void chassis_rl_controller_step(chassis_move_t *move)
 
     uint32_t now = (uint32_t)xTaskGetTickCount();
 
-    /* Policy order: [0]=L_crank(0x003), [1]=L_thigh(0x004),
+    /* Policy order: [0]=L_crank(0x004), [1]=L_thigh(0x003),
      *               [2]=R_crank(0x001), [3]=R_thigh(0x002). */
     const float q_raw[4] = {
-        move->Joint_Left_Ahead.chassis_motor_measure->Position,
         move->Joint_Left_Back.chassis_motor_measure->Position,
+        move->Joint_Left_Ahead.chassis_motor_measure->Position,
         move->Joint_Right_Back.chassis_motor_measure->Position,
         move->Joint_Right_Ahead.chassis_motor_measure->Position,
     };
     const float dq_raw[4] = {
-        move->Joint_Left_Ahead.chassis_motor_measure->Speed,
         move->Joint_Left_Back.chassis_motor_measure->Speed,
+        move->Joint_Left_Ahead.chassis_motor_measure->Speed,
         move->Joint_Right_Back.chassis_motor_measure->Speed,
         move->Joint_Right_Ahead.chassis_motor_measure->Speed,
     };
@@ -382,8 +382,8 @@ void chassis_rl_controller_step(chassis_move_t *move)
                     return;
                 }
             }
-            move->Joint_Left_Ahead.set_Tp  = rec_tau[0];
-            move->Joint_Left_Back.set_Tp   = rec_tau[1];
+            move->Joint_Left_Back.set_Tp   = rec_tau[0];
+            move->Joint_Left_Ahead.set_Tp  = rec_tau[1];
             move->Joint_Right_Back.set_Tp  = rec_tau[2];
             move->Joint_Right_Ahead.set_Tp = rec_tau[3];
             move->Wheel_Left.Tp            = 0.0f;
@@ -498,8 +498,8 @@ void chassis_rl_controller_step(chassis_move_t *move)
         ++g_chassis_rl_ctrl.boost_ticks;
         g_chassis_rl_ctrl.last_boost_nm = ramp * assist;
     }
-    move->Joint_Left_Ahead.set_Tp  = tau_cmd[0];
-    move->Joint_Left_Back.set_Tp   = tau_cmd[1];
+    move->Joint_Left_Back.set_Tp   = tau_cmd[0];
+    move->Joint_Left_Ahead.set_Tp  = tau_cmd[1];
     move->Joint_Right_Back.set_Tp  = tau_cmd[2];
     move->Joint_Right_Ahead.set_Tp = tau_cmd[3];
     move->Wheel_Left.Tp            = tau_w_cmd[0];

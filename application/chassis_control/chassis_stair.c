@@ -209,8 +209,8 @@ stair_output_t chassis_stair_prepare(chassis_move_t *m,const TwoBoardControlGimb
             last.owner!=CHASSIS_OWNER_RL || last.source!=CHASSIS_INPUT_CAN ||
             (uint32_t)(xTaskGetTickCount()-last.tick)>CHASSIS_OUTPUT_MAX_AGE_TICKS)
             return STAIR_PASS;
-        st.tau[0]=clip(last.joint[3],MAX_TAU_NM);
-        st.tau[1]=clip(last.joint[2],MAX_TAU_NM);
+        st.tau[0]=clip(last.joint[2],MAX_TAU_NM);
+        st.tau[1]=clip(last.joint[3],MAX_TAU_NM);
         st.tau[2]=clip(last.joint[1],MAX_TAU_NM);
         st.tau[3]=clip(last.joint[0],MAX_TAU_NM);
         g_stair.length_ref=len;
@@ -306,7 +306,7 @@ stair_output_t chassis_stair_prepare(chassis_move_t *m,const TwoBoardControlGimb
 void chassis_stair_apply(chassis_move_t *m)
 {
     Leg_state_t *legs[2]={&m->Left_Leg,&m->Right_Leg};
-    joint_motor_t *motors[4]={&m->Joint_Left_Back,&m->Joint_Left_Ahead,
+    joint_motor_t *motors[4]={&m->Joint_Left_Ahead,&m->Joint_Left_Back,
                               &m->Joint_Right_Ahead,&m->Joint_Right_Back};
     float target[4],next[4];
     if (!CHASSIS_STAIR_DRIVE_ENABLE || st.stage<STAIR_CONTACT || st.stage>STAIR_LAND) return;
@@ -316,12 +316,12 @@ void chassis_stair_apply(chassis_move_t *m)
         leg->leg_phi0_set=-HALF_PI_F+sign*(g_stair.pitch_down-g_stair.angle_ref);
         leg->leg_L_set=g_stair.length_ref;
         leg->inverse_status=rm26_leg_inverse(&leg->model,leg->leg_L_set,leg->leg_phi0_set,
-            i ? leg->hip_q2 : leg->hip_q1,i ? leg->hip_q1 : leg->hip_q2,
+            leg->hip_q2,leg->hip_q1,
             target+2*i,target+2*i+1);
         leg->inverse_valid=leg->inverse_status==RM26_LEG_OK;
         if (!leg->inverse_valid) {fail(STAIR_INVERSE);return;}
-        leg->hip_q1_set=target[i ? 3 : 0];
-        leg->hip_q2_set=target[i ? 2 : 1];
+        leg->hip_q1_set=target[2*i+1];
+        leg->hip_q2_set=target[2*i];
     }
     float slew=(st.last-st.output_ms)*MAX_RATE_NM_MS;
     st.output_ms=st.last;

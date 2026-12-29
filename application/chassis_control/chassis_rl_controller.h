@@ -102,8 +102,8 @@
 
 /* Shared observation/control joint and wheel mappings.
  * Policy joint order:
- *   [0] = left_front1  (left_crank  / OB) -> Joint_Left_Ahead  (0x003), snapshot idx 0
- *   [1] = left_rear1   (left_thigh  / OE) -> Joint_Left_Back   (0x004), snapshot idx 1
+ *   [0] = left_front1  (left_crank  / OB) -> Joint_Left_Back   (0x004), snapshot idx 1
+ *   [1] = left_rear1   (left_thigh  / OE) -> Joint_Left_Ahead  (0x003), snapshot idx 0
  *   [2] = right_front1 (right_crank / OB) -> Joint_Right_Back  (0x001), snapshot idx 3
  *   [3] = right_rear1  (right_thigh / OE) -> Joint_Right_Ahead (0x002), snapshot idx 2
  * Policy wheel order:

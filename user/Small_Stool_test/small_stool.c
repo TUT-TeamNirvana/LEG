@@ -49,8 +49,8 @@ void small_stool_update(void)
         ((s.mode == CHASSIS_FOOT_HOLD && chassis_input_current() == CHASSIS_INPUT_HOLD) ||
          (s.mode == CHASSIS_HEIGHT_TEST && chassis_input_current() == CHASSIS_INPUT_HEIGHT))) {
         float l[2] = {0}, r[2] = {0};
-        /* Snapshot order LF, LB, RF, RB. Model order left LB/LF, right RF/RB. */
-        float lq[] = {s.q[1], s.q[0]}, ldq[] = {s.dq[1], s.dq[0]};
+        /* Snapshot order LF, LB, RF, RB. Model order left LF/LB, right RF/RB. */
+        float lq[] = {s.q[0], s.q[1]}, ldq[] = {s.dq[0], s.dq[1]};
         int right_ok = s.right_model_valid &&
             leg_hold(&right, s.height_command, -1.570796327f, &s.q[2], &s.dq[2], r);
         int left_ok = s.left_model_valid &&
@@ -59,7 +59,7 @@ void small_stool_update(void)
         if (!left_ok) l[0] = l[1] = 0.0f;
         if ((s.mode == CHASSIS_FOOT_HOLD && (right_ok || left_ok)) ||
             (s.mode == CHASSIS_HEIGHT_TEST && right_ok && left_ok)) {
-            out = (hold_output_t){s.tick, {r[1], r[0], l[1], l[0]}, 1U, s.mode};
+            out = (hold_output_t){s.tick, {r[1], r[0], l[0], l[1]}, 1U, s.mode};
         }
     }
     taskENTER_CRITICAL();
@@ -211,6 +211,6 @@ void small_stool_balance(chassis_move_t *m)
     }
     m->Joint_Right_Back.set_Tp = r[1];
     m->Joint_Right_Ahead.set_Tp = r[0];
-    m->Joint_Left_Ahead.set_Tp = l[1];
-    m->Joint_Left_Back.set_Tp = l[0];
+    m->Joint_Left_Ahead.set_Tp = l[0];
+    m->Joint_Left_Back.set_Tp = l[1];
 }

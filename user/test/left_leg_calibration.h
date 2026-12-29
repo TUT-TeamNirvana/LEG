@@ -5,8 +5,8 @@
 
 typedef struct {
     uint32_t timestamp_ms;
-    float raw_ahead_rad;   /* CAN 0x003, model OB/q2 */
-    float raw_back_rad;    /* CAN 0x004, model OE/q1 */
+    float raw_ahead_rad;   /* CAN 0x003, model OE/q1 */
+    float raw_back_rad;    /* CAN 0x004, model OB/q2 */
     float speed_ahead_rad_s;
     float speed_back_rad_s;
     float reference_ahead_rad;

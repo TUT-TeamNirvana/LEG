@@ -62,12 +62,12 @@ void left_leg_calibration_init(void)
 
     left_ahead = get_joint_left_ahead_measure_point();
     left_back = get_joint_left_back_measure_point();
-    left_leg_calibration.reference_ahead_rad = -1.482224f;
-    left_leg_calibration.reference_back_rad = -0.433166f;
-    left_leg_calibration.offset_ahead_rad = q2.offset_rad;
-    left_leg_calibration.offset_back_rad = q1.offset_rad;
-    left_leg_calibration.direction_ahead = (int8_t)q2.direction;
-    left_leg_calibration.direction_back = (int8_t)q1.direction;
+    left_leg_calibration.reference_ahead_rad = -0.6765470505f;
+    left_leg_calibration.reference_back_rad = 3.0382623672f;
+    left_leg_calibration.offset_ahead_rad = q1.offset_rad;
+    left_leg_calibration.offset_back_rad = q2.offset_rad;
+    left_leg_calibration.direction_ahead = (int8_t)q1.direction;
+    left_leg_calibration.direction_back = (int8_t)q2.direction;
     /* Observation-only copies: do not enable formal control or claim that
      * either CAN torque sign has been validated. */
     q1.torque_command_sign = 1.0f;
@@ -103,8 +103,8 @@ void left_leg_calibration_step(void)
     left_leg_calibration.model_status = RM26_LEG_ERR_UNCONFIGURED;
     if (left_online() && left_leg_calibration.reference_captured) {
         left_leg_calibration.model_status = rm26_leg_solve(&observation_model,
-            left_back->Position, left_ahead->Position,
-            left_back->Speed, left_ahead->Speed,
+            left_ahead->Position, left_back->Position,
+            left_ahead->Speed, left_back->Speed,
             &pose, &d_length, &d_theta);
         if (left_leg_calibration.model_status == RM26_LEG_OK) {
             left_leg_calibration.wheel_x_m = pose.wheel_x;
