@@ -1,5 +1,6 @@
 #include "chassis_rl_shadow.h"
 #include "chassis_rl_controller.h"
+#include "chassis_input.h"
 #include "chassis_zero_speed.h"
 #include "chassis_motor_output.h"
 #include "chassis_control.h"
@@ -53,7 +54,7 @@ void chassis_rl_jump_reset(void)
 /* Edge-trigger one C2R6_1600 ballistic jump (default peak 0.72 m) with mandatory pre-jump crouch. */
 void chassis_rl_jump_trigger(float peak_height_m)
 {
-    if (g_rl_jump.stage != RL_JUMP_STAGE_IDLE) {
+    if (!CHASSIS_JUMP_ENABLE || g_rl_jump.stage != RL_JUMP_STAGE_IDLE) {
         return;
     }
     const float g = 9.81f;

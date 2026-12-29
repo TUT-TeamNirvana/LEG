@@ -1,4 +1,5 @@
 #include "chassis_control.h"
+#include "chassis_input.h"
 #include "Small_Stool_test/small_stool.h"
 #include "chassis_lqr_controller.h"
 #include "chassis_rl_controller.h"
@@ -976,12 +977,13 @@ static void chassis_jump_set(void)
 static void chassis_get_F(void)
 {
 	//跳的时候有新的F和腿长PID不一样，所以有个选择
-	if(chassis_move.JumpFlag==1)
+	if(CHASSIS_JUMP_ENABLE && chassis_move.JumpFlag==1)
 	{
 		chassis_jump_set();
 	}
 	else
 	{
+		if (!CHASSIS_JUMP_ENABLE) chassis_move.JumpFlag=0;
 		chassis_move.JumpFlyFlag=0;
 		chassis_move.JumpF=0;
 		chassis_move.chassis_jump_stage=SQUAT_DOWN;

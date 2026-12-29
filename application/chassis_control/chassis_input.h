@@ -3,6 +3,11 @@
 #include "CAN_receive.h"
 #include "remote_control.h"
 
+/* Set to 1 to restore both RL and legacy jump requests. */
+#ifndef CHASSIS_JUMP_ENABLE
+#define CHASSIS_JUMP_ENABLE 0
+#endif
+
 typedef enum {
     CHASSIS_INPUT_OFF, CHASSIS_INPUT_LOCAL, CHASSIS_INPUT_HOLD, CHASSIS_INPUT_CAN,
     CHASSIS_INPUT_HEIGHT, CHASSIS_INPUT_RL_SPIN

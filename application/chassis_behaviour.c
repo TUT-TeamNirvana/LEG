@@ -82,7 +82,7 @@ void chassis_behaviour_mode_set(chassis_move_t *chassis_move)
 	else if((TwoBoardControlGimbal.mode)==9)
 	{
 		chassis_move->chassis_mode = CHASSIS_FOLLOW_GIMBAL;
-		chassis_move->JumpFlag=1;//通过flag控制控制跳跃、mode==9也只是间接控制flag
+		chassis_move->JumpFlag=CHASSIS_JUMP_ENABLE ? 1U : 0U;
 	}
 	else if((TwoBoardControlGimbal.mode)==7)
 	{

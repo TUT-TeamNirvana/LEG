@@ -65,8 +65,8 @@ void chassis_input_local_received(const RC_ctrl_t *rc)
         float prev_h = rl_height_m;
         float h = prev_h + rc_stick_command(stick) * RL_HEIGHT_SPEED_M_S * (0.001f * dt);
         rl_height_m = h < RL_HEIGHT_MIN_M ? RL_HEIGHT_MIN_M : h > RL_HEIGHT_MAX_M ? RL_HEIGHT_MAX_M : h;
-        if (spin) {
-            /* A fast height change in spin mode must never request a jump. */
+        if (!CHASSIS_JUMP_ENABLE || spin) {
+            /* Keep height adjustment active while jump requests are disabled. */
             rl_jump_armed = rl_jump_pushing = 0U;
         } else if (stick <= RL_JUMP_ARM_THRESH) {
             rl_jump_armed = 1U;
