@@ -224,6 +224,7 @@ int main(void) {
 
     /* Wheel static friction feedforward: deadband, sign(w_des), and Amp->Nm conversion. */
     {
+#if RL_WHEEL_STATIC_FF_ENABLE
         float expected_nm = RL_WHEEL_STATIC_CURRENT_A * RL_WHEEL_STATIC_FF_RATIO *
                             (16384.0f / 20.0f) * LR_WHEEL_NM_PER_COUNT;
         assert(wheel_static_friction_ff_nm(0.0f) == 0.0f);
@@ -234,6 +235,10 @@ int main(void) {
         assert(fabsf(wheel_static_friction_ff_nm(-0.20f) + expected_nm) < 1e-6f);
         assert(fabsf(expected_nm * LR_WHEEL_CURRENT_PER_NM -
                      (RL_WHEEL_STATIC_CURRENT_A * RL_WHEEL_STATIC_FF_RATIO * 16384.0f / 20.0f)) < 1e-3f);
+#else
+        assert(wheel_static_friction_ff_nm(0.20f) == 0.0f);
+        assert(wheel_static_friction_ff_nm(-0.20f) == 0.0f);
+#endif
     }
 }
 """)

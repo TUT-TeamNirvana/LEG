@@ -11,7 +11,7 @@
 #define CHASSIS_RL_CONTROL_ENABLE 1
 #endif
 
-/* R14_3150 observation and action contracts in modol/wheel_leg_ai_delivery_R14_3150/02_interface. */
+/* C2R6_1600 observation and action contracts in modol/wheel_leg_ai_delivery_C2R6_1600/02_interface. */
 #define RL_LOCAL_MAX_VX_M_S        3.5f
 #define RL_REST_ANGLE_RAD          (-0.32033f)
 #define RL_LEG_ACTION_SCALE        0.5f
@@ -20,11 +20,20 @@
 #define RL_WHEEL_ACTION_SCALE      10.0f
 #define RL_WHEEL_MAX_VEL_RADS      150.0f
 
-/* R14_3150 ballistic jump parameters: standard 0.56 m (~0.498 s), high 0.64 m (~0.551 s), range [0.42, 0.72] m. */
+/* C2R6_1600 ballistic jump parameters: standard 0.56 m (~0.498 s), high 0.64 m (~0.551 s), peak 0.72 m, range [0.42, 0.72] m. */
 #define RL_JUMP_CROUCH_HEIGHT_M    0.20f
-#define RL_JUMP_CROUCH_DURATION_S  0.18f
-#define RL_JUMP_PEAK_M             0.56f
+#define RL_JUMP_CROUCH_DURATION_S  0.20f
+#define RL_JUMP_PEAK_M             0.72f
 #define RL_JUMP_COOLDOWN_MS        1000U
+
+/* Early touchdown exit during RL_JUMP_STAGE_LAUNCH using gravity-subtracted body Z accel (s->imu.az).
+ * Free-fall has az ~ -9.81 m/s^2 (< -4.5); touchdown spikes upward (> +3.5) or settles near 0 (> -1.5). */
+#define RL_JUMP_LAND_ARM_TIME_S        0.20f
+#define RL_JUMP_LAND_ARM_AZ            (-4.5f)
+#define RL_JUMP_LAND_MIN_TIME_S        0.28f
+#define RL_JUMP_LAND_IMPACT_AZ         3.5f
+#define RL_JUMP_LAND_SETTLE_AZ         (-1.5f)
+#define RL_JUMP_LAND_SETTLE_TICKS      2U
 
 /* 1 = enable software torque clamps; 0 = disable software torque clamps
  * (only CAN/ESC protocol limits +/-54 Nm and +/-16384 apply). */
@@ -37,8 +46,8 @@
 #define RL_TILT_PROTECT_ENABLE     0
 #endif
 
-/* Deployed joint PD gains. R14_3150 simulation reference: Kp=60, Kd=2. */
-#define RL_JOINT_KP                50.0f
+/* Deployed joint PD gains. C2R6_1600 simulation reference: Kp=60, Kd=2. */
+#define RL_JOINT_KP                60.0f
 #define RL_JOINT_KD                2.0f
 #define RL_JOINT_MAX_TORQUE_NM     40.0f
 #define RL_JOINT_SAFE_MIN_RAD      (-1.50f)
@@ -60,7 +69,7 @@
  * Measure minimum breakaway current I_static on the robot, then compensate
  * 60%~75% of I_static (never >= 100% to avoid high-frequency limit cycles). */
 #ifndef RL_WHEEL_STATIC_FF_ENABLE
-#define RL_WHEEL_STATIC_FF_ENABLE       1
+#define RL_WHEEL_STATIC_FF_ENABLE       0
 #endif
 #ifndef RL_WHEEL_STATIC_CURRENT_A
 #define RL_WHEEL_STATIC_CURRENT_A       0.40f
@@ -70,6 +79,9 @@
 #endif
 #ifndef RL_WHEEL_STATIC_DEADBAND_RADS
 #define RL_WHEEL_STATIC_DEADBAND_RADS   0.15f
+#endif
+#ifndef RL_ZERO_SPEED_TRIM_ENABLE
+#define RL_ZERO_SPEED_TRIM_ENABLE       0
 #endif
 #define RL_RAMP_MS                 500U
 #define RL_SPIN_REVERSE_RAD_S      1.0f

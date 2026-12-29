@@ -118,8 +118,8 @@ void HAL_FDCAN_RxFifo0Callback(FDCAN_HandleTypeDef *hfdcan, uint32_t RxFifo0ITs)
 		case 0x082: //来自云台板的消息控制底盘
 		{
 			if (hfdcan != &hfdcan3) return;
-			gimbal_can_input.chassis_power_limit=rx_data[0]>>8|rx_data[1];
-			gimbal_can_input.buffer_energy_chassis=rx_data[2]>>8|rx_data[3];
+			gimbal_can_input.chassis_power_limit=((uint16_t)rx_data[0]<<8)|rx_data[1];
+			gimbal_can_input.buffer_energy_chassis=((uint16_t)rx_data[2]<<8)|rx_data[3];
 			gimbal_can_input.LeftLengthSet=(((int8_t)rx_data[4])*0.01f);
 			gimbal_can_input.LeftPhi0Set=(((int8_t)rx_data[5])*0.1f);
 			gimbal_can_input.RightLengthSet=(((int8_t)rx_data[6])*0.01f);

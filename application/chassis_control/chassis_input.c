@@ -9,7 +9,7 @@
 #define HEIGHT_MAX_FRAME_MS 30U
 
 #define RL_HEIGHT_MIN_M  0.20f
-#define RL_HEIGHT_MAX_M  0.37f
+#define RL_HEIGHT_MAX_M  0.402f
 #define RL_HEIGHT_SPEED_M_S 1.0f  /* LOCAL and RL spin height command rate */
 /* CH0 right is positive. Policy positive yaw turns left. */
 #define SPIN_DIRECTION_THRESHOLD 330

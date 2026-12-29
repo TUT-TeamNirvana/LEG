@@ -32,6 +32,8 @@ typedef struct {
     float elapsed_s;
     float duration_s;
     float peak_height_m;
+    uint8_t airborne_seen;
+    uint8_t land_ticks;
 } rl_jump_ctrl_t;
 
 static rl_jump_ctrl_t g_rl_jump;
@@ -44,9 +46,11 @@ void chassis_rl_jump_reset(void)
     g_rl_jump.elapsed_s = 0.0f;
     g_rl_jump.duration_s = 0.0f;
     g_rl_jump.peak_height_m = 0.0f;
+    g_rl_jump.airborne_seen = 0U;
+    g_rl_jump.land_ticks = 0U;
 }
 
-/* Edge-trigger one R14_3150 ballistic jump (standard 0.56 m, high 0.64 m) with pre-jump crouch. */
+/* Edge-trigger one C2R6_1600 ballistic jump (default peak 0.72 m) with mandatory pre-jump crouch. */
 void chassis_rl_jump_trigger(float peak_height_m)
 {
     if (g_rl_jump.stage != RL_JUMP_STAGE_IDLE) {
@@ -76,6 +80,8 @@ void chassis_rl_jump_trigger(float peak_height_m)
     g_rl_jump.peak_height_m = h_peak;
     g_rl_jump.duration_s = dur;
     g_rl_jump.elapsed_s = 0.0f;
+    g_rl_jump.airborne_seen = 0U;
+    g_rl_jump.land_ticks = 0U;
     g_rl_jump.stage = (RL_JUMP_CROUCH_DURATION_S > 0.0f)
         ? RL_JUMP_STAGE_CROUCH : RL_JUMP_STAGE_LAUNCH;
 }
@@ -83,7 +89,7 @@ void chassis_rl_jump_trigger(float peak_height_m)
 static float clamp(float v, float lo, float hi);
 
 /* Called once per 50 Hz (dt = 0.02 s) cycle in observe() to populate o[3] (during crouch) and obs[28..34]. */
-static uint8_t rl_jump_fill_mode_obs(float o[35], float dt_s)
+static uint8_t rl_jump_fill_mode_obs(float o[35], float dt_s, float az)
 {
     for (unsigned i = 28U; i < 35U; ++i) {
         o[i] = 0.0f;
@@ -101,7 +107,27 @@ static uint8_t rl_jump_fill_mode_obs(float o[35], float dt_s)
     }
     if (g_rl_jump.stage == RL_JUMP_STAGE_LAUNCH) {
         g_rl_jump.elapsed_s += dt_s;
-        if (g_rl_jump.elapsed_s >= g_rl_jump.duration_s) {
+        uint8_t landed_early = 0U;
+        if (isfinite(az)) {
+            if (!g_rl_jump.airborne_seen) {
+                if (g_rl_jump.elapsed_s >= RL_JUMP_LAND_ARM_TIME_S &&
+                    az < RL_JUMP_LAND_ARM_AZ) {
+                    g_rl_jump.airborne_seen = 1U;
+                    g_rl_jump.land_ticks = 0U;
+                }
+            } else if (g_rl_jump.elapsed_s >= RL_JUMP_LAND_MIN_TIME_S) {
+                if (az > RL_JUMP_LAND_IMPACT_AZ) {
+                    landed_early = 1U;
+                } else if (az > RL_JUMP_LAND_SETTLE_AZ) {
+                    if (++g_rl_jump.land_ticks >= RL_JUMP_LAND_SETTLE_TICKS) {
+                        landed_early = 1U;
+                    }
+                } else {
+                    g_rl_jump.land_ticks = 0U;
+                }
+            }
+        }
+        if (landed_early || g_rl_jump.elapsed_s >= g_rl_jump.duration_s) {
             chassis_rl_jump_reset();
             o[3] = 5.0f * clamp(RL_DEFAULT_HEIGHT_M, 0.0f, 1.0f);
             o[28] = 1.0f;
@@ -156,7 +182,7 @@ static int observe(const chassis_state_snapshot_t *s, float o[35], uint8_t *jump
     }
     for (unsigned i=0;i<2;i++) o[20+i]=0.1f*clamp(g_rl_wheel_sign[i]*s->dq[4+i],-200,200);
     for (unsigned i=0;i<6;i++) o[22+i]=clamp(previous_action[i],-100,100);
-    uint8_t finished = rl_jump_fill_mode_obs(o, 0.02f);
+    uint8_t finished = rl_jump_fill_mode_obs(o, 0.02f, s->imu.az);
     if (jump_finished) {
         *jump_finished = finished;
     }
@@ -187,8 +213,10 @@ static void shadow_task(void *arg)
     }
     g_chassis_rl_shadow.reference_done=1;
     TickType_t wake=xTaskGetTickCount(), last=0;
+#if RL_ZERO_SPEED_TRIM_ENABLE
     zero_speed_t hold = {0};
     uint32_t hold_epoch = 0;
+#endif
     for (;;) {
         vTaskDelayUntil(&wake, pdMS_TO_TICKS(20));
         TickType_t now=xTaskGetTickCount();
@@ -219,9 +247,12 @@ static void shadow_task(void *arg)
         }
         uint8_t jump_finished = 0U;
         if (!observe(&s, obs, &jump_finished)) {
+#if RL_ZERO_SPEED_TRIM_ENABLE
             hold = (zero_speed_t){0};
+#endif
             g_chassis_rl_shadow.rejected_count++; continue;
         }
+#if RL_ZERO_SPEED_TRIM_ENABLE
         /* Only the inference task owns the integrator. A controller reset
          * invalidates its history even if it occurs between two samples. */
         if (hold_epoch != epoch_before) {
@@ -237,6 +268,9 @@ static void shadow_task(void *arg)
         float trim = chassis_zero_speed_step(&hold, s.tick, allow_trim,
             s.vx_command, s.height_command, WheelRadius * g_rl_wheel_sign[0] * s.dq[4],
             WheelRadius * g_rl_wheel_sign[1] * s.dq[5]);
+#else
+        float trim = 0.0f;
+#endif
         obs[0] += trim;
         if (jump_finished) {
             jump_end_tick = (uint32_t)now;
