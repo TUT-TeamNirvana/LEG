@@ -17,6 +17,8 @@ typedef struct {
     uint32_t tuck_quiet_ms, assist_start;
     float tuck_pitch_anchor, assist_center[2];
     uint8_t assist_count, assist_active;
+    int8_t assist_dir; /* Last stroke: -1 front, +1 rear. Only drives while active. */
+    float assist_push, measured_center[2];
     float ref[4], travel[4];
     float pitch_filt;
     float wheel_mix, rollback_nm;

@@ -103,6 +103,16 @@ void chassis_rl_get_righting_diag(chassis_righting_diag_t *out)
     out->tuck_quiet_ms = righting.tuck_quiet_ms;
     out->assist_count = righting.assist_count;
     out->assist_active = righting.assist_active;
+    out->assist_dir = righting.assist_dir;
+    out->sweeping = righting.sweeping;
+    out->pitch_filt = righting.pitch_filt;
+    out->assist_push = righting.assist_push;
+    for (unsigned side = 0; side < 2; ++side) {
+        out->measured_center[side] = righting.measured_center[side];
+        /* The two references are unwrapped together during initialization. */
+        out->ref_center[side] = 0.5f * (righting.ref[2*side] + righting.ref[2*side+1]);
+        out->assist_center[side] = righting.assist_center[side];
+    }
     out->wheel_mix = righting.wheel_mix;
     out->rollback_nm = righting.rollback_nm;
     out->max_travel = max_travel;

@@ -64,7 +64,8 @@ extern unsigned tick;
 'BMI088driver.h': r"""
 typedef struct { float gyro[3], accel[3], temp; } bmi088_real_data_t;
 #define BMI088_init() 0
-#define BMI088_read(...) 0
+#define BMI088_start_dma() ((void)0)
+#define BMI088_wait_sample(...) 0
 """,
 }
 test = r"""

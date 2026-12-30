@@ -11,7 +11,10 @@ parser = argparse.ArgumentParser()
 parser.add_argument("elf")
 parser.add_argument("--uid")
 parser.add_argument("--timeout", type=float, default=15)
-parser.add_argument("--imu", metavar="CSV", help="capture live RTT channel 2 IMU1/IMU2 samples to CSV")
+capture_mode = parser.add_mutually_exclusive_group()
+capture_mode.add_argument("--imu", metavar="CSV", help="capture live RTT channel 2 IMU1/IMU2 samples to CSV")
+capture_mode.add_argument("--stair", metavar="CSV", help="capture local stair telemetry on RTT channel 3")
+capture_mode.add_argument("--righting", metavar="CSV", help="capture RG self-righting records on RTT channel 0")
 parser.add_argument("--verify", action="store_true", help="compare flash contents to the ELF")
 args = parser.parse_args()
 with open(args.elf, "rb") as f:
@@ -22,7 +25,7 @@ with open(args.elf, "rb") as f:
 
 session = ConnectHelper.session_with_chosen_probe(
     unique_id=args.uid, target_override="stm32h723xx", connect_mode="attach",
-    frequency=1000000, auto_unlock=False, resume_on_disconnect=False)
+    frequency=4000000 if args.stair or args.righting else 1000000, auto_unlock=False, resume_on_disconnect=False)
 if session is None:
     raise SystemExit("No matching probe")
 with session:
@@ -40,6 +43,14 @@ with session:
         print(f"Verified {total} bytes of ELF flash data", flush=True)
     rtt = RTTControlBlock.from_target(target, address=address, size=0)
     rtt.start()
+    if args.righting:
+        from righting_log import capture
+        capture(rtt.up_channels[0], args.righting, args.timeout)
+        raise SystemExit(0)
+    if args.stair:
+        from stair_log import capture
+        capture(rtt, args.stair, args.timeout)
+        raise SystemExit(0)
     if args.imu:
         packet = struct.Struct("<4s4I26f")
         ch = rtt.up_channels[2]
@@ -76,4 +87,4 @@ with session:
         data = rtt.up_channels[0].read()
         if data:
             print(data.decode("ascii", errors="replace"), end="", flush=True)
-        time.sleep(0.04)
+        time.sleep(0.02)

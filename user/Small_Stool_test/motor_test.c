@@ -24,7 +24,7 @@ void motor_test_forward_step(int16_t *left, int16_t *right)
 
     uint32_t gap = rc.ms - last_ms;
     last_ms = rc.ms;
-    if (!rc.online || rc.source != CHASSIS_INPUT_LOCAL || gap > 10U ||
+    if (!rc.online || rc.source != CHASSIS_INPUT_LOCAL || rc.right != RC_SW_UP || gap > 10U ||
         toe_is_error(CHASSIS_MOTOR1_TOE) || toe_is_error(CHASSIS_MOTOR2_TOE)) {
         phase = WAIT_CENTER;
         return;

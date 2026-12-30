@@ -1,0 +1,2 @@
+2026-12-29T17:44:53.536329 probe 7afc8f2e
+build\cmake\Debug\Balanced-infantry.elf sha256 2ef0ddcd4fb7bb3be0af7b796989596a1825e54b1e278ad22749222699db466f

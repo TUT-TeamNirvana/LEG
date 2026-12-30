@@ -133,7 +133,7 @@ int main(void) {
         rc.rc.ch[1] = 660*dir;
         for (int i=0; i<200; ++i) { now+=14; chassis_input_local_received(&rc); }
         chassis_input_select(&selected);
-        assert(chassis_selected_rl_height_m == (dir==1 ? 0.37f : 0.20f));
+        assert(chassis_selected_rl_height_m == (dir==1 ? 0.402f : 0.20f));
         assert(chassis_input_rl_jump_count()==jump_count);
     }
     now+=101;
@@ -152,6 +152,23 @@ int main(void) {
     check_send(CHASSIS_INPUT_RL_SPIN, 0);
     check_send(CHASSIS_INPUT_HOLD, 0);
     check_send(CHASSIS_INPUT_LOCAL, 6);
+    assert(!chassis_selected_stair_action);
+    /* Only a continuous LOCAL UP -> MID selection may retain motor power. */
+    rc.rc.s[RIGHT_SWITCH] = RC_SW_MID;
+    for (int i=0; i<50; ++i) {
+        now+=14; chassis_input_local_received(&rc); chassis_input_select(&selected);
+        assert(chassis_selected_source == CHASSIS_INPUT_LOCAL && chassis_selected_stair_action);
+        check_send(CHASSIS_INPUT_LOCAL, 6);
+        check_send(CHASSIS_INPUT_CAN, 0);
+    }
+    now+=101;
+    check_send(CHASSIS_INPUT_LOCAL, 0);
+    chassis_input_local_received(&rc); chassis_input_select(&selected);
+    assert(chassis_selected_source == CHASSIS_INPUT_OFF && !chassis_selected_stair_action);
+    check_send(CHASSIS_INPUT_LOCAL, 0);
+    rc.rc.s[RIGHT_SWITCH] = RC_SW_UP;
+    now+=14; chassis_input_local_received(&rc); chassis_input_select(&selected);
+    assert(chassis_selected_source == CHASSIS_INPUT_LOCAL && !chassis_selected_stair_action);
     for (int x=-30; x<=30; ++x) {
         rc.rc.ch[1]=x;
         now+=14; chassis_input_local_received(&rc); chassis_input_select(&selected);

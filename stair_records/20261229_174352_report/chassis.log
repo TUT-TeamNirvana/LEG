@@ -1,0 +1,385 @@
+LR t=200 n=0 age=200 rc=0 L=0 R=0 can=0 src=OFF mode=WAIT motors=00 CH1=0 Hset_mm=-1 Lmm=NA Rmm=NA gate=NO_TX W=0,0 JmNm=0,0,0,0 drops=0 lastAge=0 phase=- rlFault=0 bal=0 rpm=0,0 vmmps=0,0 yawCmd_mrad_s=0 yaw_mrad_s=0
+IMU t=200 attempts=1 IDs=1e,00 errors=00,00 spi_errors=0
+LR t=400 n=0 age=400 rc=0 L=0 R=0 can=0 src=OFF mode=WAIT motors=00 CH1=0 Hset_mm=-1 Lmm=NA Rmm=NA gate=NO_TX W=0,0 JmNm=0,0,0,0 drops=0 lastAge=0 phase=- rlFault=0 bal=0 rpm=0,0 vmmps=0,0 yawCmd_mrad_s=0 yaw_mrad_s=0
+IMU t=400 attempts=1 IDs=1e,00 errors=00,00 spi_errors=0
+LR t=600 n=0 age=600 rc=0 L=0 R=0 can=0 src=OFF mode=WAIT motors=00 CH1=0 Hset_mm=-1 Lmm=NA Rmm=NA gate=NO_TX W=0,0 JmNm=0,0,0,0 drops=0 lastAge=0 phase=- rlFault=0 bal=0 rpm=0,0 vmmps=0,0 yawCmd_mrad_s=0 yaw_mrad_s=0
+IMU t=600 attempts=1 IDs=1e,00 errors=00,00 spi_errors=0
+LR t=800 n=0 age=800 rc=0 L=0 R=0 can=0 src=OFF mode=WAIT motors=3c CH1=0 Hset_mm=-1 Lmm=NA Rmm=NA gate=WAIT W=0,0 JmNm=0,0,0,0 drops=0 lastAge=0 phase=- rlFault=0 bal=0 rpm=0,0 vmmps=0,0 yawCmd_mrad_s=0 yaw_mrad_s=0
+IMU t=800 attempts=1 IDs=1e,00 errors=00,00 spi_errors=0
+LR t=1000 n=0 age=1000 rc=0 L=0 R=0 can=0 src=OFF mode=WAIT motors=3c CH1=0 Hset_mm=-1 Lmm=NA Rmm=NA gate=WAIT W=0,0 JmNm=0,0,0,0 drops=0 lastAge=0 phase=- rlFault=0 bal=0 rpm=0,0 vmmps=0,0 yawCmd_mrad_s=0 yaw_mrad_s=0
+IMU t=1000 attempts=1 IDs=1e,00 errors=00,00 spi_errors=0
+LR t=1200 n=0 age=1200 rc=0 L=0 R=0 can=0 src=OFF mode=WAIT motors=3c CH1=0 Hset_mm=-1 Lmm=NA Rmm=NA gate=WAIT W=0,0 JmNm=0,0,0,0 drops=0 lastAge=0 phase=- rlFault=0 bal=0 rpm=0,0 vmmps=0,0 yawCmd_mrad_s=0 yaw_mrad_s=0
+IMU t=1200 attempts=1 IDs=1e,0f errors=00,00 spi_errors=0
+LR t=1400 n=0 age=1400 rc=0 L=0 R=0 can=0 src=OFF mode=WAIT motors=3c CH1=0 Hset_mm=-1 Lmm=NA Rmm=NA gate=WAIT W=0,0 JmNm=0,0,0,0 drops=0 lastAge=0 phase=- rlFault=0 bal=0 rpm=0,0 vmmps=0,0 yawCmd_mrad_s=0 yaw_mrad_s=0
+IMU t=1400 attempts=1 IDs=1e,0f errors=00,00 spi_errors=0
+LR t=1600 n=0 age=1600 rc=0 L=0 R=0 can=0 src=OFF mode=WAIT motors=3c CH1=0 Hset_mm=-1 Lmm=NA Rmm=NA gate=WAIT W=0,0 JmNm=0,0,0,0 drops=0 lastAge=0 phase=- rlFault=0 bal=0 rpm=0,0 vmmps=0,0 yawCmd_mrad_s=0 yaw_mrad_s=0
+IMU t=1600 attempts=1 IDs=1e,0f errors=00,00 spi_errors=0
+LR t=1800 n=0 age=1800 rc=0 L=0 R=0 can=0 src=OFF mode=ZERO motors=3f CH1=0 Hset_mm=-1 Lmm=112,-23 Rmm=70,-87 gate=OFFLINE W=0,0 JmNm=0,0,0,0 drops=0 lastAge=0 phase=- rlFault=0 bal=0 rpm=0,0 vmmps=0,0 yawCmd_mrad_s=0 yaw_mrad_s=-2
+IMU t=1800 attempts=1 IDs=1e,0f errors=00,00 spi_errors=0
+LR t=2000 n=0 age=2000 rc=0 L=0 R=0 can=0 src=OFF mode=ZERO motors=3f CH1=0 Hset_mm=-1 Lmm=112,-23 Rmm=70,-87 gate=OFFLINE W=0,0 JmNm=0,0,0,0 drops=0 lastAge=0 phase=- rlFault=0 bal=0 rpm=0,0 vmmps=0,0 yawCmd_mrad_s=0 yaw_mrad_s=1
+IMU t=2000 attempts=1 IDs=1e,0f errors=00,00 spi_errors=0
+LR t=2200 n=0 age=2200 rc=0 L=0 R=0 can=0 src=OFF mode=ZERO motors=3f CH1=0 Hset_mm=-1 Lmm=112,-23 Rmm=70,-87 gate=OFFLINE W=0,0 JmNm=0,0,0,0 drops=0 lastAge=0 phase=- rlFault=0 bal=0 rpm=0,0 vmmps=0,0 yawCmd_mrad_s=0 yaw_mrad_s=-4
+IMU t=2200 attempts=1 IDs=1e,0f errors=00,00 spi_errors=0
+LR t=2400 n=0 age=2400 rc=0 L=0 R=0 can=0 src=OFF mode=ZERO motors=3f CH1=0 Hset_mm=-1 Lmm=112,-23 Rmm=70,-87 gate=OFFLINE W=0,0 JmNm=0,0,0,0 drops=0 lastAge=0 phase=- rlFault=0 bal=0 rpm=0,0 vmmps=0,0 yawCmd_mrad_s=0 yaw_mrad_s=-1
+IMU t=2400 attempts=1 IDs=1e,0f errors=00,00 spi_errors=0
+LR t=2600 n=0 age=2600 rc=0 L=0 R=0 can=0 src=OFF mode=ZERO motors=3f CH1=0 Hset_mm=-1 Lmm=112,-23 Rmm=70,-87 gate=OFFLINE W=0,0 JmNm=0,0,0,0 drops=0 lastAge=0 phase=- rlFault=0 bal=0 rpm=0,0 vmmps=0,0 yawCmd_mrad_s=0 yaw_mrad_s=-4
+IMU t=2600 attempts=1 IDs=1e,0f errors=00,00 spi_errors=0
+LR t=2800 n=0 age=2800 rc=0 L=0 R=0 can=0 src=OFF mode=ZERO motors=3f CH1=0 Hset_mm=-1 Lmm=112,-23 Rmm=70,-87 gate=OFFLINE W=0,0 JmNm=0,0,0,0 drops=0 lastAge=0 phase=- rlFault=0 bal=0 rpm=0,0 vmmps=0,0 yawCmd_mrad_s=0 yaw_mrad_s=2
+IMU t=2800 attempts=1 IDs=1e,0f errors=00,00 spi_errors=0
+RG t=5939 stg=TUCK bl=0 stb=0 stl=0 trv=0 g=-13,94,-996 w=-1,11 quiet=0 retries=0 assist=0 mixPermil=0 rb_mNm=0
+
+LR t=61689 n=4019 age=5 rc=1 L=3 R=3 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=385 Lmm=21,-317 Rmm=-29,-316 gate=OK W=146,214 JmNm=-5021,6532,-5862,4288 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=-316,355 vmmps=136,153 yawCmd_mrad_s=0 yaw_mrad_s=-80
+STAIR150 t=61689 drive=1 stage=1 fault=0 ready=1 moving=0 hit=0 kind=0 mask=00 stall_ms=0
+RUN t=61689 pitch_mdeg=-864 roll_mdeg=1344 wx_mrad_s=42 wy_mrad_s=-105 wz_mrad_s=-80 vxCmd_mm_s=0 trim_mm_s=0 policyVx_mm_s=0 boostTicks=0 lastBoost_mNm=0
+LR t=61889 n=4033 age=9 rc=1 L=3 R=3 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=385 Lmm=18,-316 Rmm=-26,-316 gate=OK W=1364,23 JmNm=-5434,6223,-6086,5220 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=-97,-5 vmmps=42,-2 yawCmd_mrad_s=0 yaw_mrad_s=-88
+STAIR150 t=61889 drive=1 stage=1 fault=0 ready=1 moving=0 hit=0 kind=0 mask=1c stall_ms=0
+RUN t=61889 pitch_mdeg=-1745 roll_mdeg=1104 wx_mrad_s=-21 wy_mrad_s=-72 wz_mrad_s=-88 vxCmd_mm_s=0 trim_mm_s=0 policyVx_mm_s=0 boostTicks=0 lastBoost_mNm=0
+LR t=62089 n=4047 age=13 rc=1 L=3 R=3 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=385 Lmm=19,-316 Rmm=-26,-316 gate=OK W=1256,-210 JmNm=-5835,5999,-5548,5545 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=-3,-67 vmmps=1,-29 yawCmd_mrad_s=0 yaw_mrad_s=-64
+STAIR150 t=62089 drive=1 stage=1 fault=0 ready=1 moving=0 hit=0 kind=0 mask=1c stall_ms=0
+RUN t=62089 pitch_mdeg=-1912 roll_mdeg=1111 wx_mrad_s=15 wy_mrad_s=-10 wz_mrad_s=-64 vxCmd_mm_s=0 trim_mm_s=0 policyVx_mm_s=0 boostTicks=0 lastBoost_mNm=0
+LR t=62289 n=4062 age=3 rc=1 L=3 R=3 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=385 Lmm=19,-316 Rmm=-26,-316 gate=OK W=1604,-434 JmNm=-6407,5471,-5219,5793 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=-5,-76 vmmps=2,-33 yawCmd_mrad_s=0 yaw_mrad_s=-107
+STAIR150 t=62289 drive=1 stage=1 fault=0 ready=1 moving=0 hit=0 kind=0 mask=1c stall_ms=0
+RUN t=62289 pitch_mdeg=-2057 roll_mdeg=1086 wx_mrad_s=3 wy_mrad_s=0 wz_mrad_s=-107 vxCmd_mm_s=0 trim_mm_s=0 policyVx_mm_s=0 boostTicks=0 lastBoost_mNm=0
+LR t=62489 n=4076 age=7 rc=1 L=3 R=3 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=385 Lmm=19,-316 Rmm=-26,-316 gate=OK W=1861,-591 JmNm=-6397,5458,-5220,5682 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=0,-84 vmmps=0,-36 yawCmd_mrad_s=0 yaw_mrad_s=-95
+STAIR150 t=62489 drive=1 stage=1 fault=0 ready=1 moving=0 hit=0 kind=0 mask=1c stall_ms=0
+RUN t=62489 pitch_mdeg=-2042 roll_mdeg=1105 wx_mrad_s=-1 wy_mrad_s=-4 wz_mrad_s=-95 vxCmd_mm_s=0 trim_mm_s=0 policyVx_mm_s=0 boostTicks=0 lastBoost_mNm=0
+LR t=62689 n=4090 age=11 rc=1 L=3 R=3 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=385 Lmm=19,-316 Rmm=-27,-316 gate=OK W=2121,-553 JmNm=-6646,5471,-4971,5960 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=0,-109 vmmps=0,-47 yawCmd_mrad_s=0 yaw_mrad_s=-93
+STAIR150 t=62689 drive=1 stage=1 fault=0 ready=1 moving=0 hit=0 kind=0 mask=1c stall_ms=0
+RUN t=62689 pitch_mdeg=-2017 roll_mdeg=1128 wx_mrad_s=-5 wy_mrad_s=18 wz_mrad_s=-93 vxCmd_mm_s=0 trim_mm_s=0 policyVx_mm_s=0 boostTicks=0 lastBoost_mNm=0
+LR t=62889 n=4105 age=1 rc=1 L=3 R=3 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=385 Lmm=19,-316 Rmm=-27,-316 gate=OK W=2001,-467 JmNm=-6588,5396,-4974,6037 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=0,-101 vmmps=0,-44 yawCmd_mrad_s=0 yaw_mrad_s=-105
+STAIR150 t=62889 drive=1 stage=1 fault=0 ready=1 moving=0 hit=0 kind=0 mask=1c stall_ms=0
+RUN t=62889 pitch_mdeg=-1924 roll_mdeg=1155 wx_mrad_s=6 wy_mrad_s=-3 wz_mrad_s=-105 vxCmd_mm_s=0 trim_mm_s=0 policyVx_mm_s=0 boostTicks=0 lastBoost_mNm=0
+LR t=63089 n=4119 age=5 rc=1 L=3 R=3 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=385 Lmm=19,-316 Rmm=-27,-316 gate=OK W=2126,-379 JmNm=-6737,5240,-4923,6151 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=2,-120 vmmps=-1,-52 yawCmd_mrad_s=0 yaw_mrad_s=-124
+STAIR150 t=63089 drive=1 stage=1 fault=0 ready=1 moving=0 hit=0 kind=0 mask=1c stall_ms=0
+RUN t=63089 pitch_mdeg=-1873 roll_mdeg=1177 wx_mrad_s=11 wy_mrad_s=-1 wz_mrad_s=-124 vxCmd_mm_s=0 trim_mm_s=0 policyVx_mm_s=0 boostTicks=0 lastBoost_mNm=0
+LR t=63289 n=4133 age=9 rc=1 L=3 R=3 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=385 Lmm=19,-316 Rmm=-27,-316 gate=OK W=1967,-632 JmNm=-6490,5342,-4842,6221 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=0,-93 vmmps=0,-40 yawCmd_mrad_s=0 yaw_mrad_s=-94
+STAIR150 t=63289 drive=1 stage=1 fault=0 ready=1 moving=0 hit=0 kind=0 mask=1c stall_ms=0
+RUN t=63289 pitch_mdeg=-1875 roll_mdeg=1203 wx_mrad_s=-15 wy_mrad_s=-10 wz_mrad_s=-94 vxCmd_mm_s=0 trim_mm_s=0 policyVx_mm_s=0 boostTicks=0 lastBoost_mNm=0
+LR t=63489 n=4147 age=13 rc=1 L=3 R=3 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=385 Lmm=19,-316 Rmm=-27,-316 gate=OK W=1973,-340 JmNm=-6701,5335,-5042,6015 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=0,-99 vmmps=0,-43 yawCmd_mrad_s=0 yaw_mrad_s=-113
+STAIR150 t=63489 drive=1 stage=1 fault=0 ready=1 moving=0 hit=0 kind=0 mask=1c stall_ms=0
+RUN t=63489 pitch_mdeg=-1842 roll_mdeg=1216 wx_mrad_s=8 wy_mrad_s=-10 wz_mrad_s=-113 vxCmd_mm_s=0 trim_mm_s=0 policyVx_mm_s=0 boostTicks=0 lastBoost_mNm=0
+LR t=63689 n=4162 age=3 rc=1 L=3 R=3 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=385 Lmm=19,-316 Rmm=-27,-316 gate=OK W=1835,-402 JmNm=-6473,5514,-5077,5954 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=0,-80 vmmps=0,-35 yawCmd_mrad_s=0 yaw_mrad_s=-88
+STAIR150 t=63689 drive=1 stage=1 fault=0 ready=1 moving=0 hit=0 kind=0 mask=1c stall_ms=0
+RUN t=63689 pitch_mdeg=-1838 roll_mdeg=1228 wx_mrad_s=-3 wy_mrad_s=-1 wz_mrad_s=-88 vxCmd_mm_s=0 trim_mm_s=0 policyVx_mm_s=0 boostTicks=0 lastBoost_mNm=0
+LR t=63889 n=4176 age=7 rc=1 L=3 R=3 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=385 Lmm=19,-316 Rmm=-27,-316 gate=OK W=1843,-543 JmNm=-6319,5535,-5019,5942 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=0,-86 vmmps=0,-37 yawCmd_mrad_s=0 yaw_mrad_s=-76
+STAIR150 t=63889 drive=1 stage=1 fault=0 ready=1 moving=0 hit=0 kind=0 mask=1c stall_ms=0
+RUN t=63889 pitch_mdeg=-1886 roll_mdeg=1239 wx_mrad_s=-3 wy_mrad_s=-3 wz_mrad_s=-76 vxCmd_mm_s=0 trim_mm_s=0 policyVx_mm_s=0 boostTicks=0 lastBoost_mNm=0
+LR t=64089 n=4190 age=11 rc=1 L=3 R=3 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=385 Lmm=19,-316 Rmm=-27,-316 gate=OK W=2105,-447 JmNm=-6642,5334,-4984,6014 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=0,-116 vmmps=0,-50 yawCmd_mrad_s=0 yaw_mrad_s=-117
+STAIR150 t=64089 drive=1 stage=1 fault=0 ready=1 moving=0 hit=0 kind=0 mask=1c stall_ms=0
+RUN t=64089 pitch_mdeg=-1902 roll_mdeg=1255 wx_mrad_s=3 wy_mrad_s=5 wz_mrad_s=-117 vxCmd_mm_s=0 trim_mm_s=0 policyVx_mm_s=0 boostTicks=0 lastBoost_mNm=0
+LR t=64289 n=4205 age=1 rc=1 L=3 R=3 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=385 Lmm=19,-316 Rmm=-27,-316 gate=OK W=2226,-501 JmNm=-6725,5280,-4874,6134 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=0,-111 vmmps=0,-48 yawCmd_mrad_s=0 yaw_mrad_s=-104
+STAIR150 t=64289 drive=1 stage=1 fault=0 ready=1 moving=0 hit=0 kind=0 mask=1c stall_ms=0
+RUN t=64289 pitch_mdeg=-1909 roll_mdeg=1268 wx_mrad_s=-4 wy_mrad_s=5 wz_mrad_s=-104 vxCmd_mm_s=0 trim_mm_s=0 policyVx_mm_s=0 boostTicks=0 lastBoost_mNm=0
+LR t=64489 n=4219 age=5 rc=1 L=3 R=3 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=385 Lmm=19,-316 Rmm=-27,-316 gate=OK W=2357,-501 JmNm=-6730,5106,-4786,6263 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=0,-134 vmmps=0,-58 yawCmd_mrad_s=0 yaw_mrad_s=-117
+STAIR150 t=64489 drive=1 stage=1 fault=0 ready=1 moving=0 hit=0 kind=0 mask=1c stall_ms=0
+RUN t=64489 pitch_mdeg=-1898 roll_mdeg=1260 wx_mrad_s=13 wy_mrad_s=4 wz_mrad_s=-117 vxCmd_mm_s=0 trim_mm_s=0 policyVx_mm_s=0 boostTicks=0 lastBoost_mNm=0
+LR t=64689 n=4233 age=9 rc=1 L=3 R=3 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=385 Lmm=19,-316 Rmm=-27,-316 gate=OK W=2208,-542 JmNm=-6581,5245,-4981,6248 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=0,-107 vmmps=0,-46 yawCmd_mrad_s=0 yaw_mrad_s=-111
+STAIR150 t=64689 drive=1 stage=1 fault=0 ready=1 moving=0 hit=0 kind=0 mask=1c stall_ms=0
+RUN t=64689 pitch_mdeg=-1867 roll_mdeg=1241 wx_mrad_s=5 wy_mrad_s=-7 wz_mrad_s=-111 vxCmd_mm_s=0 trim_mm_s=0 policyVx_mm_s=0 boostTicks=0 lastBoost_mNm=0
+LR t=64889 n=4247 age=13 rc=1 L=3 R=3 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=385 Lmm=19,-316 Rmm=-27,-316 gate=OK W=2030,-407 JmNm=-6506,5372,-5062,6118 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=0,-107 vmmps=0,-46 yawCmd_mrad_s=0 yaw_mrad_s=-98
+STAIR150 t=64889 drive=1 stage=1 fault=0 ready=1 moving=0 hit=0 kind=0 mask=1c stall_ms=0
+RUN t=64889 pitch_mdeg=-1847 roll_mdeg=1261 wx_mrad_s=3 wy_mrad_s=-15 wz_mrad_s=-98 vxCmd_mm_s=0 trim_mm_s=0 policyVx_mm_s=0 boostTicks=0 lastBoost_mNm=0
+LR t=65089 n=4262 age=3 rc=1 L=3 R=3 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=385 Lmm=19,-316 Rmm=-27,-316 gate=OK W=2108,-429 JmNm=-6614,5331,-4983,6186 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=0,-114 vmmps=0,-49 yawCmd_mrad_s=0 yaw_mrad_s=-117
+STAIR150 t=65089 drive=1 stage=1 fault=0 ready=1 moving=0 hit=0 kind=0 mask=1c stall_ms=0
+RUN t=65089 pitch_mdeg=-1879 roll_mdeg=1277 wx_mrad_s=9 wy_mrad_s=-16 wz_mrad_s=-117 vxCmd_mm_s=0 trim_mm_s=0 policyVx_mm_s=0 boostTicks=0 lastBoost_mNm=0
+LR t=65289 n=4276 age=7 rc=1 L=3 R=3 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=385 Lmm=19,-316 Rmm=-27,-316 gate=OK W=2287,-534 JmNm=-6726,5141,-4851,6258 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=0,-130 vmmps=0,-56 yawCmd_mrad_s=0 yaw_mrad_s=-113
+STAIR150 t=65289 drive=1 stage=1 fault=0 ready=1 moving=0 hit=0 kind=0 mask=1c stall_ms=0
+RUN t=65289 pitch_mdeg=-1922 roll_mdeg=1281 wx_mrad_s=-2 wy_mrad_s=-10 wz_mrad_s=-113 vxCmd_mm_s=0 trim_mm_s=0 policyVx_mm_s=0 boostTicks=0 lastBoost_mNm=0
+LR t=65489 n=4290 age=11 rc=1 L=3 R=3 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=385 Lmm=19,-316 Rmm=-28,-316 gate=OK W=2024,-323 JmNm=-6553,5389,-5103,6218 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=0,-116 vmmps=0,-50 yawCmd_mrad_s=0 yaw_mrad_s=-112
+STAIR150 t=65489 drive=1 stage=1 fault=0 ready=1 moving=0 hit=0 kind=0 mask=1c stall_ms=0
+RUN t=65489 pitch_mdeg=-1810 roll_mdeg=1301 wx_mrad_s=12 wy_mrad_s=-15 wz_mrad_s=-112 vxCmd_mm_s=0 trim_mm_s=0 policyVx_mm_s=0 boostTicks=0 lastBoost_mNm=0
+LR t=65689 n=4305 age=1 rc=1 L=3 R=3 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=300 Lmm=15,-297 Rmm=-20,-298 gate=OK W=-1728,2403 JmNm=-2154,3638,-3268,432 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=-233,483 vmmps=101,209 yawCmd_mrad_s=0 yaw_mrad_s=-157
+STAIR150 t=65689 drive=1 stage=8 fault=5 ready=1 moving=0 hit=0 kind=0 mask=1c stall_ms=0
+RUN t=65689 pitch_mdeg=-742 roll_mdeg=1284 wx_mrad_s=-96 wy_mrad_s=264 wz_mrad_s=-157 vxCmd_mm_s=0 trim_mm_s=0 policyVx_mm_s=0 boostTicks=0 lastBoost_mNm=0
+LR t=65889 n=4319 age=5 rc=1 L=3 R=3 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=300 Lmm=20,-233 Rmm=-24,-236 gate=OK W=3674,-1935 JmNm=-7732,7152,-7477,8795 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=1125,-1348 vmmps=-486,-582 yawCmd_mrad_s=0 yaw_mrad_s=-78
+STAIR150 t=65889 drive=1 stage=8 fault=5 ready=1 moving=0 hit=0 kind=0 mask=1c stall_ms=0
+RUN t=65889 pitch_mdeg=-3954 roll_mdeg=972 wx_mrad_s=54 wy_mrad_s=-372 wz_mrad_s=-78 vxCmd_mm_s=0 trim_mm_s=0 policyVx_mm_s=0 boostTicks=0 lastBoost_mNm=0
+LR t=66089 n=4333 age=9 rc=1 L=3 R=3 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=300 Lmm=48,-237 Rmm=-51,-237 gate=OK W=-126,66 JmNm=-5499,6647,-6306,5084 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=156,-120 vmmps=-67,-52 yawCmd_mrad_s=0 yaw_mrad_s=-1
+STAIR150 t=66089 drive=1 stage=8 fault=5 ready=1 moving=0 hit=0 kind=0 mask=1c stall_ms=0
+RUN t=66089 pitch_mdeg=-2100 roll_mdeg=1247 wx_mrad_s=-12 wy_mrad_s=39 wz_mrad_s=-1 vxCmd_mm_s=0 trim_mm_s=0 policyVx_mm_s=0 boostTicks=0 lastBoost_mNm=0
+LR t=66289 n=4347 age=13 rc=1 L=3 R=3 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=300 Lmm=33,-237 Rmm=-34,-238 gate=OK W=-2163,1694 JmNm=-5145,6736,-6960,4674 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=-480,627 vmmps=207,271 yawCmd_mrad_s=0 yaw_mrad_s=4
+STAIR150 t=66289 drive=1 stage=8 fault=5 ready=1 moving=0 hit=0 kind=0 mask=1c stall_ms=0
+RUN t=66289 pitch_mdeg=-198 roll_mdeg=1179 wx_mrad_s=-2 wy_mrad_s=346 wz_mrad_s=4 vxCmd_mm_s=0 trim_mm_s=0 policyVx_mm_s=0 boostTicks=0 lastBoost_mNm=0
+LR t=66489 n=4362 age=3 rc=1 L=3 R=3 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=300 Lmm=12,-234 Rmm=-11,-235 gate=OK W=761,-1492 JmNm=-6265,6028,-5513,6819 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=104,-105 vmmps=-45,-45 yawCmd_mrad_s=0 yaw_mrad_s=93
+STAIR150 t=66489 drive=1 stage=8 fault=5 ready=1 moving=0 hit=0 kind=0 mask=1c stall_ms=0
+RUN t=66489 pitch_mdeg=-750 roll_mdeg=1151 wx_mrad_s=-10 wy_mrad_s=-132 wz_mrad_s=93 vxCmd_mm_s=0 trim_mm_s=0 policyVx_mm_s=0 boostTicks=0 lastBoost_mNm=0
+LR t=66689 n=4376 age=7 rc=1 L=3 R=3 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=300 Lmm=31,-232 Rmm=-34,-235 gate=OK W=-503,299 JmNm=-6861,5753,-6016,7883 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=539,-455 vmmps=-233,-197 yawCmd_mrad_s=0 yaw_mrad_s=22
+STAIR150 t=66689 drive=1 stage=8 fault=5 ready=1 moving=0 hit=0 kind=0 mask=1c stall_ms=0
+RUN t=66689 pitch_mdeg=-1681 roll_mdeg=899 wx_mrad_s=-2 wy_mrad_s=120 wz_mrad_s=22 vxCmd_mm_s=0 trim_mm_s=0 policyVx_mm_s=0 boostTicks=0 lastBoost_mNm=0
+LR t=66889 n=4390 age=11 rc=1 L=3 R=3 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=300 Lmm=36,-233 Rmm=-39,-235 gate=OK W=-1235,1343 JmNm=-6195,7271,-7068,6898 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=192,-201 vmmps=-83,-87 yawCmd_mrad_s=0 yaw_mrad_s=9
+STAIR150 t=66889 drive=1 stage=8 fault=5 ready=1 moving=0 hit=0 kind=0 mask=1c stall_ms=0
+RUN t=66889 pitch_mdeg=-1320 roll_mdeg=910 wx_mrad_s=1 wy_mrad_s=262 wz_mrad_s=9 vxCmd_mm_s=0 trim_mm_s=0 policyVx_mm_s=0 boostTicks=0 lastBoost_mNm=0
+LR t=67089 n=4405 age=1 rc=1 L=3 R=3 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=300 Lmm=26,-235 Rmm=-26,-236 gate=OK W=-148,-168 JmNm=-6463,5493,-5472,6647 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=240,-160 vmmps=-104,-69 yawCmd_mrad_s=0 yaw_mrad_s=16
+STAIR150 t=67089 drive=1 stage=8 fault=5 ready=1 moving=0 hit=0 kind=0 mask=1c stall_ms=0
+RUN t=67089 pitch_mdeg=-1151 roll_mdeg=1021 wx_mrad_s=47 wy_mrad_s=111 wz_mrad_s=16 vxCmd_mm_s=0 trim_mm_s=0 policyVx_mm_s=0 boostTicks=0 lastBoost_mNm=0
+LR t=67289 n=4419 age=5 rc=1 L=3 R=3 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=300 Lmm=26,-234 Rmm=-26,-236 gate=OK W=-157,429 JmNm=-6699,5949,-5961,6308 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=146,-170 vmmps=-63,-73 yawCmd_mrad_s=0 yaw_mrad_s=16
+STAIR150 t=67289 drive=1 stage=8 fault=5 ready=1 moving=0 hit=0 kind=0 mask=1c stall_ms=0
+RUN t=67289 pitch_mdeg=-1270 roll_mdeg=978 wx_mrad_s=10 wy_mrad_s=124 wz_mrad_s=16 vxCmd_mm_s=0 trim_mm_s=0 policyVx_mm_s=0 boostTicks=0 lastBoost_mNm=0
+LR t=67489 n=4433 age=9 rc=1 L=3 R=3 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=300 Lmm=24,-234 Rmm=-25,-236 gate=OK W=232,-266 JmNm=-6469,5780,-5977,6829 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=165,-137 vmmps=-71,-59 yawCmd_mrad_s=0 yaw_mrad_s=-3
+STAIR150 t=67489 drive=1 stage=8 fault=5 ready=1 moving=0 hit=0 kind=0 mask=1c stall_ms=0
+RUN t=67489 pitch_mdeg=-1442 roll_mdeg=945 wx_mrad_s=-46 wy_mrad_s=73 wz_mrad_s=-3 vxCmd_mm_s=0 trim_mm_s=0 policyVx_mm_s=0 boostTicks=0 lastBoost_mNm=0
+LR t=67689 n=4447 age=13 rc=1 L=3 R=3 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=300 Lmm=24,-234 Rmm=-25,-236 gate=OK W=321,-245 JmNm=-6306,6098,-6162,6394 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=106,-105 vmmps=-46,-45 yawCmd_mrad_s=0 yaw_mrad_s=11
+STAIR150 t=67689 drive=1 stage=8 fault=5 ready=1 moving=0 hit=0 kind=0 mask=1c stall_ms=0
+RUN t=67689 pitch_mdeg=-1200 roll_mdeg=902 wx_mrad_s=5 wy_mrad_s=-28 wz_mrad_s=11 vxCmd_mm_s=0 trim_mm_s=0 policyVx_mm_s=0 boostTicks=0 lastBoost_mNm=0
+LR t=67889 n=4462 age=3 rc=1 L=3 R=3 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=300 Lmm=24,-234 Rmm=-25,-236 gate=OK W=858,-707 JmNm=-6625,5555,-5758,6659 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=123,-137 vmmps=-53,-59 yawCmd_mrad_s=0 yaw_mrad_s=13
+STAIR150 t=67889 drive=1 stage=8 fault=5 ready=1 moving=0 hit=0 kind=0 mask=1c stall_ms=0
+RUN t=67889 pitch_mdeg=-1203 roll_mdeg=895 wx_mrad_s=-2 wy_mrad_s=-9 wz_mrad_s=13 vxCmd_mm_s=0 trim_mm_s=0 policyVx_mm_s=0 boostTicks=0 lastBoost_mNm=0
+LR t=68089 n=4476 age=7 rc=1 L=3 R=3 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=300 Lmm=24,-234 Rmm=-26,-236 gate=OK W=1861,-196 JmNm=-6812,5270,-5382,6776 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=25,-195 vmmps=-11,-84 yawCmd_mrad_s=0 yaw_mrad_s=-92
+STAIR150 t=68089 drive=1 stage=8 fault=5 ready=1 moving=0 hit=0 kind=0 mask=1c stall_ms=0
+RUN t=68089 pitch_mdeg=-1332 roll_mdeg=917 wx_mrad_s=18 wy_mrad_s=5 wz_mrad_s=-92 vxCmd_mm_s=0 trim_mm_s=0 policyVx_mm_s=0 boostTicks=0 lastBoost_mNm=0
+LR t=68289 n=4490 age=11 rc=1 L=3 R=3 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=300 Lmm=24,-234 Rmm=-27,-235 gate=OK W=372,3 JmNm=-5377,6977,-6863,5291 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=-32,52 vmmps=14,22 yawCmd_mrad_s=0 yaw_mrad_s=-26
+STAIR150 t=68289 drive=1 stage=8 fault=5 ready=1 moving=0 hit=0 kind=0 mask=1c stall_ms=0
+RUN t=68289 pitch_mdeg=-1309 roll_mdeg=998 wx_mrad_s=23 wy_mrad_s=10 wz_mrad_s=-26 vxCmd_mm_s=0 trim_mm_s=0 policyVx_mm_s=0 boostTicks=0 lastBoost_mNm=0
+LR t=68489 n=4505 age=1 rc=1 L=3 R=3 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=300 Lmm=23,-234 Rmm=-25,-236 gate=OK W=1081,-848 JmNm=-5613,6243,-6178,5847 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=20,-51 vmmps=-9,-22 yawCmd_mrad_s=0 yaw_mrad_s=-9
+STAIR150 t=68489 drive=1 stage=8 fault=5 ready=1 moving=0 hit=0 kind=0 mask=1c stall_ms=0
+RUN t=68489 pitch_mdeg=-1749 roll_mdeg=933 wx_mrad_s=-4 wy_mrad_s=-17 wz_mrad_s=-9 vxCmd_mm_s=0 trim_mm_s=0 policyVx_mm_s=0 boostTicks=0 lastBoost_mNm=0
+LR t=68689 n=4519 age=5 rc=1 L=3 R=3 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=300 Lmm=23,-234 Rmm=-25,-236 gate=OK W=1359,-369 JmNm=-6483,5686,-5993,6216 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=0,-99 vmmps=0,-43 yawCmd_mrad_s=0 yaw_mrad_s=-76
+STAIR150 t=68689 drive=1 stage=8 fault=5 ready=1 moving=0 hit=0 kind=0 mask=1c stall_ms=0
+RUN t=68689 pitch_mdeg=-1699 roll_mdeg=925 wx_mrad_s=-20 wy_mrad_s=6 wz_mrad_s=-76 vxCmd_mm_s=0 trim_mm_s=0 policyVx_mm_s=0 boostTicks=0 lastBoost_mNm=0
+LR t=68889 n=4533 age=9 rc=1 L=3 R=3 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=300 Lmm=23,-234 Rmm=-25,-236 gate=OK W=1043,-347 JmNm=-6105,6044,-6262,5875 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=-9,-38 vmmps=4,-16 yawCmd_mrad_s=0 yaw_mrad_s=-50
+STAIR150 t=68889 drive=1 stage=8 fault=5 ready=1 moving=0 hit=0 kind=0 mask=1c stall_ms=0
+RUN t=68889 pitch_mdeg=-1663 roll_mdeg=941 wx_mrad_s=3 wy_mrad_s=-13 wz_mrad_s=-50 vxCmd_mm_s=0 trim_mm_s=0 policyVx_mm_s=0 boostTicks=0 lastBoost_mNm=0
+LR t=69089 n=4547 age=13 rc=1 L=3 R=3 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=300 Lmm=23,-234 Rmm=-25,-236 gate=OK W=1143,-821 JmNm=-5970,5987,-6111,5936 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=2,-38 vmmps=-1,-16 yawCmd_mrad_s=0 yaw_mrad_s=-27
+STAIR150 t=69089 drive=1 stage=8 fault=5 ready=1 moving=0 hit=0 kind=0 mask=1c stall_ms=0
+RUN t=69089 pitch_mdeg=-1833 roll_mdeg=944 wx_mrad_s=-6 wy_mrad_s=-2 wz_mrad_s=-27 vxCmd_mm_s=0 trim_mm_s=0 policyVx_mm_s=0 boostTicks=0 lastBoost_mNm=0
+LR t=69289 n=4562 age=3 rc=1 L=3 R=3 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=300 Lmm=23,-234 Rmm=-25,-236 gate=OK W=803,-384 JmNm=-5813,6251,-6323,5854 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=2,-32 vmmps=-1,-14 yawCmd_mrad_s=0 yaw_mrad_s=-37
+STAIR150 t=69289 drive=1 stage=8 fault=5 ready=1 moving=0 hit=0 kind=0 mask=1c stall_ms=0
+RUN t=69289 pitch_mdeg=-1766 roll_mdeg=933 wx_mrad_s=3 wy_mrad_s=14 wz_mrad_s=-37 vxCmd_mm_s=0 trim_mm_s=0 policyVx_mm_s=0 boostTicks=0 lastBoost_mNm=0
+LR t=69398 n=4570 age=0 rc=1 L=3 R=1 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=300 Lmm=23,-234 Rmm=-25,-236 gate=OK W=1073,-897 JmNm=-5863,6182,-6316,5747 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=0,-3 vmmps=0,-1 yawCmd_mrad_s=0 yaw_mrad_s=-11
+RUN t=69398 pitch_mdeg=-1879 roll_mdeg=944 wx_mrad_s=10 wy_mrad_s=-20 wz_mrad_s=-11 vxCmd_mm_s=0 trim_mm_s=0 policyVx_mm_s=0 boostTicks=0 lastBoost_mNm=0
+LR t=69598 n=4584 age=4 rc=1 L=3 R=1 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=300 Lmm=23,-234 Rmm=-25,-236 gate=OK W=1001,-1020 JmNm=-5592,6419,-6310,5823 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=0,2 vmmps=0,1 yawCmd_mrad_s=0 yaw_mrad_s=19
+RUN t=69598 pitch_mdeg=-1908 roll_mdeg=945 wx_mrad_s=7 wy_mrad_s=-30 wz_mrad_s=19 vxCmd_mm_s=0 trim_mm_s=0 policyVx_mm_s=0 boostTicks=0 lastBoost_mNm=0
+LR t=69798 n=4598 age=8 rc=1 L=3 R=1 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=300 Lmm=23,-234 Rmm=-25,-236 gate=OK W=980,-582 JmNm=-5732,6424,-6414,5677 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=0,-34 vmmps=0,-15 yawCmd_mrad_s=0 yaw_mrad_s=-13
+RUN t=69798 pitch_mdeg=-1848 roll_mdeg=936 wx_mrad_s=6 wy_mrad_s=-21 wz_mrad_s=-13 vxCmd_mm_s=0 trim_mm_s=0 policyVx_mm_s=0 boostTicks=0 lastBoost_mNm=0
+LR t=69998 n=4612 age=12 rc=1 L=3 R=1 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=300 Lmm=23,-234 Rmm=-25,-236 gate=OK W=1247,-980 JmNm=-6024,6059,-6191,5773 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=-3,-5 vmmps=1,-2 yawCmd_mrad_s=0 yaw_mrad_s=-22
+RUN t=69998 pitch_mdeg=-1958 roll_mdeg=941 wx_mrad_s=3 wy_mrad_s=-18 wz_mrad_s=-22 vxCmd_mm_s=0 trim_mm_s=0 policyVx_mm_s=0 boostTicks=0 lastBoost_mNm=0
+LR t=70198 n=4627 age=2 rc=1 L=3 R=1 can=0 src=LOCAL mode=RL motors=3f CH1=-30 Hset_mm=300 Lmm=23,-234 Rmm=-25,-236 gate=OK W=950,-486 JmNm=-5759,6365,-6413,5699 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=0,-38 vmmps=0,-16 yawCmd_mrad_s=0 yaw_mrad_s=-27
+RUN t=70198 pitch_mdeg=-1869 roll_mdeg=942 wx_mrad_s=-1 wy_mrad_s=5 wz_mrad_s=-27 vxCmd_mm_s=0 trim_mm_s=0 policyVx_mm_s=0 boostTicks=0 lastBoost_mNm=0
+LR t=70398 n=4641 age=6 rc=1 L=3 R=1 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=300 Lmm=23,-234 Rmm=-22,-235 gate=OK W=-1519,-1978 JmNm=-4295,7226,-5964,6564 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=-266,-335 vmmps=115,-145 yawCmd_mrad_s=-952 yaw_mrad_s=-714
+RUN t=70398 pitch_mdeg=-1578 roll_mdeg=1029 wx_mrad_s=9 wy_mrad_s=-27 wz_mrad_s=-714 vxCmd_mm_s=0 trim_mm_s=0 policyVx_mm_s=0 boostTicks=0 lastBoost_mNm=0
+LR t=70598 n=4655 age=10 rc=1 L=3 R=1 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=300 Lmm=23,-234 Rmm=-23,-236 gate=OK W=1927,2033 JmNm=-7598,5250,-7535,4860 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=-250,-578 vmmps=108,-250 yawCmd_mrad_s=-448 yaw_mrad_s=-870
+RUN t=70598 pitch_mdeg=-1341 roll_mdeg=1109 wx_mrad_s=62 wy_mrad_s=70 wz_mrad_s=-870 vxCmd_mm_s=0 trim_mm_s=0 policyVx_mm_s=0 boostTicks=0 lastBoost_mNm=0
+LR t=70798 n=4670 age=0 rc=1 L=3 R=1 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=300 Lmm=28,-233 Rmm=-30,-235 gate=OK W=1066,1756 JmNm=-7424,5368,-6845,6079 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=370,-254 vmmps=-160,-110 yawCmd_mrad_s=529 yaw_mrad_s=152
+RUN t=70798 pitch_mdeg=-1440 roll_mdeg=1152 wx_mrad_s=-53 wy_mrad_s=127 wz_mrad_s=152 vxCmd_mm_s=0 trim_mm_s=0 policyVx_mm_s=0 boostTicks=0 lastBoost_mNm=0
+LR t=70998 n=4684 age=4 rc=1 L=3 R=1 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=300 Lmm=27,-233 Rmm=-35,-236 gate=OK W=2386,1874 JmNm=-8136,5287,-6551,5501 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=814,420 vmmps=-352,181 yawCmd_mrad_s=1605 yaw_mrad_s=1289
+RUN t=70998 pitch_mdeg=-1596 roll_mdeg=1105 wx_mrad_s=23 wy_mrad_s=78 wz_mrad_s=1289 vxCmd_mm_s=0 trim_mm_s=0 policyVx_mm_s=0 boostTicks=0 lastBoost_mNm=0
+LR t=71198 n=4698 age=8 rc=1 L=3 R=1 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=300 Lmm=19,-235 Rmm=-25,-236 gate=OK W=2070,-1618 JmNm=-5462,5661,-5806,5527 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=460,615 vmmps=-199,266 yawCmd_mrad_s=1124 yaw_mrad_s=1105
+RUN t=71198 pitch_mdeg=-1356 roll_mdeg=1000 wx_mrad_s=-31 wy_mrad_s=-177 wz_mrad_s=1105 vxCmd_mm_s=0 trim_mm_s=0 policyVx_mm_s=0 boostTicks=0 lastBoost_mNm=0
+LR t=71398 n=4712 age=12 rc=1 L=3 R=1 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=300 Lmm=18,-234 Rmm=-25,-236 gate=OK W=26,-2071 JmNm=-7162,4634,-4213,8707 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=740,-243 vmmps=-320,-105 yawCmd_mrad_s=257 yaw_mrad_s=488
+RUN t=71398 pitch_mdeg=-1847 roll_mdeg=482 wx_mrad_s=27 wy_mrad_s=-9 wz_mrad_s=488 vxCmd_mm_s=0 trim_mm_s=0 policyVx_mm_s=0 boostTicks=0 lastBoost_mNm=0
+LR t=71598 n=4727 age=2 rc=1 L=3 R=1 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=300 Lmm=26,-234 Rmm=-33,-236 gate=OK W=880,993 JmNm=-7074,5291,-5406,6488 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=556,-26 vmmps=-240,-11 yawCmd_mrad_s=610 yaw_mrad_s=472
+RUN t=71598 pitch_mdeg=-1543 roll_mdeg=516 wx_mrad_s=-11 wy_mrad_s=127 wz_mrad_s=472 vxCmd_mm_s=0 trim_mm_s=0 policyVx_mm_s=0 boostTicks=0 lastBoost_mNm=0
+LR t=71798 n=4741 age=6 rc=1 L=3 R=1 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=300 Lmm=26,-234 Rmm=-30,-236 gate=OK W=1244,-1141 JmNm=-6801,5026,-5769,6880 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=242,-166 vmmps=-105,-72 yawCmd_mrad_s=0 yaw_mrad_s=-87
+RUN t=71798 pitch_mdeg=-1448 roll_mdeg=377 wx_mrad_s=-26 wy_mrad_s=-70 wz_mrad_s=-87 vxCmd_mm_s=0 trim_mm_s=0 policyVx_mm_s=0 boostTicks=0 lastBoost_mNm=0
+LR t=71998 n=4755 age=10 rc=1 L=3 R=1 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=300 Lmm=26,-234 Rmm=-28,-236 gate=OK W=128,-140 JmNm=-6830,6042,-5534,7008 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=253,-262 vmmps=-109,-113 yawCmd_mrad_s=0 yaw_mrad_s=4
+RUN t=71998 pitch_mdeg=-1447 roll_mdeg=481 wx_mrad_s=16 wy_mrad_s=41 wz_mrad_s=4 vxCmd_mm_s=0 trim_mm_s=0 policyVx_mm_s=0 boostTicks=0 lastBoost_mNm=0
+LR t=72198 n=4770 age=0 rc=1 L=3 R=1 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=300 Lmm=26,-234 Rmm=-28,-236 gate=OK W=-277,263 JmNm=-7028,5941,-5547,6875 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=307,-273 vmmps=-133,-118 yawCmd_mrad_s=0 yaw_mrad_s=-14
+RUN t=72198 pitch_mdeg=-1419 roll_mdeg=540 wx_mrad_s=-9 wy_mrad_s=91 wz_mrad_s=-14 vxCmd_mm_s=0 trim_mm_s=0 policyVx_mm_s=0 boostTicks=0 lastBoost_mNm=0
+LR t=72398 n=4784 age=4 rc=1 L=3 R=1 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=300 Lmm=24,-234 Rmm=-27,-236 gate=OK W=-487,810 JmNm=-6094,6107,-6957,6267 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=232,-250 vmmps=-100,-108 yawCmd_mrad_s=0 yaw_mrad_s=7
+RUN t=72398 pitch_mdeg=-1259 roll_mdeg=439 wx_mrad_s=-46 wy_mrad_s=59 wz_mrad_s=7 vxCmd_mm_s=0 trim_mm_s=0 policyVx_mm_s=0 boostTicks=0 lastBoost_mNm=0
+LR t=72598 n=4798 age=8 rc=1 L=3 R=1 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=300 Lmm=25,-233 Rmm=-28,-235 gate=OK W=-406,397 JmNm=-6772,6851,-5709,6541 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=280,-227 vmmps=-121,-98 yawCmd_mrad_s=0 yaw_mrad_s=21
+RUN t=72598 pitch_mdeg=-1425 roll_mdeg=527 wx_mrad_s=110 wy_mrad_s=133 wz_mrad_s=21 vxCmd_mm_s=0 trim_mm_s=0 policyVx_mm_s=0 boostTicks=0 lastBoost_mNm=0
+LR t=72798 n=4812 age=12 rc=1 L=3 R=1 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=300 Lmm=29,-233 Rmm=-32,-235 gate=OK W=-1018,1283 JmNm=-6338,7049,-6441,6824 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=332,-331 vmmps=-143,-143 yawCmd_mrad_s=0 yaw_mrad_s=12
+RUN t=72798 pitch_mdeg=-1537 roll_mdeg=523 wx_mrad_s=18 wy_mrad_s=184 wz_mrad_s=12 vxCmd_mm_s=0 trim_mm_s=0 policyVx_mm_s=0 boostTicks=0 lastBoost_mNm=0
+LR t=72998 n=4827 age=2 rc=1 L=3 R=1 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=300 Lmm=26,-234 Rmm=-28,-235 gate=OK W=-366,824 JmNm=-6403,6102,-6147,6748 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=159,-201 vmmps=-69,-87 yawCmd_mrad_s=0 yaw_mrad_s=12
+RUN t=72998 pitch_mdeg=-1354 roll_mdeg=612 wx_mrad_s=-26 wy_mrad_s=168 wz_mrad_s=12 vxCmd_mm_s=0 trim_mm_s=0 policyVx_mm_s=0 boostTicks=0 lastBoost_mNm=0
+LR t=73198 n=4841 age=6 rc=1 L=3 R=1 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=300 Lmm=26,-234 Rmm=-27,-235 gate=OK W=-1806,-2195 JmNm=-3546,8845,-5112,8252 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=27,-28 vmmps=-12,-12 yawCmd_mrad_s=-419 yaw_mrad_s=65
+RUN t=73198 pitch_mdeg=-1390 roll_mdeg=596 wx_mrad_s=7 wy_mrad_s=45 wz_mrad_s=65 vxCmd_mm_s=0 trim_mm_s=0 policyVx_mm_s=0 boostTicks=0 lastBoost_mNm=0
+LR t=73398 n=4855 age=10 rc=1 L=3 R=1 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=300 Lmm=25,-234 Rmm=-25,-236 gate=OK W=-16,3539 JmNm=-7455,5732,-7541,4347 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=-9,-327 vmmps=4,-141 yawCmd_mrad_s=0 yaw_mrad_s=-353
+RUN t=73398 pitch_mdeg=-1209 roll_mdeg=576 wx_mrad_s=12 wy_mrad_s=184 wz_mrad_s=-353 vxCmd_mm_s=0 trim_mm_s=0 policyVx_mm_s=0 boostTicks=0 lastBoost_mNm=0
+LR t=73598 n=4870 age=0 rc=1 L=3 R=1 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=300 Lmm=25,-234 Rmm=-25,-235 gate=OK W=769,-101 JmNm=-7344,5787,-5820,6600 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=182,-243 vmmps=-79,-105 yawCmd_mrad_s=0 yaw_mrad_s=-22
+RUN t=73598 pitch_mdeg=-1523 roll_mdeg=663 wx_mrad_s=45 wy_mrad_s=39 wz_mrad_s=-22 vxCmd_mm_s=0 trim_mm_s=0 policyVx_mm_s=0 boostTicks=0 lastBoost_mNm=0
+LR t=73798 n=4884 age=4 rc=1 L=3 R=1 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=300 Lmm=26,-234 Rmm=-25,-236 gate=OK W=1672,-2100 JmNm=-6832,4976,-5470,6922 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=142,-97 vmmps=-61,-42 yawCmd_mrad_s=0 yaw_mrad_s=-10
+RUN t=73798 pitch_mdeg=-1367 roll_mdeg=628 wx_mrad_s=-25 wy_mrad_s=-122 wz_mrad_s=-10 vxCmd_mm_s=0 trim_mm_s=0 policyVx_mm_s=0 boostTicks=0 lastBoost_mNm=0
+LR t=73998 n=4898 age=8 rc=1 L=3 R=1 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=300 Lmm=55,-233 Rmm=-57,-234 gate=OK W=-1898,2187 JmNm=-7380,6423,-6596,8065 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=598,-674 vmmps=-258,-291 yawCmd_mrad_s=0 yaw_mrad_s=25
+RUN t=73998 pitch_mdeg=-2328 roll_mdeg=647 wx_mrad_s=-13 wy_mrad_s=156 wz_mrad_s=25 vxCmd_mm_s=356 trim_mm_s=0 policyVx_mm_s=356 boostTicks=0 lastBoost_mNm=0
+LR t=74198 n=4912 age=12 rc=1 L=3 R=1 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=300 Lmm=56,-238 Rmm=-59,-238 gate=OK W=-3952,3872 JmNm=-3999,8111,-8274,3282 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=-888,883 vmmps=384,381 yawCmd_mrad_s=0 yaw_mrad_s=-47
+RUN t=74198 pitch_mdeg=572 roll_mdeg=776 wx_mrad_s=-12 wy_mrad_s=467 wz_mrad_s=-47 vxCmd_mm_s=343 trim_mm_s=0 policyVx_mm_s=343 boostTicks=0 lastBoost_mNm=0
+LR t=74398 n=4927 age=2 rc=1 L=3 R=1 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=300 Lmm=-4,-232 Rmm=4,-234 gate=OK W=1840,-1964 JmNm=-5238,7446,-7865,5694 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=-1139,1096 vmmps=492,473 yawCmd_mrad_s=0 yaw_mrad_s=47
+RUN t=74398 pitch_mdeg=1651 roll_mdeg=652 wx_mrad_s=7 wy_mrad_s=-245 wz_mrad_s=47 vxCmd_mm_s=105 trim_mm_s=0 policyVx_mm_s=105 boostTicks=0 lastBoost_mNm=0
+LR t=74598 n=4941 age=6 rc=1 L=3 R=1 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=300 Lmm=-25,-235 Rmm=23,-235 gate=OK W=3722,-3723 JmNm=-7900,4689,-4429,7326 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=-193,142 vmmps=83,61 yawCmd_mrad_s=0 yaw_mrad_s=-2
+RUN t=74598 pitch_mdeg=-762 roll_mdeg=997 wx_mrad_s=-31 wy_mrad_s=-329 wz_mrad_s=-2 vxCmd_mm_s=0 trim_mm_s=0 policyVx_mm_s=0 boostTicks=0 lastBoost_mNm=0
+LR t=74798 n=4955 age=10 rc=1 L=3 R=1 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=300 Lmm=28,-231 Rmm=-34,-233 gate=OK W=37,-267 JmNm=-7842,5786,-5645,8907 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=1412,-1300 vmmps=-610,-561 yawCmd_mrad_s=0 yaw_mrad_s=16
+RUN t=74798 pitch_mdeg=-4378 roll_mdeg=397 wx_mrad_s=-1 wy_mrad_s=-44 wz_mrad_s=16 vxCmd_mm_s=86 trim_mm_s=0 policyVx_mm_s=86 boostTicks=0 lastBoost_mNm=0
+LR t=74998 n=4970 age=0 rc=1 L=3 R=1 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=300 Lmm=72,-237 Rmm=-76,-235 gate=OK W=-2286,2623 JmNm=-6774,6484,-5533,6583 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=562,-616 vmmps=-243,-266 yawCmd_mrad_s=0 yaw_mrad_s=4
+RUN t=74998 pitch_mdeg=-2809 roll_mdeg=888 wx_mrad_s=20 wy_mrad_s=341 wz_mrad_s=4 vxCmd_mm_s=296 trim_mm_s=0 policyVx_mm_s=296 boostTicks=0 lastBoost_mNm=0
+LR t=75198 n=4984 age=4 rc=1 L=3 R=1 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=300 Lmm=48,-241 Rmm=-51,-241 gate=OK W=-3587,3877 JmNm=-3339,7034,-7347,2598 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=-1273,1374 vmmps=550,593 yawCmd_mrad_s=0 yaw_mrad_s=-76
+RUN t=75198 pitch_mdeg=1837 roll_mdeg=706 wx_mrad_s=29 wy_mrad_s=556 wz_mrad_s=-76 vxCmd_mm_s=303 trim_mm_s=0 policyVx_mm_s=303 boostTicks=0 lastBoost_mNm=0
+LR t=75398 n=4998 age=8 rc=1 L=3 R=1 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=300 Lmm=19,-232 Rmm=-20,-234 gate=OK W=-3049,2895 JmNm=-5415,7915,-7944,6187 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=-524,527 vmmps=226,228 yawCmd_mrad_s=0 yaw_mrad_s=45
+RUN t=75398 pitch_mdeg=750 roll_mdeg=610 wx_mrad_s=-1 wy_mrad_s=234 wz_mrad_s=45 vxCmd_mm_s=270 trim_mm_s=0 policyVx_mm_s=270 boostTicks=0 lastBoost_mNm=0
+LR t=75598 n=5012 age=12 rc=1 L=3 R=1 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=300 Lmm=12,-234 Rmm=-12,-235 gate=OK W=-4997,2928 JmNm=-4633,8925,-7470,5520 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=-325,575 vmmps=140,248 yawCmd_mrad_s=0 yaw_mrad_s=174
+RUN t=75598 pitch_mdeg=428 roll_mdeg=646 wx_mrad_s=28 wy_mrad_s=379 wz_mrad_s=174 vxCmd_mm_s=158 trim_mm_s=0 policyVx_mm_s=158 boostTicks=0 lastBoost_mNm=0
+LR t=75798 n=5027 age=2 rc=1 L=3 R=1 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=300 Lmm=20,-232 Rmm=-22,-234 gate=OK W=867,-1011 JmNm=-7542,5937,-5389,8326 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=391,-394 vmmps=-169,-170 yawCmd_mrad_s=0 yaw_mrad_s=65
+RUN t=75798 pitch_mdeg=-2053 roll_mdeg=905 wx_mrad_s=-12 wy_mrad_s=-200 wz_mrad_s=65 vxCmd_mm_s=244 trim_mm_s=0 policyVx_mm_s=244 boostTicks=0 lastBoost_mNm=0
+LR t=75998 n=5041 age=6 rc=1 L=3 R=1 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=300 Lmm=45,-235 Rmm=-47,-236 gate=OK W=-983,826 JmNm=-6912,5885,-5735,7504 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=-3,-3 vmmps=1,-1 yawCmd_mrad_s=0 yaw_mrad_s=62
+RUN t=75998 pitch_mdeg=-1329 roll_mdeg=644 wx_mrad_s=-22 wy_mrad_s=151 wz_mrad_s=62 vxCmd_mm_s=290 trim_mm_s=0 policyVx_mm_s=290 boostTicks=0 lastBoost_mNm=0
+LR t=76198 n=5055 age=10 rc=1 L=3 R=1 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=300 Lmm=23,-237 Rmm=-21,-238 gate=OK W=-180,-706 JmNm=-4670,5741,-5843,4262 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=-1131,1209 vmmps=488,522 yawCmd_mrad_s=0 yaw_mrad_s=83
+RUN t=76198 pitch_mdeg=1365 roll_mdeg=924 wx_mrad_s=28 wy_mrad_s=-45 wz_mrad_s=83 vxCmd_mm_s=191 trim_mm_s=0 policyVx_mm_s=191 boostTicks=0 lastBoost_mNm=0
+LR t=76398 n=5070 age=0 rc=1 L=3 R=1 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=300 Lmm=9,-235 Rmm=-11,-235 gate=OK W=582,211 JmNm=-4342,7232,-7314,4614 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=-821,726 vmmps=355,314 yawCmd_mrad_s=0 yaw_mrad_s=-36
+RUN t=76398 pitch_mdeg=13 roll_mdeg=752 wx_mrad_s=-53 wy_mrad_s=62 wz_mrad_s=-36 vxCmd_mm_s=33 trim_mm_s=0 policyVx_mm_s=33 boostTicks=0 lastBoost_mNm=0
+LR t=76598 n=5084 age=4 rc=1 L=3 R=1 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=300 Lmm=-1,-235 Rmm=0,-235 gate=OK W=1849,-1973 JmNm=-7013,4843,-5037,6952 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=27,-32 vmmps=-12,-14 yawCmd_mrad_s=0 yaw_mrad_s=-7
+RUN t=76598 pitch_mdeg=-1174 roll_mdeg=644 wx_mrad_s=-18 wy_mrad_s=-143 wz_mrad_s=-7 vxCmd_mm_s=0 trim_mm_s=0 policyVx_mm_s=0 boostTicks=0 lastBoost_mNm=0
+LR t=76798 n=5098 age=8 rc=1 L=3 R=1 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=300 Lmm=33,-230 Rmm=-39,-233 gate=OK W=2227,-414 JmNm=-8398,6267,-6082,8599 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=724,-992 vmmps=-313,-428 yawCmd_mrad_s=0 yaw_mrad_s=-98
+RUN t=76798 pitch_mdeg=-3436 roll_mdeg=445 wx_mrad_s=80 wy_mrad_s=-154 wz_mrad_s=-98 vxCmd_mm_s=79 trim_mm_s=0 policyVx_mm_s=79 boostTicks=0 lastBoost_mNm=0
+LR t=76998 n=5112 age=12 rc=1 L=3 R=1 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=300 Lmm=51,-238 Rmm=-54,-237 gate=OK W=-2561,2171 JmNm=-4735,7551,-7195,4057 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=-49,163 vmmps=21,70 yawCmd_mrad_s=0 yaw_mrad_s=5
+RUN t=76998 pitch_mdeg=-1229 roll_mdeg=1042 wx_mrad_s=12 wy_mrad_s=314 wz_mrad_s=5 vxCmd_mm_s=46 trim_mm_s=0 policyVx_mm_s=46 boostTicks=0 lastBoost_mNm=0
+LR t=77198 n=5127 age=2 rc=1 L=3 R=1 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=300 Lmm=8,-234 Rmm=-8,-235 gate=OK W=4448,-4829 JmNm=-6637,4676,-5575,6447 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=-398,374 vmmps=172,162 yawCmd_mrad_s=0 yaw_mrad_s=-2
+RUN t=77198 pitch_mdeg=-354 roll_mdeg=920 wx_mrad_s=-50 wy_mrad_s=-536 wz_mrad_s=-2 vxCmd_mm_s=26 trim_mm_s=0 policyVx_mm_s=26 boostTicks=0 lastBoost_mNm=0
+LR t=77398 n=5141 age=6 rc=1 L=3 R=1 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=300 Lmm=23,-232 Rmm=-29,-235 gate=OK W=1076,-188 JmNm=-6674,5581,-5748,7426 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=196,-216 vmmps=-85,-93 yawCmd_mrad_s=0 yaw_mrad_s=-60
+RUN t=77398 pitch_mdeg=-1603 roll_mdeg=638 wx_mrad_s=-15 wy_mrad_s=-12 wz_mrad_s=-60 vxCmd_mm_s=66 trim_mm_s=0 policyVx_mm_s=66 boostTicks=0 lastBoost_mNm=0
+LR t=77598 n=5155 age=10 rc=1 L=3 R=1 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=300 Lmm=21,-234 Rmm=-26,-236 gate=OK W=2337,-655 JmNm=-6500,5169,-5223,6695 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=4,-67 vmmps=-2,-29 yawCmd_mrad_s=129 yaw_mrad_s=56
+RUN t=77598 pitch_mdeg=-1425 roll_mdeg=855 wx_mrad_s=-26 wy_mrad_s=-61 wz_mrad_s=56 vxCmd_mm_s=33 trim_mm_s=0 policyVx_mm_s=33 boostTicks=0 lastBoost_mNm=0
+LR t=77798 n=5170 age=0 rc=1 L=3 R=1 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=300 Lmm=21,-234 Rmm=-25,-236 gate=OK W=1571,-472 JmNm=-5666,5749,-6251,5854 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=-82,-13 vmmps=35,-6 yawCmd_mrad_s=0 yaw_mrad_s=-87
+RUN t=77798 pitch_mdeg=-1648 roll_mdeg=741 wx_mrad_s=-49 wy_mrad_s=-33 wz_mrad_s=-87 vxCmd_mm_s=13 trim_mm_s=0 policyVx_mm_s=13 boostTicks=0 lastBoost_mNm=0
+LR t=77998 n=5184 age=4 rc=1 L=3 R=1 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=300 Lmm=20,-234 Rmm=-23,-235 gate=OK W=507,-7 JmNm=-5374,6903,-7046,5338 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=-21,-26 vmmps=9,-11 yawCmd_mrad_s=33 yaw_mrad_s=39
+RUN t=77998 pitch_mdeg=-1701 roll_mdeg=615 wx_mrad_s=-3 wy_mrad_s=-44 wz_mrad_s=39 vxCmd_mm_s=13 trim_mm_s=0 policyVx_mm_s=13 boostTicks=0 lastBoost_mNm=0
+LR t=78198 n=5198 age=8 rc=1 L=3 R=1 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=300 Lmm=20,-234 Rmm=-23,-235 gate=OK W=1804,-725 JmNm=-6667,5492,-5486,6649 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=54,-157 vmmps=-23,-68 yawCmd_mrad_s=0 yaw_mrad_s=-74
+RUN t=78198 pitch_mdeg=-1861 roll_mdeg=638 wx_mrad_s=-5 wy_mrad_s=-11 wz_mrad_s=-74 vxCmd_mm_s=0 trim_mm_s=0 policyVx_mm_s=0 boostTicks=0 lastBoost_mNm=0
+LR t=78398 n=5212 age=12 rc=1 L=3 R=1 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=300 Lmm=24,-233 Rmm=-30,-235 gate=OK W=3062,-1203 JmNm=-7563,4624,-5192,9008 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=129,-329 vmmps=-56,-142 yawCmd_mrad_s=0 yaw_mrad_s=-120
+RUN t=78398 pitch_mdeg=-2171 roll_mdeg=578 wx_mrad_s=-97 wy_mrad_s=-133 wz_mrad_s=-120 vxCmd_mm_s=125 trim_mm_s=0 policyVx_mm_s=125 boostTicks=0 lastBoost_mNm=0
+LR t=78598 n=5227 age=2 rc=1 L=3 R=1 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=300 Lmm=51,-236 Rmm=-58,-236 gate=OK W=-1782,1907 JmNm=-5987,7650,-6377,6233 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=-103,163 vmmps=44,70 yawCmd_mrad_s=0 yaw_mrad_s=-5
+RUN t=78598 pitch_mdeg=-1554 roll_mdeg=871 wx_mrad_s=80 wy_mrad_s=161 wz_mrad_s=-5 vxCmd_mm_s=323 trim_mm_s=0 policyVx_mm_s=323 boostTicks=0 lastBoost_mNm=0
+LR t=78798 n=5241 age=6 rc=1 L=3 R=1 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=300 Lmm=45,-237 Rmm=-50,-238 gate=OK W=-3731,3138 JmNm=-4002,8117,-8131,3363 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=-892,1071 vmmps=385,463 yawCmd_mrad_s=0 yaw_mrad_s=-28
+RUN t=78798 pitch_mdeg=192 roll_mdeg=706 wx_mrad_s=-1 wy_mrad_s=391 wz_mrad_s=-28 vxCmd_mm_s=375 trim_mm_s=0 policyVx_mm_s=375 boostTicks=0 lastBoost_mNm=0
+LR t=78998 n=5255 age=10 rc=1 L=3 R=1 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=300 Lmm=16,-234 Rmm=-16,-235 gate=OK W=-1412,1188 JmNm=-5958,6790,-7042,5546 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=-635,690 vmmps=274,298 yawCmd_mrad_s=0 yaw_mrad_s=1
+RUN t=78998 pitch_mdeg=281 roll_mdeg=715 wx_mrad_s=11 wy_mrad_s=92 wz_mrad_s=1 vxCmd_mm_s=283 trim_mm_s=0 policyVx_mm_s=283 boostTicks=0 lastBoost_mNm=0
+LR t=79198 n=5270 age=0 rc=1 L=3 R=1 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=300 Lmm=-16,-234 Rmm=16,-234 gate=OK W=2037,-2200 JmNm=-5395,6691,-7033,5318 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=-737,694 vmmps=318,300 yawCmd_mrad_s=0 yaw_mrad_s=25
+RUN t=79198 pitch_mdeg=102 roll_mdeg=891 wx_mrad_s=-18 wy_mrad_s=-273 wz_mrad_s=25 vxCmd_mm_s=53 trim_mm_s=0 policyVx_mm_s=53 boostTicks=0 lastBoost_mNm=0
+LR t=79398 n=5284 age=4 rc=1 L=3 R=1 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=300 Lmm=-1,-233 Rmm=-4,-235 gate=OK W=3561,-3283 JmNm=-7322,4446,-4595,8653 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=826,-722 vmmps=-357,-312 yawCmd_mrad_s=133 yaw_mrad_s=183
+RUN t=79398 pitch_mdeg=-3124 roll_mdeg=569 wx_mrad_s=-46 wy_mrad_s=-476 wz_mrad_s=183 vxCmd_mm_s=66 trim_mm_s=0 policyVx_mm_s=66 boostTicks=0 lastBoost_mNm=0
+LR t=79598 n=5298 age=9 rc=1 L=3 R=1 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=300 Lmm=50,-233 Rmm=-57,-235 gate=OK W=-634,1985 JmNm=-6004,6220,-6250,6968 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=552,-618 vmmps=-238,-267 yawCmd_mrad_s=0 yaw_mrad_s=-100
+RUN t=79598 pitch_mdeg=-3144 roll_mdeg=735 wx_mrad_s=-36 wy_mrad_s=305 wz_mrad_s=-100 vxCmd_mm_s=40 trim_mm_s=0 policyVx_mm_s=40 boostTicks=0 lastBoost_mNm=0
+LR t=79798 n=5312 age=13 rc=1 L=3 R=1 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=300 Lmm=29,-237 Rmm=-31,-238 gate=OK W=-358,493 JmNm=-4877,6582,-6457,3842 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=-540,613 vmmps=233,265 yawCmd_mrad_s=0 yaw_mrad_s=-26
+RUN t=79798 pitch_mdeg=-108 roll_mdeg=1099 wx_mrad_s=27 wy_mrad_s=142 wz_mrad_s=-26 vxCmd_mm_s=13 trim_mm_s=0 policyVx_mm_s=13 boostTicks=0 lastBoost_mNm=0
+LR t=79998 n=5327 age=3 rc=1 L=3 R=1 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=300 Lmm=20,-233 Rmm=-24,-235 gate=OK W=636,-109 JmNm=-6999,5605,-5552,7584 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=-61,25 vmmps=26,11 yawCmd_mrad_s=0 yaw_mrad_s=-19
+RUN t=79998 pitch_mdeg=-872 roll_mdeg=683 wx_mrad_s=-44 wy_mrad_s=-9 wz_mrad_s=-19 vxCmd_mm_s=152 trim_mm_s=0 policyVx_mm_s=152 boostTicks=0 lastBoost_mNm=0
+LR t=80198 n=5341 age=7 rc=1 L=3 R=1 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=300 Lmm=53,-232 Rmm=-61,-234 gate=OK W=-1018,2214 JmNm=-6854,7020,-6506,7845 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=548,-540 vmmps=-237,-233 yawCmd_mrad_s=0 yaw_mrad_s=-152
+RUN t=80198 pitch_mdeg=-2930 roll_mdeg=714 wx_mrad_s=-22 wy_mrad_s=80 wz_mrad_s=-152 vxCmd_mm_s=402 trim_mm_s=0 policyVx_mm_s=402 boostTicks=0 lastBoost_mNm=0
+LR t=80398 n=5355 age=11 rc=1 L=3 R=1 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=300 Lmm=58,-238 Rmm=-63,-238 gate=OK W=-2978,3254 JmNm=-5149,7682,-7560,4851 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=-750,820 vmmps=324,354 yawCmd_mrad_s=0 yaw_mrad_s=-52
+RUN t=80398 pitch_mdeg=-153 roll_mdeg=892 wx_mrad_s=-19 wy_mrad_s=286 wz_mrad_s=-52 vxCmd_mm_s=534 trim_mm_s=0 policyVx_mm_s=534 boostTicks=0 lastBoost_mNm=0
+LR t=80598 n=5370 age=1 rc=1 L=3 R=1 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=300 Lmm=30,-235 Rmm=-30,-237 gate=OK W=-536,378 JmNm=-5759,7262,-7682,5312 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=-1382,1427 vmmps=597,616 yawCmd_mrad_s=0 yaw_mrad_s=15
+RUN t=80598 pitch_mdeg=1332 roll_mdeg=684 wx_mrad_s=13 wy_mrad_s=-171 wz_mrad_s=15 vxCmd_mm_s=573 trim_mm_s=0 policyVx_mm_s=573 boostTicks=0 lastBoost_mNm=0
+LR t=80798 n=5384 age=5 rc=1 L=3 R=1 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=300 Lmm=21,-237 Rmm=-23,-235 gate=OK W=696,-5665 JmNm=-6899,5093,-2977,8536 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=-469,891 vmmps=203,385 yawCmd_mrad_s=0 yaw_mrad_s=399
+RUN t=80798 pitch_mdeg=-176 roll_mdeg=970 wx_mrad_s=-3 wy_mrad_s=-399 wz_mrad_s=399 vxCmd_mm_s=573 trim_mm_s=0 policyVx_mm_s=573 boostTicks=0 lastBoost_mNm=0
+LR t=80998 n=5398 age=9 rc=1 L=3 R=1 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=300 Lmm=68,-233 Rmm=-72,-233 gate=OK W=-2070,1320 JmNm=-7519,7150,-6401,8994 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=968,-877 vmmps=-418,-379 yawCmd_mrad_s=0 yaw_mrad_s=61
+RUN t=80998 pitch_mdeg=-2644 roll_mdeg=753 wx_mrad_s=-9 wy_mrad_s=57 wz_mrad_s=61 vxCmd_mm_s=560 trim_mm_s=0 policyVx_mm_s=560 boostTicks=0 lastBoost_mNm=0
+LR t=81198 n=5412 age=13 rc=1 L=3 R=1 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=300 Lmm=77,-238 Rmm=-81,-237 gate=OK W=-1869,1595 JmNm=-6248,6765,-6202,6452 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=-32,104 vmmps=14,45 yawCmd_mrad_s=0 yaw_mrad_s=-15
+RUN t=81198 pitch_mdeg=-495 roll_mdeg=906 wx_mrad_s=26 wy_mrad_s=71 wz_mrad_s=-15 vxCmd_mm_s=560 trim_mm_s=0 policyVx_mm_s=560 boostTicks=0 lastBoost_mNm=0
+LR t=81398 n=5427 age=3 rc=1 L=3 R=1 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=300 Lmm=78,-239 Rmm=-80,-237 gate=OK W=-1416,1100 JmNm=-7087,6396,-5842,7186 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=41,0 vmmps=-18,0 yawCmd_mrad_s=0 yaw_mrad_s=23
+RUN t=81398 pitch_mdeg=-295 roll_mdeg=928 wx_mrad_s=-3 wy_mrad_s=33 wz_mrad_s=23 vxCmd_mm_s=540 trim_mm_s=0 policyVx_mm_s=540 boostTicks=0 lastBoost_mNm=0
+LR t=81598 n=5441 age=7 rc=1 L=3 R=1 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=300 Lmm=78,-239 Rmm=-80,-237 gate=OK W=-906,1002 JmNm=-7219,6187,-5755,7246 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=0,-13 vmmps=0,-6 yawCmd_mrad_s=0 yaw_mrad_s=-5
+RUN t=81598 pitch_mdeg=-231 roll_mdeg=952 wx_mrad_s=1 wy_mrad_s=0 wz_mrad_s=-5 vxCmd_mm_s=540 trim_mm_s=0 policyVx_mm_s=540 boostTicks=0 lastBoost_mNm=0
+LR t=81798 n=5455 age=11 rc=1 L=3 R=1 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=300 Lmm=79,-239 Rmm=-82,-238 gate=OK W=-770,656 JmNm=-7718,5584,-5427,8405 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=94,-70 vmmps=-41,-30 yawCmd_mrad_s=0 yaw_mrad_s=4
+RUN t=81798 pitch_mdeg=-166 roll_mdeg=912 wx_mrad_s=-38 wy_mrad_s=-15 wz_mrad_s=4 vxCmd_mm_s=823 trim_mm_s=0 policyVx_mm_s=823 boostTicks=0 lastBoost_mNm=0
+LR t=81998 n=5470 age=1 rc=1 L=3 R=1 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=300 Lmm=85,-241 Rmm=-88,-239 gate=OK W=-1451,1395 JmNm=-8337,6004,-5583,8203 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=83,-51 vmmps=-36,-22 yawCmd_mrad_s=0 yaw_mrad_s=-6
+RUN t=81998 pitch_mdeg=429 roll_mdeg=1026 wx_mrad_s=21 wy_mrad_s=58 wz_mrad_s=-6 vxCmd_mm_s=1120 trim_mm_s=0 policyVx_mm_s=1120 boostTicks=0 lastBoost_mNm=0
+LR t=82198 n=5484 age=5 rc=1 L=3 R=1 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=300 Lmm=87,-242 Rmm=-90,-240 gate=OK W=-1217,1083 JmNm=-7657,6069,-5488,8322 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=18,-5 vmmps=-8,-2 yawCmd_mrad_s=0 yaw_mrad_s=35
+RUN t=82198 pitch_mdeg=733 roll_mdeg=1012 wx_mrad_s=-27 wy_mrad_s=-10 wz_mrad_s=35 vxCmd_mm_s=1159 trim_mm_s=0 policyVx_mm_s=1159 boostTicks=0 lastBoost_mNm=0
+LR t=82398 n=5498 age=9 rc=1 L=3 R=1 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=300 Lmm=89,-242 Rmm=-91,-240 gate=OK W=-1457,1474 JmNm=-7662,6120,-5621,7546 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=0,0 vmmps=0,0 yawCmd_mrad_s=0 yaw_mrad_s=-1
+RUN t=82398 pitch_mdeg=863 roll_mdeg=1060 wx_mrad_s=2 wy_mrad_s=6 wz_mrad_s=-1 vxCmd_mm_s=1126 trim_mm_s=0 policyVx_mm_s=1126 boostTicks=0 lastBoost_mNm=0
+LR t=82598 n=5512 age=13 rc=1 L=3 R=1 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=300 Lmm=89,-242 Rmm=-91,-240 gate=OK W=-2116,2167 JmNm=-6331,6540,-6003,6123 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=-3,2 vmmps=1,1 yawCmd_mrad_s=0 yaw_mrad_s=0
+RUN t=82598 pitch_mdeg=896 roll_mdeg=1062 wx_mrad_s=6 wy_mrad_s=1 wz_mrad_s=0 vxCmd_mm_s=771 trim_mm_s=0 policyVx_mm_s=771 boostTicks=0 lastBoost_mNm=0
+LR t=82798 n=5527 age=3 rc=1 L=3 R=1 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=300 Lmm=47,-248 Rmm=-47,-247 gate=OK W=517,-265 JmNm=-1933,4062,-4304,1385 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=-1455,1460 vmmps=628,631 yawCmd_mrad_s=0 yaw_mrad_s=13
+RUN t=82798 pitch_mdeg=3137 roll_mdeg=888 wx_mrad_s=-7 wy_mrad_s=143 wz_mrad_s=13 vxCmd_mm_s=0 trim_mm_s=0 policyVx_mm_s=0 boostTicks=0 lastBoost_mNm=0
+LR t=82998 n=5541 age=7 rc=1 L=3 R=1 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=300 Lmm=47,-235 Rmm=-50,-235 gate=OK W=-2480,2634 JmNm=-6271,7601,-7220,6633 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=709,-691 vmmps=-306,-298 yawCmd_mrad_s=0 yaw_mrad_s=-20
+RUN t=82998 pitch_mdeg=-1546 roll_mdeg=778 wx_mrad_s=10 wy_mrad_s=200 wz_mrad_s=-20 vxCmd_mm_s=0 trim_mm_s=0 policyVx_mm_s=0 boostTicks=0 lastBoost_mNm=0
+LR t=83198 n=5555 age=11 rc=1 L=3 R=1 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=300 Lmm=26,-237 Rmm=-27,-238 gate=OK W=1447,-1484 JmNm=-4726,5567,-6125,4354 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=-377,397 vmmps=163,171 yawCmd_mrad_s=0 yaw_mrad_s=-6
+RUN t=83198 pitch_mdeg=-344 roll_mdeg=783 wx_mrad_s=-56 wy_mrad_s=-201 wz_mrad_s=-6 vxCmd_mm_s=0 trim_mm_s=0 policyVx_mm_s=0 boostTicks=0 lastBoost_mNm=0
+LR t=83398 n=5570 age=1 rc=1 L=3 R=1 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=300 Lmm=26,-235 Rmm=-26,-236 gate=OK W=698,-513 JmNm=-5594,5950,-6015,5853 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=25,-80 vmmps=-11,-35 yawCmd_mrad_s=0 yaw_mrad_s=39
+RUN t=83398 pitch_mdeg=-1255 roll_mdeg=650 wx_mrad_s=-5 wy_mrad_s=-52 wz_mrad_s=39 vxCmd_mm_s=0 trim_mm_s=0 policyVx_mm_s=0 boostTicks=0 lastBoost_mNm=0
+LR t=83598 n=5584 age=5 rc=1 L=3 R=1 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=300 Lmm=26,-235 Rmm=-26,-236 gate=OK W=635,-667 JmNm=-6501,4979,-5294,6546 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=154,-130 vmmps=-67,-56 yawCmd_mrad_s=0 yaw_mrad_s=2
+RUN t=83598 pitch_mdeg=-1606 roll_mdeg=625 wx_mrad_s=-9 wy_mrad_s=75 wz_mrad_s=2 vxCmd_mm_s=0 trim_mm_s=0 policyVx_mm_s=0 boostTicks=0 lastBoost_mNm=0
+LR t=83798 n=5598 age=9 rc=1 L=3 R=1 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=300 Lmm=25,-235 Rmm=-26,-236 gate=OK W=134,-119 JmNm=-5801,5824,-6091,6814 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=272,-247 vmmps=-117,-107 yawCmd_mrad_s=0 yaw_mrad_s=9
+RUN t=83798 pitch_mdeg=-1585 roll_mdeg=663 wx_mrad_s=-22 wy_mrad_s=39 wz_mrad_s=9 vxCmd_mm_s=0 trim_mm_s=0 policyVx_mm_s=0 boostTicks=0 lastBoost_mNm=0
+LR t=83998 n=5612 age=13 rc=1 L=3 R=1 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=300 Lmm=27,-234 Rmm=-28,-236 gate=OK W=-427,537 JmNm=-6757,5369,-5427,7326 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=472,-461 vmmps=-204,-199 yawCmd_mrad_s=0 yaw_mrad_s=18
+RUN t=83998 pitch_mdeg=-1678 roll_mdeg=587 wx_mrad_s=14 wy_mrad_s=87 wz_mrad_s=18 vxCmd_mm_s=0 trim_mm_s=0 policyVx_mm_s=0 boostTicks=0 lastBoost_mNm=0
+LR t=84198 n=5627 age=3 rc=1 L=3 R=1 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=300 Lmm=27,-234 Rmm=-29,-236 gate=OK W=-223,385 JmNm=-6340,6413,-5836,6718 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=213,-264 vmmps=-92,-114 yawCmd_mrad_s=0 yaw_mrad_s=21
+RUN t=84198 pitch_mdeg=-1401 roll_mdeg=651 wx_mrad_s=14 wy_mrad_s=43 wz_mrad_s=21 vxCmd_mm_s=0 trim_mm_s=0 policyVx_mm_s=0 boostTicks=0 lastBoost_mNm=0
+LR t=84398 n=5641 age=7 rc=1 L=3 R=1 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=300 Lmm=46,-232 Rmm=-49,-233 gate=OK W=339,-340 JmNm=-8795,6782,-6074,9181 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=843,-861 vmmps=-364,-372 yawCmd_mrad_s=0 yaw_mrad_s=32
+RUN t=84398 pitch_mdeg=-2950 roll_mdeg=630 wx_mrad_s=42 wy_mrad_s=-199 wz_mrad_s=32 vxCmd_mm_s=520 trim_mm_s=0 policyVx_mm_s=520 boostTicks=0 lastBoost_mNm=0
+LR t=84598 n=5655 age=11 rc=1 L=3 R=1 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=300 Lmm=80,-238 Rmm=-84,-237 gate=OK W=-3785,4203 JmNm=-7388,7413,-7110,6948 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=-239,357 vmmps=103,154 yawCmd_mrad_s=124 yaw_mrad_s=54
+RUN t=84598 pitch_mdeg=-779 roll_mdeg=805 wx_mrad_s=14 wy_mrad_s=385 wz_mrad_s=54 vxCmd_mm_s=929 trim_mm_s=0 policyVx_mm_s=929 boostTicks=0 lastBoost_mNm=0
+LR t=84798 n=5670 age=1 rc=1 L=3 R=1 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=300 Lmm=62,-242 Rmm=-61,-241 gate=OK W=-1252,359 JmNm=-6536,5260,-4331,6007 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=-494,577 vmmps=213,249 yawCmd_mrad_s=0 yaw_mrad_s=78
+RUN t=84798 pitch_mdeg=812 roll_mdeg=840 wx_mrad_s=55 wy_mrad_s=-34 wz_mrad_s=78 vxCmd_mm_s=646 trim_mm_s=0 policyVx_mm_s=646 boostTicks=0 lastBoost_mNm=0
+LR t=84998 n=5684 age=5 rc=1 L=3 R=1 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=300 Lmm=64,-240 Rmm=-63,-240 gate=OK W=-269,894 JmNm=-7386,4875,-5582,6370 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=211,-300 vmmps=-91,-130 yawCmd_mrad_s=0 yaw_mrad_s=-17
+RUN t=84998 pitch_mdeg=116 roll_mdeg=777 wx_mrad_s=-15 wy_mrad_s=-85 wz_mrad_s=-17 vxCmd_mm_s=237 trim_mm_s=0 policyVx_mm_s=237 boostTicks=0 lastBoost_mNm=0
+LR t=85198 n=5698 age=9 rc=1 L=3 R=1 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=300 Lmm=65,-239 Rmm=-65,-240 gate=OK W=-2204,2026 JmNm=-3774,7070,-7520,3981 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=-67,100 vmmps=29,43 yawCmd_mrad_s=0 yaw_mrad_s=10
+RUN t=85198 pitch_mdeg=-129 roll_mdeg=609 wx_mrad_s=-25 wy_mrad_s=73 wz_mrad_s=10 vxCmd_mm_s=125 trim_mm_s=0 policyVx_mm_s=125 boostTicks=0 lastBoost_mNm=0
+LR t=85398 n=5712 age=13 rc=1 L=3 R=1 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=300 Lmm=29,-239 Rmm=-28,-240 gate=OK W=2837,-3095 JmNm=-6060,4259,-4669,6059 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=31,-9 vmmps=-13,-4 yawCmd_mrad_s=0 yaw_mrad_s=13
+RUN t=85398 pitch_mdeg=-460 roll_mdeg=668 wx_mrad_s=-11 wy_mrad_s=-423 wz_mrad_s=13 vxCmd_mm_s=0 trim_mm_s=0 policyVx_mm_s=0 boostTicks=0 lastBoost_mNm=0
+LR t=85598 n=5727 age=3 rc=1 L=3 R=1 can=0 src=LOCAL mode=RL motors=3f CH1=68 Hset_mm=306 Lmm=35,-238 Rmm=-37,-239 gate=OK W=-1100,410 JmNm=-5239,7530,-6932,4509 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=-149,336 vmmps=64,145 yawCmd_mrad_s=0 yaw_mrad_s=-19
+RUN t=85598 pitch_mdeg=-769 roll_mdeg=664 wx_mrad_s=75 wy_mrad_s=137 wz_mrad_s=-19 vxCmd_mm_s=0 trim_mm_s=0 policyVx_mm_s=0 boostTicks=0 lastBoost_mNm=0
+LR t=85798 n=5741 age=7 rc=1 L=3 R=1 can=0 src=LOCAL mode=RL motors=3f CH1=95 Hset_mm=320 Lmm=17,-245 Rmm=-19,-245 gate=OK W=1312,-1338 JmNm=-7521,7176,-6765,6952 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=-7,-19 vmmps=3,-8 yawCmd_mrad_s=0 yaw_mrad_s=40
+RUN t=85798 pitch_mdeg=-957 roll_mdeg=841 wx_mrad_s=29 wy_mrad_s=-187 wz_mrad_s=40 vxCmd_mm_s=0 trim_mm_s=0 policyVx_mm_s=0 boostTicks=0 lastBoost_mNm=0
+LR t=85998 n=5755 age=11 rc=1 L=3 R=1 can=0 src=LOCAL mode=RL motors=3f CH1=70 Hset_mm=346 Lmm=19,-262 Rmm=-25,-262 gate=OK W=1174,-903 JmNm=-8143,8119,-7007,8030 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=188,-247 vmmps=-81,-107 yawCmd_mrad_s=0 yaw_mrad_s=30
+RUN t=85998 pitch_mdeg=-1636 roll_mdeg=686 wx_mrad_s=38 wy_mrad_s=-88 wz_mrad_s=30 vxCmd_mm_s=0 trim_mm_s=0 policyVx_mm_s=0 boostTicks=0 lastBoost_mNm=0
+LR t=86198 n=5770 age=1 rc=1 L=3 R=1 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=346 Lmm=32,-277 Rmm=-39,-278 gate=OK W=-529,672 JmNm=-5797,8138,-7437,6253 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=-28,-3 vmmps=12,-1 yawCmd_mrad_s=0 yaw_mrad_s=15
+RUN t=86198 pitch_mdeg=-1243 roll_mdeg=620 wx_mrad_s=31 wy_mrad_s=52 wz_mrad_s=15 vxCmd_mm_s=0 trim_mm_s=0 policyVx_mm_s=0 boostTicks=0 lastBoost_mNm=0
+LR t=86398 n=5784 age=5 rc=1 L=3 R=1 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=346 Lmm=33,-279 Rmm=-40,-279 gate=OK W=619,-515 JmNm=-8636,6413,-5028,8374 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=426,-423 vmmps=-184,-183 yawCmd_mrad_s=0 yaw_mrad_s=9
+RUN t=86398 pitch_mdeg=-1777 roll_mdeg=830 wx_mrad_s=38 wy_mrad_s=-117 wz_mrad_s=9 vxCmd_mm_s=231 trim_mm_s=0 policyVx_mm_s=231 boostTicks=0 lastBoost_mNm=0
+LR t=86598 n=5798 age=9 rc=1 L=3 R=1 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=346 Lmm=61,-280 Rmm=-67,-279 gate=OK W=-1356,1255 JmNm=-7972,6611,-5648,8214 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=-17,25 vmmps=7,11 yawCmd_mrad_s=0 yaw_mrad_s=14
+RUN t=86598 pitch_mdeg=-930 roll_mdeg=817 wx_mrad_s=11 wy_mrad_s=175 wz_mrad_s=14 vxCmd_mm_s=507 trim_mm_s=0 policyVx_mm_s=507 boostTicks=0 lastBoost_mNm=0
+LR t=86798 n=5812 age=13 rc=1 L=3 R=1 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=346 Lmm=37,-285 Rmm=-42,-284 gate=OK W=-2260,2116 JmNm=-3818,7592,-6841,3976 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=-1541,1602 vmmps=666,692 yawCmd_mrad_s=0 yaw_mrad_s=-19
+RUN t=86798 pitch_mdeg=2056 roll_mdeg=891 wx_mrad_s=-29 wy_mrad_s=227 wz_mrad_s=-19 vxCmd_mm_s=362 trim_mm_s=0 policyVx_mm_s=362 boostTicks=0 lastBoost_mNm=0
+LR t=86998 n=5827 age=3 rc=1 L=3 R=1 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=346 Lmm=-31,-280 Rmm=30,-281 gate=OK W=1550,-2104 JmNm=-4549,6693,-7022,4630 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=-1710,1703 vmmps=739,736 yawCmd_mrad_s=0 yaw_mrad_s=54
+RUN t=86998 pitch_mdeg=2526 roll_mdeg=718 wx_mrad_s=15 wy_mrad_s=-290 wz_mrad_s=54 vxCmd_mm_s=0 trim_mm_s=0 policyVx_mm_s=0 boostTicks=0 lastBoost_mNm=0
+LR t=87198 n=5841 age=7 rc=1 L=3 R=1 can=0 src=LOCAL mode=RL motors=3f CH1=-19 Hset_mm=346 Lmm=-3,-279 Rmm=-1,-280 gate=OK W=3040,-3158 JmNm=-7396,4531,-5394,8999 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=1569,-1656 vmmps=-678,-715 yawCmd_mrad_s=0 yaw_mrad_s=58
+RUN t=87198 pitch_mdeg=-4563 roll_mdeg=677 wx_mrad_s=-134 wy_mrad_s=-546 wz_mrad_s=58 vxCmd_mm_s=0 trim_mm_s=0 policyVx_mm_s=0 boostTicks=0 lastBoost_mNm=0
+LR t=87398 n=5855 age=11 rc=1 L=3 R=1 can=0 src=LOCAL mode=RL motors=3f CH1=-269 Hset_mm=305 Lmm=62,-269 Rmm=-68,-270 gate=OK W=-1328,1473 JmNm=-3428,2989,-3186,4763 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=952,-905 vmmps=-411,-391 yawCmd_mrad_s=0 yaw_mrad_s=-17
+RUN t=87398 pitch_mdeg=-3692 roll_mdeg=349 wx_mrad_s=-41 wy_mrad_s=369 wz_mrad_s=-17 vxCmd_mm_s=0 trim_mm_s=0 policyVx_mm_s=0 boostTicks=0 lastBoost_mNm=0
+LR t=87598 n=5870 age=1 rc=1 L=3 R=1 can=0 src=LOCAL mode=RL motors=3f CH1=-143 Hset_mm=233 Lmm=59,-220 Rmm=-59,-220 gate=OK W=5764,-5391 JmNm=-1829,-1906,1138,1572 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=500,-651 vmmps=-216,-281 yawCmd_mrad_s=0 yaw_mrad_s=37
+RUN t=87598 pitch_mdeg=-5810 roll_mdeg=647 wx_mrad_s=-85 wy_mrad_s=-770 wz_mrad_s=37 vxCmd_mm_s=0 trim_mm_s=0 policyVx_mm_s=0 boostTicks=0 lastBoost_mNm=0
+LR t=87798 n=5884 age=5 rc=1 L=3 R=1 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=228 Lmm=108,-176 Rmm=-106,-181 gate=OK W=2898,-2215 JmNm=1906,743,-2916,454 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=1335,-1775 vmmps=-577,-767 yawCmd_mrad_s=0 yaw_mrad_s=411
+RUN t=87798 pitch_mdeg=-13595 roll_mdeg=-209 wx_mrad_s=-136 wy_mrad_s=-69 wz_mrad_s=411 vxCmd_mm_s=0 trim_mm_s=0 policyVx_mm_s=0 boostTicks=0 lastBoost_mNm=0
+LR t=87998 n=5898 age=9 rc=1 L=3 R=1 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=228 Lmm=109,-158 Rmm=-107,-172 gate=OK W=-1028,-463 JmNm=2489,1333,-5286,1312 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=1245,-1338 vmmps=-538,-578 yawCmd_mrad_s=0 yaw_mrad_s=427
+RUN t=87998 pitch_mdeg=-12279 roll_mdeg=-2166 wx_mrad_s=119 wy_mrad_s=544 wz_mrad_s=427 vxCmd_mm_s=0 trim_mm_s=0 policyVx_mm_s=0 boostTicks=0 lastBoost_mNm=0
+LR t=88198 n=5912 age=13 rc=1 L=3 R=1 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=228 Lmm=84,-152 Rmm=-90,-165 gate=OK W=-2558,-909 JmNm=1017,4676,-8266,3733 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=696,-180 vmmps=-301,-78 yawCmd_mrad_s=0 yaw_mrad_s=249
+RUN t=88198 pitch_mdeg=-7174 roll_mdeg=-1951 wx_mrad_s=166 wy_mrad_s=515 wz_mrad_s=249 vxCmd_mm_s=0 trim_mm_s=0 policyVx_mm_s=0 boostTicks=0 lastBoost_mNm=0
+LR t=88398 n=5927 age=3 rc=1 L=3 R=1 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=228 Lmm=53,-166 Rmm=-55,-168 gate=OK W=143,-106 JmNm=-3833,5337,-5792,3291 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=-114,156 vmmps=49,67 yawCmd_mrad_s=0 yaw_mrad_s=-56
+RUN t=88398 pitch_mdeg=-2150 roll_mdeg=140 wx_mrad_s=80 wy_mrad_s=153 wz_mrad_s=-56 vxCmd_mm_s=0 trim_mm_s=0 policyVx_mm_s=0 boostTicks=0 lastBoost_mNm=0
+LR t=88598 n=5941 age=7 rc=1 L=3 R=1 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=228 Lmm=49,-169 Rmm=-51,-169 gate=OK W=-1074,1099 JmNm=-2391,6577,-6693,3095 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=-3,-19 vmmps=1,-8 yawCmd_mrad_s=0 yaw_mrad_s=16
+RUN t=88598 pitch_mdeg=-2101 roll_mdeg=320 wx_mrad_s=19 wy_mrad_s=174 wz_mrad_s=16 vxCmd_mm_s=0 trim_mm_s=0 policyVx_mm_s=0 boostTicks=0 lastBoost_mNm=0
+LR t=88798 n=5955 age=11 rc=1 L=3 R=1 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=228 Lmm=34,-169 Rmm=-34,-172 gate=OK W=836,-648 JmNm=-4026,4627,-5489,4193 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=-42,-13 vmmps=18,-6 yawCmd_mrad_s=0 yaw_mrad_s=-20
+RUN t=88798 pitch_mdeg=-1205 roll_mdeg=175 wx_mrad_s=-13 wy_mrad_s=-179 wz_mrad_s=-20 vxCmd_mm_s=0 trim_mm_s=0 policyVx_mm_s=0 boostTicks=0 lastBoost_mNm=0
+LR t=88998 n=5970 age=1 rc=1 L=3 R=1 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=228 Lmm=34,-169 Rmm=-35,-172 gate=OK W=550,-1146 JmNm=-4219,4521,-5016,5338 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=43,-11 vmmps=-19,-5 yawCmd_mrad_s=0 yaw_mrad_s=58
+RUN t=88998 pitch_mdeg=-1904 roll_mdeg=105 wx_mrad_s=-14 wy_mrad_s=-31 wz_mrad_s=58 vxCmd_mm_s=0 trim_mm_s=0 policyVx_mm_s=0 boostTicks=0 lastBoost_mNm=0
+LR t=89198 n=5984 age=5 rc=1 L=3 R=1 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=228 Lmm=34,-169 Rmm=-35,-172 gate=OK W=566,-750 JmNm=-3956,4820,-5478,4626 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=2,0 vmmps=-1,0 yawCmd_mrad_s=0 yaw_mrad_s=1
+RUN t=89198 pitch_mdeg=-2034 roll_mdeg=103 wx_mrad_s=5 wy_mrad_s=-13 wz_mrad_s=1 vxCmd_mm_s=0 trim_mm_s=0 policyVx_mm_s=0 boostTicks=0 lastBoost_mNm=0
+LR t=89398 n=5998 age=9 rc=1 L=3 R=1 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=228 Lmm=34,-169 Rmm=-35,-172 gate=OK W=87,-80 JmNm=-3117,5540,-6221,3971 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=-32,2 vmmps=14,1 yawCmd_mrad_s=0 yaw_mrad_s=1
+RUN t=89398 pitch_mdeg=-2019 roll_mdeg=100 wx_mrad_s=-11 wy_mrad_s=1 wz_mrad_s=1 vxCmd_mm_s=0 trim_mm_s=0 policyVx_mm_s=0 boostTicks=0 lastBoost_mNm=0
+LR t=89598 n=6012 age=13 rc=1 L=3 R=1 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=228 Lmm=34,-169 Rmm=-35,-172 gate=OK W=679,-857 JmNm=-3812,4921,-5578,4493 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=2,-3 vmmps=-1,-1 yawCmd_mrad_s=0 yaw_mrad_s=-1
+RUN t=89598 pitch_mdeg=-2254 roll_mdeg=96 wx_mrad_s=5 wy_mrad_s=-27 wz_mrad_s=-1 vxCmd_mm_s=0 trim_mm_s=0 policyVx_mm_s=0 boostTicks=0 lastBoost_mNm=0
+
+LR t=89798 n=6027 age=3 rc=1 L=3 R=1 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=228 Lmm=34,-169 Rmm=-35,-172 gate=OK W=598,-756 JmNm=-3942,4922,-5524,4659 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=0,0 vmmps=0,0 yawCmd_mrad_s=0 yaw_mrad_s=-1
+RUN t=89798 pitch_mdeg=-2299 roll_mdeg=99 wx_mrad_s=-6 wy_mrad_s=8 wz_mrad_s=-1 vxCmd_mm_s=0 trim_mm_s=0 policyVx_mm_s=0 boostTicks=0 lastBoost_mNm=0
+LR t=89998 n=6041 age=7 rc=1 L=3 R=1 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=228 Lmm=34,-169 Rmm=-35,-172 gate=OK W=449,-587 JmNm=-3691,5109,-5803,4357 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=0,0 vmmps=0,0 yawCmd_mrad_s=0 yaw_mrad_s=1
+RUN t=89998 pitch_mdeg=-2245 roll_mdeg=100 wx_mrad_s=0 wy_mrad_s=-8 wz_mrad_s=1 vxCmd_mm_s=0 trim_mm_s=0 policyVx_mm_s=0 boostTicks=0 lastBoost_mNm=0
+LR t=90198 n=6055 age=11 rc=1 L=3 R=1 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=228 Lmm=34,-169 Rmm=-35,-172 gate=OK W=500,-623 JmNm=-3748,5082,-5763,4392 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=0,0 vmmps=0,0 yawCmd_mrad_s=0 yaw_mrad_s=-2
+RUN t=90198 pitch_mdeg=-2267 roll_mdeg=101 wx_mrad_s=2 wy_mrad_s=8 wz_mrad_s=-2 vxCmd_mm_s=0 trim_mm_s=0 policyVx_mm_s=0 boostTicks=0 lastBoost_mNm=0
+LR t=90398 n=6070 age=1 rc=1 L=3 R=1 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=228 Lmm=34,-169 Rmm=-35,-172 gate=OK W=370,-481 JmNm=-3585,5232,-5915,4203 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=0,0 vmmps=0,0 yawCmd_mrad_s=0 yaw_mrad_s=10
+RUN t=90398 pitch_mdeg=-2258 roll_mdeg=105 wx_mrad_s=2 wy_mrad_s=-2 wz_mrad_s=10 vxCmd_mm_s=0 trim_mm_s=0 policyVx_mm_s=0 boostTicks=0 lastBoost_mNm=0
+LR t=90598 n=6084 age=5 rc=1 L=3 R=1 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=228 Lmm=34,-169 Rmm=-35,-172 gate=OK W=374,-503 JmNm=-3549,5282,-5907,4187 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=0,0 vmmps=0,0 yawCmd_mrad_s=0 yaw_mrad_s=0
+RUN t=90598 pitch_mdeg=-2257 roll_mdeg=100 wx_mrad_s=-4 wy_mrad_s=4 wz_mrad_s=0 vxCmd_mm_s=0 trim_mm_s=0 policyVx_mm_s=0 boostTicks=0 lastBoost_mNm=0
+LR t=90798 n=6098 age=9 rc=1 L=3 R=1 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=228 Lmm=34,-169 Rmm=-35,-172 gate=OK W=1105,-1408 JmNm=-4560,4009,-4530,5827 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=71,-88 vmmps=-31,-38 yawCmd_mrad_s=0 yaw_mrad_s=53
+RUN t=90798 pitch_mdeg=-2563 roll_mdeg=78 wx_mrad_s=-37 wy_mrad_s=-2 wz_mrad_s=53 vxCmd_mm_s=0 trim_mm_s=0 policyVx_mm_s=0 boostTicks=0 lastBoost_mNm=0
+LR t=90998 n=6112 age=13 rc=1 L=3 R=1 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=228 Lmm=34,-169 Rmm=-36,-172 gate=OK W=609,-631 JmNm=-3707,4873,-5560,4597 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=0,-5 vmmps=0,-2 yawCmd_mrad_s=0 yaw_mrad_s=-7
+RUN t=90998 pitch_mdeg=-2307 roll_mdeg=50 wx_mrad_s=2 wy_mrad_s=14 wz_mrad_s=-7 vxCmd_mm_s=0 trim_mm_s=0 policyVx_mm_s=0 boostTicks=0 lastBoost_mNm=0
+LR t=91198 n=6127 age=3 rc=1 L=3 R=1 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=228 Lmm=32,-169 Rmm=-34,-172 gate=OK W=578,-756 JmNm=-3610,5177,-5687,4096 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=-116,140 vmmps=50,60 yawCmd_mrad_s=0 yaw_mrad_s=-11
+RUN t=91198 pitch_mdeg=-1849 roll_mdeg=138 wx_mrad_s=7 wy_mrad_s=-24 wz_mrad_s=-11 vxCmd_mm_s=0 trim_mm_s=0 policyVx_mm_s=0 boostTicks=0 lastBoost_mNm=0
+LR t=91398 n=6141 age=7 rc=1 L=3 R=1 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=228 Lmm=32,-169 Rmm=-34,-172 gate=OK W=519,-1099 JmNm=-4532,4147,-5049,5282 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=100,-30 vmmps=-43,-13 yawCmd_mrad_s=0 yaw_mrad_s=16
+RUN t=91398 pitch_mdeg=-2160 roll_mdeg=87 wx_mrad_s=-3 wy_mrad_s=8 wz_mrad_s=16 vxCmd_mm_s=0 trim_mm_s=0 policyVx_mm_s=0 boostTicks=0 lastBoost_mNm=0
+LR t=91598 n=6155 age=11 rc=1 L=3 R=1 can=0 src=LOCAL mode=RL motors=3f CH1=0 Hset_mm=228 Lmm=32,-169 Rmm=-33,-172 gate=OK W=1109,-1300 JmNm=-4562,4103,-4729,5171 drops=0 lastAge=0 phase=RUN rlFault=0 bal=1 rpm=4,0 vmmps=-2,0 yawCmd_mrad_s=0 yaw_mrad_s=1
+RUN t=91598 pitch_mdeg=-2212 roll_mdeg=122 wx_mrad_s=9 wy_mrad_s=-23 wz_mrad_s=1 vxCmd_mm_s=0 trim_mm_s=0 policyVx_mm_s=0 boostTicks=0 lastBoost_mNm=0
+
+LR t=118138 n=8051 age=8 rc=1 L=2 R=1 can=0 src=OFF mode=ZERO motors=3e CH1=0 Hset_mm=-1 Lmm=35,-339 Rmm=-55,-337 gate=OFFLINE W=0,0 JmNm=0,0,0,0 drops=0 lastAge=0 phase=- rlFault=0 bal=0 rpm=2791,0 vmmps=-1205,0 yawCmd_mrad_s=0 yaw_mrad_s=-2
+LR t=118338 n=8065 age=12 rc=1 L=2 R=1 can=0 src=OFF mode=ZERO motors=3e CH1=0 Hset_mm=-1 Lmm=35,-339 Rmm=-55,-337 gate=OFFLINE W=0,0 JmNm=0,0,0,0 drops=0 lastAge=0 phase=- rlFault=0 bal=0 rpm=2791,0 vmmps=-1205,0 yawCmd_mrad_s=0 yaw_mrad_s=1
+LR t=118538 n=8080 age=2 rc=1 L=2 R=1 can=0 src=OFF mode=ZERO motors=3e CH1=0 Hset_mm=-1 Lmm=35,-339 Rmm=-55,-337 gate=OFFLINE W=0,0 JmNm=0,0,0,0 drops=0 lastAge=0 phase=- rlFault=0 bal=0 rpm=2791,0 vmmps=-1205,0 yawCmd_mrad_s=0 yaw_mrad_s=1
+LR t=118738 n=8094 age=6 rc=1 L=2 R=1 can=0 src=OFF mode=ZERO motors=3e CH1=0 Hset_mm=-1 Lmm=35,-339 Rmm=-55,-337 gate=OFFLINE W=0,0 JmNm=0,0,0,0 drops=0 lastAge=0 phase=- rlFault=0 bal=0 rpm=2791,0 vmmps=-1205,0 yawCmd_mrad_s=0 yaw_mrad_s=-3
+LR t=118938 n=8108 age=10 rc=1 L=2 R=1 can=0 src=OFF mode=ZERO motors=3e CH1=0 Hset_mm=-1 Lmm=35,-339 Rmm=-55,-337 gate=OFFLINE W=0,0 JmNm=0,0,0,0 drops=0 lastAge=0 phase=- rlFault=0 bal=0 rpm=2791,0 vmmps=-1205,0 yawCmd_mrad_s=0 yaw_mrad_s=2
+LR t=119138 n=8123 age=0 rc=1 L=2 R=1 can=0 src=OFF mode=ZERO motors=3e CH1=0 Hset_mm=-1 Lmm=35,-339 Rmm=-55,-337 gate=OFFLINE W=0,0 JmNm=0,0,0,0 drops=0 lastAge=0 phase=- rlFault=0 bal=0 rpm=2791,0 vmmps=-1205,0 yawCmd_mrad_s=0 yaw_mrad_s=1
+LR t=119338 n=8137 age=4 rc=1 L=2 R=1 can=0 src=OFF mode=ZERO motors=3e CH1=0 Hset_mm=-1 Lmm=35,-339 Rmm=-55,-337 gate=OFFLINE W=0,0 JmNm=0,0,0,0 drops=0 lastAge=0 phase=- rlFault=0 bal=0 rpm=2791,0 vmmps=-1205,0 yawCmd_mrad_s=0 yaw_mrad_s=-9
+LR t=119538 n=8151 age=8 rc=1 L=2 R=1 can=0 src=OFF mode=ZERO motors=3e CH1=0 Hset_mm=-1 Lmm=35,-339 Rmm=-55,-337 gate=OFFLINE W=0,0 JmNm=0,0,0,0 drops=0 lastAge=0 phase=- rlFault=0 bal=0 rpm=2791,0 vmmps=-1205,0 yawCmd_mrad_s=0 yaw_mrad_s=0
+LR t=119738 n=8165 age=12 rc=1 L=2 R=1 can=0 src=OFF mode=ZERO motors=3e CH1=0 Hset_mm=-1 Lmm=35,-339 Rmm=-55,-337 gate=OFFLINE W=0,0 JmNm=0,0,0,0 drops=0 lastAge=0 phase=- rlFault=0 bal=0 rpm=2791,0 vmmps=-1205,0 yawCmd_mrad_s=0 yaw_mrad_s=3
+LR t=119938 n=8180 age=2 rc=1 L=2 R=1 can=0 src=OFF mode=ZERO motors=3e CH1=0 Hset_mm=-1 Lmm=35,-339 Rmm=-55,-337 gate=OFFLINE W=0,0 JmNm=0,0,0,0 drops=0 lastAge=0 phase=- rlFault=0 bal=0 rpm=2791,0 vmmps=-1205,0 yawCmd_mrad_s=0 yaw_mrad_s=-5
+LR t=120138 n=8194 age=6 rc=1 L=2 R=1 can=0 src=OFF mode=ZERO motors=3e CH1=0 Hset_mm=-1 Lmm=35,-339 Rmm=-55,-337 gate=OFFLINE W=0,0 JmNm=0,0,0,0 drops=0 lastAge=0 phase=- rlFault=0 bal=0 rpm=2791,0 vmmps=-1205,0 yawCmd_mrad_s=0 yaw_mrad_s=0
+

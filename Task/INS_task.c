@@ -3,7 +3,7 @@
 #include "INS_task.h"
 #include <string.h>
 #include <math.h>
-#include "Freertos.h"
+#include "FreeRTOS.h"
 #include "task.h"
 #include "BMI088driver.h"
 #include "PID.h"
@@ -135,23 +135,24 @@ static void ins_process_sample(const float gyro[3], const float accel[3], uint8_
 
 void INS_task(void *pvParameters)
 {
-	vTaskDelay(INS_TASK_INIT_TIME);
-	//陀螺仪初始化
-    while(BMI088_init())
+    vTaskDelay(INS_TASK_INIT_TIME);
+    while (BMI088_init())
     {
-    vTaskDelay(100);
+        vTaskDelay(100);
     }
-	INS_Init();
+    INS_Init();
+    BMI088_start_dma();
 
-	while(1)
-	{
-		//陀螺仪温度控制
-		IMU_TempControl();
-		
-		uint8_t sample_ok = BMI088_read(bmi088_real_data.gyro,bmi088_real_data.accel,&bmi088_real_data.temp);
+    while (1)
+    {
+        uint8_t sample_ok = BMI088_wait_sample(&bmi088_real_data);
+        if (sample_ok)
+            IMU_TempControl();
+        else
+            htim3.Instance->CCR4 = 0U;
+
         ins_process_sample(bmi088_real_data.gyro, bmi088_real_data.accel, sample_ok);
-		vTaskDelay(1);
-	}
+    }
 }
 
 static void IMU_TempControl(void)

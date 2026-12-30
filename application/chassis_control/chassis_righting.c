@@ -75,12 +75,12 @@ static void update_tuck_progress(righting_state_t *s, uint32_t dt, float rate2,
 
 static void start_assist(righting_state_t *s, uint32_t now)
 {
-    /* The normal rear flip sweeps negative. For a forward fall the normal
-     * pitch compensation also drives the common leg angle negative. Fix each
-     * endpoint once so that a stationary body cannot command endless rotation. */
-    float swing = ASSIST_FIRST_SWING + ASSIST_EXTRA_SWING * s->assist_count;
+    /* Latch the same filtered pitch used by the TUCK quiet gate. A new
+     * stroke samples again, but rocking cannot reverse a stroke in progress. */
+    s->assist_dir = s->pitch_filt > 0.f ? -1 : 1;
+    float swing = s->assist_dir * (ASSIST_FIRST_SWING + ASSIST_EXTRA_SWING * s->assist_count);
     for (unsigned i = 0; i < 4; i += 2) {
-        s->assist_center[i/2] = 0.5f * (s->ref[i] + s->ref[i+1]) - swing;
+        s->assist_center[i/2] = 0.5f * (s->ref[i] + s->ref[i+1]) + swing;
     }
     ++s->assist_count;
     s->assist_active = 1U;
@@ -223,6 +223,7 @@ righting_result_t chassis_righting_step(righting_state_t *s, uint32_t now,
         s->pitch_filt = s->tuck_pitch_anchor = pitch;
         s->tuck_quiet_ms = 0U;
         s->assist_count = s->assist_active = 0U;
+        s->assist_dir = 0;
         s->wheel_engaged = 0U;
         s->wheel_mix = s->rollback_nm = 0.f;
         s->stage = RIGHTING_STAGE_IDLE;
@@ -263,7 +264,9 @@ righting_result_t chassis_righting_step(righting_state_t *s, uint32_t now,
     const righting_pd_t *pd = &gains[stage];
     float ramp = fminf(1.0f, (float)elapsed / 150.0f);
     float slew = pd->rate * (0.001f * (float)dt);
-    float phase_error = remainderf(leg_center(q) - leg_center(q + 2), TWO_PI);
+    s->measured_center[0] = leg_center(q);
+    s->measured_center[1] = leg_center(q + 2);
+    float phase_error = remainderf(s->measured_center[0] - s->measured_center[1], TWO_PI);
 
     /* A short low-rate upright window can start handoff during support.
      * An outward trajectory must remain inside the pitch gate as well. */
@@ -285,6 +288,7 @@ righting_result_t chassis_righting_step(righting_state_t *s, uint32_t now,
      * Add common torque only after reaching the support pose. The final
      * PD clamp also bounds this term. Never push through a stalled joint. */
     float push[2] = {0.f, 0.f};
+    s->assist_push = 0.f;
     if (rate2 < 0.25f && !s->stalled_ms) {
         if (stage == RIGHTING_STAGE_SIDE) {
             unsigned side = down[1] >= 0.f ? 0U : 1U;
@@ -295,9 +299,10 @@ righting_result_t chassis_righting_step(righting_state_t *s, uint32_t now,
                 push[side] = limit(4.f * err, 0.75f);
         } else if (stage == RIGHTING_STAGE_FLIP && s->assist_active &&
                    fabsf(phase_error) < SYNC_TOLERANCE_RAD &&
-                   fabsf(remainderf(s->assist_center[0] - leg_center(q), TWO_PI)) < 0.2f &&
-                   fabsf(remainderf(s->assist_center[1] - leg_center(q+2), TWO_PI)) < 0.2f) {
-            push[0] = push[1] = -limit(fabsf(pitch), 0.75f);
+                   fabsf(remainderf(s->assist_center[0] - s->measured_center[0], TWO_PI)) < 0.2f &&
+                   fabsf(remainderf(s->assist_center[1] - s->measured_center[1], TWO_PI)) < 0.2f) {
+            s->assist_push = s->assist_dir * limit(fabsf(pitch), 0.75f);
+            push[0] = push[1] = s->assist_push;
         }
     }
     for (unsigned i = 0; i < 4; i += 2) {

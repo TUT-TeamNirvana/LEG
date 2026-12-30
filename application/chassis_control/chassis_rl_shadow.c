@@ -235,7 +235,8 @@ static void shadow_task(void *arg)
             g_chassis_rl_shadow.rejected_count++; continue;
         }
         uint32_t jc = chassis_input_rl_jump_count();
-        if (s.mode != CHASSIS_RL_CONTROL || chassis_rl_controller_phase() == RL_PHASE_RIGHTING) {
+        if (s.mode != CHASSIS_RL_CONTROL || !s.local_drive ||
+            chassis_rl_controller_phase() == RL_PHASE_RIGHTING) {
             chassis_rl_jump_reset();
             last_jump_count = jc;
         } else if (jc != last_jump_count) {

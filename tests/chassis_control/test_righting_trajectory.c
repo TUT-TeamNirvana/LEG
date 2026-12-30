@@ -19,8 +19,52 @@ static righting_result_t step(righting_state_t *s, unsigned t,
     return result;
 }
 
+static void check_assist(int dir, unsigned prior_attempts)
+{
+    const float g[] = {-0.8f * dir, 0.f, -0.6f};
+    const float opposite[] = {-g[0], 0.f, g[2]};
+    const float pitch = atan2f(g[0], -g[2]);
+    const float goal = dir * (prior_attempts ? 0.95f : 0.70f);
+    righting_state_t s = {
+        .initialized = 1, .stage = RIGHTING_STAGE_TUCK, .last = 499,
+        .pitch_filt = pitch, .tuck_pitch_anchor = pitch, .tuck_quiet_ms = 449,
+        .assist_count = prior_attempts, .assist_dir = -dir,
+    };
+    assert(step(&s, 500, g, zero) == RIGHTING_WORKING);
+    assert(s.assist_active && !s.sweeping && s.assist_dir == dir);
+    assert(s.assist_count == prior_attempts + 1 && s.assist_push == 0.f);
+    for (unsigned side = 0; side < 2; ++side) {
+        assert(fabsf(s.assist_center[side] - goal) < 1e-5f);
+        assert(dir * (s.ref[2*side] + s.ref[2*side+1]) > 0.f);
+    }
+
+    /* At the endpoint, reverse the pitch sign without reaching the catch gate.
+     * Both the endpoint and extra torque must retain the original direction. */
+    float q[4];
+    for (unsigned i = 0; i < 4; ++i)
+        q[i] = s.ref[i] = goal + ((i & 1U) ? 0.15f : -0.15f);
+    for (unsigned t = 501; t <= 540; ++t) {
+        assert(step(&s, t, opposite, q) == RIGHTING_WORKING);
+        assert(s.assist_active && s.assist_dir == dir && !s.sweeping);
+        assert(fabsf(s.assist_center[0] - goal) < 1e-5f);
+        assert(fabsf(s.assist_push - dir * 0.75f) < 1e-5f);
+        for (unsigned i = 0; i < 4; ++i) assert(dir * out[i] > 0.f);
+    }
+    assert(s.pitch_filt * pitch < 0.f);
+    assert(step(&s, 541, upright, q) == RIGHTING_WORKING);
+    assert(s.stage == RIGHTING_STAGE_SUPPORT && !s.assist_active && s.assist_push == 0.f);
+    for (unsigned i = 0; i < 4; ++i) {
+        assert(fabsf(s.ref[i] - q[i]) < 1e-5f);
+        assert(fabsf(out[i]) < 0.001f);
+    }
+}
+
 int main(void)
 {
+    for (unsigned attempt = 0; attempt < 2; ++attempt) {
+        check_assist(-1, attempt);
+        check_assist(+1, attempt);
+    }
     righting_state_t s = {0};
     const float split[] = {-0.62f,-0.46f,-0.18f,-0.02f};
     /* Each pair is near nominal, but the legs have not synchronized. */

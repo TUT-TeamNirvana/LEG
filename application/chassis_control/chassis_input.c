@@ -29,6 +29,8 @@ float chassis_selected_height_m;
 float chassis_selected_rl_height_m = RL_DEFAULT_HEIGHT_M;
 TwoBoardControlGimbal_t local_dr16_input, gimbal_can_input;
 chassis_input_source_t chassis_selected_source;
+uint8_t chassis_selected_stair_action;
+static volatile uint8_t stair_switch_valid;
 static volatile uint32_t last_local_ms, last_can_ms, last_aux_ms;
 static volatile uint8_t local_valid, can_seen, aux_seen, selector, left_switch;
 static volatile uint32_t frames;
@@ -37,6 +39,8 @@ void chassis_input_local_received(const RC_ctrl_t *rc)
 {
     const uint8_t previous_left = left_switch;
     const uint8_t was_right_up = local_valid && selector == RC_SW_UP;
+    const uint8_t was_stair = local_valid && stair_switch_valid;
+    stair_switch_valid = 0U;
     local_valid = 0U;
     for (unsigned i = 0; i < 4; ++i) {
         if (rc->rc.ch[i] < -660 || rc->rc.ch[i] > 660) return;
@@ -47,6 +51,10 @@ void chassis_input_local_received(const RC_ctrl_t *rc)
     last_local_ms = now;
     selector = rc->rc.s[RIGHT_SWITCH];
     left_switch = rc->rc.s[LEFT_SWITCH];
+    /* Require continuous left MID and a fresh right UP -> MID transition. */
+    stair_switch_valid = selector == RC_SW_MID && left_switch == RC_SW_MID &&
+                         previous_left == RC_SW_MID && dt <= COMMAND_TIMEOUT_MS &&
+                         (was_right_up || was_stair);
     right_y = rc->rc.ch[1];
     const uint8_t spin = selector == RC_SW_UP && left_switch == RC_SW_UP;
     const uint8_t local = selector == RC_SW_UP && left_switch == RC_SW_MID;
@@ -122,9 +130,10 @@ static chassis_input_source_t select_source(uint32_t now)
     if (!local_online(now) || !local_dr16_input.mode) return CHASSIS_INPUT_OFF;
     if (selector == RC_SW_UP)
         return left_switch == RC_SW_UP ? CHASSIS_INPUT_RL_SPIN : CHASSIS_INPUT_LOCAL;
-    /* Right MID: left UP is BAL200; left MID reserves a zero-force test mode. */
+    /* Preserve local RL ownership only for a validated stair request. */
     if (selector == RC_SW_MID)
-        return left_switch == RC_SW_UP ? CHASSIS_INPUT_HOLD : CHASSIS_INPUT_OFF;
+        return left_switch == RC_SW_UP ? CHASSIS_INPUT_HOLD :
+               stair_switch_valid ? CHASSIS_INPUT_LOCAL : CHASSIS_INPUT_OFF;
     if (selector != RC_SW_DOWN || !can_online(now)) return CHASSIS_INPUT_OFF;
     switch (gimbal_can_input.mode) {
     case 6:
@@ -184,6 +193,8 @@ void chassis_input_select(TwoBoardControlGimbal_t *out)
 {
     taskENTER_CRITICAL();
     chassis_selected_source = select_source(HAL_GetTick());
+    chassis_selected_stair_action = chassis_selected_source == CHASSIS_INPUT_LOCAL &&
+                                    selector == RC_SW_MID;
     chassis_selected_height_m = HEIGHT_HOME_M;
     chassis_selected_rl_height_m = (chassis_selected_source == CHASSIS_INPUT_LOCAL ||
                                     chassis_selected_source == CHASSIS_INPUT_RL_SPIN)

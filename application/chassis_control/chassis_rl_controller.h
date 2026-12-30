@@ -143,6 +143,10 @@ typedef struct {
     uint32_t stalled_ms;
     uint32_t tuck_quiet_ms;
     uint8_t assist_count, assist_active;
+    int8_t assist_dir;
+    uint8_t sweeping;
+    float pitch_filt, assist_push;
+    float measured_center[2], ref_center[2], assist_center[2];
     float wheel_mix, rollback_nm;
     float max_travel;
 } chassis_righting_diag_t;

@@ -16,8 +16,15 @@
 #define BACK_SWING  1.400f
 #define HALF_PI_F   1.57079633f
 #define TWO_PI_F    6.28318531f
-#define APPROACH_H  0.390f   /* R8 base height command, NOT leg length */
-#define MAX_TAU_NM  12.0f
+#define APPROACH_H  0.390f
+#define LOCAL_HEIGHT 0.385f /* Body height command. Arming uses measured leg lengths. */
+#define STAIR_CONTACT_MS 400U
+#define STAIR_SWING_MS   360U
+#define STAIR_RETRACT_MS 260U
+#define STAIR_LAND_MS    220U
+#define STAIR_JOINT_KP   60.0f
+#define STAIR_JOINT_KD   1.8f
+#define MAX_TAU_NM  22.0f
 #define MAX_RATE_NM_MS 0.40f
 
 volatile stair_diag_t g_stair = {.drive_enabled=CHASSIS_STAIR_DRIVE_ENABLE};
@@ -27,6 +34,10 @@ typedef struct {
     uint8_t previous_run, selector, settling, extending, detecting;
     float from_l, from_a, speed, tau[4];
     uint32_t output_ms;
+    uint32_t held_since, run_since, blocked_since;
+    uint32_t stall_since;
+    int8_t gesture;
+    uint8_t centered, ready_neutral, blocked;
 } stair_context_t;
 static stair_context_t st;
 
@@ -95,29 +106,74 @@ static int impact(chassis_move_t *m,const INS_data_t *imu,uint32_t now)
     float right=m->Wheel_Right.chassis_motor_measure->speed_rads*RADIUS_M;
     float speed=0.5f*(left+right);
     g_stair.speed_mps=speed;
+    g_stair.wheel_mps[0]=left;
+    g_stair.wheel_mps[1]=right;
+    /* Torque is CAN current feedback converted to Nm, forward positive. */
+    g_stair.wheel_nm[0]=-m->Wheel_Left.chassis_motor_measure->Torque;
+    g_stair.wheel_nm[1]= m->Wheel_Right.chassis_motor_measure->Torque;
+    g_stair.approach_cmd=m->vx_set;
+    g_stair.filtered_speed=st.speed;
+    g_stair.impact_ms=0;
     if (!isfinite(s->kf_dx) || !isfinite(s->wheel_dx) || !isfinite(s->wheel_dx_Gap) ||
         !isfinite(speed) || !isfinite(imu->ax)) {
         impact_detector_init();
-        st.extending=st.detecting=g_stair.armed=0;
+        st.extending=st.detecting=g_stair.armed=g_stair.detecting=0;
         return 0;
     }
     impact_detector_update(s->kf_dx,s->wheel_dx,s->kf_dx-s->wheel_dx,s->wheel_dx_Gap);
     m->ClimbFlag=impact_get_confidence();
     g_stair.confidence=m->ClimbFlag;
-    int extended=fabs(m->Left_Leg.leg_L-LONG_M)<0.010 &&
-                 fabs(m->Right_Leg.leg_L-LONG_M)<0.010 &&
-                 m->vx_set>=0.2f && fabsf(imu->angle_roll)<0.12f &&
-                 fabsf(imu->angle_pitch)<0.18f && fabsf(imu->wz)<0.5f;
+    /* Use the donor local window independently of the policy height command. */
+    double min_l=g_stair.local_test?0.295:0.310;
+    float max_wz=(g_stair.local_test && g_stair.moving)?2.5f:0.5f;
+    int extended=m->Left_Leg.leg_L>min_l && m->Left_Leg.leg_L<.330 &&
+                 m->Right_Leg.leg_L>min_l && m->Right_Leg.leg_L<.330 &&
+                 fabs(m->Left_Leg.leg_L-m->Right_Leg.leg_L)<.025 &&
+                 (g_stair.local_test || m->vx_set>=0.2f) && fabsf(imu->angle_roll)<0.12f &&
+                 fabsf(imu->angle_pitch)<0.18f && fabsf(imu->wz)<max_wz;
     if (!extended) st.extending=0;
     else if (!st.extending) {st.extending=1; st.armed_since=now;}
     g_stair.armed=st.extending && now-st.armed_since>=400U;
-    int hit=g_stair.armed && m->ClimbFlag<0.75f && imu->ax < -1.5f &&
+    int hit=g_stair.armed && m->vx_set>=0.2f && m->ClimbFlag<0.75f && imu->ax < -1.5f &&
             st.speed>0.2f && st.speed<1.2f && fabsf(left-right)<0.6f;
     if (!hit) {
         st.detecting=0;
         st.speed+=0.04f*(speed-st.speed);
     } else if (!st.detecting) {st.impact_since=now; st.detecting=1;}
+    g_stair.detecting=st.detecting;
+    if (st.detecting) g_stair.impact_ms=(uint16_t)(now-st.impact_since);
     return st.detecting && now-st.impact_since>=3U;
+}
+
+/* Use the same wheel snapshot and arming checks as impact(). Mask bits
+ * correspond to the seven ST02 CSV columns. */
+static int detect_stall(const chassis_move_t *m,uint32_t now)
+{
+    uint8_t mask=0;
+    /* CAN arming already requires continuous forward command. Local arming
+     * precedes motion, so its start delay runs from the actual drive request. */
+    uint32_t forward_since=g_stair.local_test ? st.run_since : st.armed_since;
+    if (g_stair.armed && (!g_stair.local_test || g_stair.moving) &&
+        now-forward_since>=STAIR_STALL_START_MS) mask|=1U;
+    if (isfinite(g_stair.approach_cmd) && g_stair.approach_cmd>=STAIR_STALL_CMD_MPS) mask|=2U;
+    if (fabsf(g_stair.wheel_mps[0])<STAIR_STALL_WHEEL_MPS) mask|=4U;
+    if (fabsf(g_stair.wheel_mps[1])<STAIR_STALL_WHEEL_MPS) mask|=8U;
+    if (fabs(m->Leg_State.kf_dx)<STAIR_STALL_BODY_MPS) mask|=16U;
+    float tl=g_stair.wheel_nm[0],tr=g_stair.wheel_nm[1];
+    if (isfinite(tl) && tl>=STAIR_STALL_TORQUE_NM) mask|=32U;
+    if (isfinite(tr) && tr>=STAIR_STALL_TORQUE_NM) mask|=64U;
+    g_stair.stall_mask=mask;
+    if (mask!=0x7fU) {
+        g_stair.stall_candidate=0;
+        g_stair.stall_ms=0;
+        return 0;
+    }
+    if (!g_stair.stall_candidate) {
+        st.stall_since=now;
+        g_stair.stall_candidate=1;
+    }
+    g_stair.stall_ms=(uint16_t)(now-st.stall_since);
+    return g_stair.stall_ms>=STAIR_STALL_HOLD_MS;
 }
 
 /* Relative joint effort is only a load proxy, not a measured contact force. */
@@ -126,29 +182,100 @@ static float effort(const joint_motor_t *a,const joint_motor_t *b)
     return fabsf(a->chassis_motor_measure->Torque-b->chassis_motor_measure->Torque);
 }
 
+/* -1 = CH2 left observation, +1 = validated right UP -> MID action.
+ * Only the observation gesture needs a prior neutral sample in UP. */
+static int local_start(chassis_move_t *m,float roll,int active,uint32_t now)
+{
+    const int action=chassis_selected_stair_action;
+    if (action && st.gesture<0) {
+        /* Do not convert a pending observation into a powered action. */
+        st.centered=0;
+        return 0;
+    }
+    if (!active || g_chassis_rl_ctrl.ramp_scale<1.f ||
+        (action && roll!=0.f) ||
+        m->vx_set!=0.f || m->wz_set!=0.f || !chassis_motors_ready() ||
+        !(fabsf(m->Wheel_Left.chassis_motor_measure->speed_rads*RADIUS_M)<.12f) ||
+        !(fabsf(m->Wheel_Right.chassis_motor_measure->speed_rads*RADIUS_M)<.12f)) {
+        /* MID remains selected. The next stable sample starts a full hold. */
+        st.centered=0;st.gesture=0;
+        return 0;
+    }
+    if (!action && roll==0.f) {
+        st.centered=1;st.gesture=0;return 0;
+    }
+    if (!action && (!st.centered || !(roll<=-.22f))) {st.gesture=0;return 0;}
+    int dir=action ? 1 : -1;
+    if (dir!=st.gesture) {st.gesture=dir;st.held_since=now;return 0;}
+    if (now-st.held_since<STAIR_LOCAL_HOLD_MS) return 0;
+    reset(m);
+    st.gesture=dir;
+    g_stair.local_test=1;
+    g_stair.drive_enabled=dir>0;
+    start_attempt(3U,now);
+    st.last=now;
+    return 1;
+}
+
+static stair_output_t stop_approach(chassis_move_t *m,stair_fault_t why,uint32_t now)
+{
+    m->vx_set=m->wz_set=0.f;
+    m->L_set=m->Left_Leg.leg_L_set=m->Right_Leg.leg_L_set=RL_DEFAULT_HEIGHT_M;
+    g_stair.fault=why;
+    g_stair.moving=0;
+    enter(STAIR_DONE,now);
+    return STAIR_PASS;
+}
+
 stair_output_t chassis_stair_prepare(chassis_move_t *m,const TwoBoardControlGimbal_t *cmd,
                                      uint32_t now)
 {
     if (chassis_selected_source==CHASSIS_INPUT_OFF || m->chassis_mode==CHASSIS_ZERO_FORCE) {
-        if (st.stage!=STAIR_IDLE || st.previous_run) reset(m);
+        if (st.stage!=STAIR_IDLE || st.previous_run || st.centered || st.gesture) reset(m);
         return STAIR_PASS;
     }
     if (st.stage==STAIR_FAULT) return STAIR_INHIBIT;
     int can=chassis_selected_source==CHASSIS_INPUT_CAN && m->chassis_mode==CHASSIS_RL_CONTROL;
-    int active=can && chassis_rl_controller_phase()==RL_PHASE_ACTIVE &&
+    int local=chassis_selected_source==CHASSIS_INPUT_LOCAL && m->chassis_mode==CHASSIS_RL_CONTROL;
+    int active=(can || local) && chassis_rl_controller_phase()==RL_PHASE_ACTIVE &&
                !chassis_rl_shadow_is_jumping();
     int request=can && cmd->mode==7U && (cmd->legL_mode==1U || cmd->legL_mode==3U);
     if (st.stage==STAIR_IDLE) {
-        int edge=st.previous_run && request && active;
-        st.previous_run=active && (cmd->mode==1U || cmd->mode==2U);
-        if (!edge) return STAIR_PASS; /* zero-force -> 7 remains righting */
-        start_attempt(cmd->legL_mode,now);
-        st.last=now;
+        if (local) {
+            st.previous_run=0;
+            if (!local_start(m,cmd->roll_set,active,now)) {
+                /* No ordinary driving while waiting for the stationary hold. */
+                if (chassis_selected_stair_action) m->vx_set=m->wz_set=0.f;
+                return STAIR_PASS;
+            }
+        } else {
+            st.centered=0;st.gesture=0;
+            int edge=st.previous_run && request && active;
+            st.previous_run=active && (cmd->mode==1U || cmd->mode==2U);
+            if (!edge) return STAIR_PASS; /* zero-force -> 7 remains righting */
+            start_attempt(cmd->legL_mode,now);
+            st.last=now;
+        }
     }
-    if (!request || st.selector!=cmd->legL_mode) {
+    if (g_stair.local_test) {
+        if (!local) return fail(STAIR_CANCEL);
+        if (st.stage==STAIR_DONE) {
+            int neutral=cmd->roll_set==0.f && m->vx_set==0.f && m->wz_set==0.f;
+            m->vx_set=m->wz_set=0.f;
+            m->L_set=m->Left_Leg.leg_L_set=m->Right_Leg.leg_L_set=RL_DEFAULT_HEIGHT_M;
+            if (neutral && !chassis_selected_stair_action) reset(m);
+            return STAIR_PASS;
+        }
+        int held=st.gesture>0 ? chassis_selected_stair_action :
+                 (!chassis_selected_stair_action && cmd->roll_set<=-.12f);
+        if (!held || m->wz_set!=0.f || m->vx_set<0.f) {
+            if (st.stage==STAIR_APPROACH) return stop_approach(m,STAIR_CANCEL,now);
+            return fail(STAIR_CANCEL);
+        }
+    } else if (!request || st.selector!=cmd->legL_mode) {
         if (st.stage>=STAIR_CONTACT && st.stage<=STAIR_RECOVER) return fail(STAIR_CANCEL);
         reset(m);
-        st.previous_run=active && (cmd->mode==1U || cmd->mode==2U);
+        st.previous_run=can && active && (cmd->mode==1U || cmd->mode==2U);
         return STAIR_PASS;
     }
     if (st.stage==STAIR_DONE) {
@@ -172,8 +299,14 @@ stair_output_t chassis_stair_prepare(chassis_move_t *m,const TwoBoardControlGimb
     Leg_state_t *l=&m->Left_Leg,*r=&m->Right_Leg;
     if (!active || !chassis_motors_ready() || !INS_balance_read(&imu) ||
         !isfinite(imu.angle_pitch) || !isfinite(imu.angle_roll) || !isfinite(imu.wy) ||
-        !isfinite(imu.ax) || !isfinite(imu.az) || !l->model_valid || !r->model_valid) {
-        if (st.stage==STAIR_APPROACH) {reset(m);return STAIR_PASS;}
+        !isfinite(imu.ax) || !isfinite(imu.az) || !isfinite(imu.wz) ||
+        !isfinite(l->leg_L) || !isfinite(r->leg_L) ||
+        !isfinite(l->leg_phi0) || !isfinite(r->leg_phi0) ||
+        !l->model_valid || !r->model_valid) {
+        if (st.stage==STAIR_APPROACH) {
+            if (g_stair.local_test) return stop_approach(m,STAIR_FEEDBACK,now);
+            reset(m);return STAIR_PASS;
+        }
         return fail(STAIR_FEEDBACK);
     }
     float p=-imu.angle_pitch;
@@ -184,13 +317,28 @@ stair_output_t chassis_stair_prepare(chassis_move_t *m,const TwoBoardControlGimb
     g_stair.left_angle=al;
     g_stair.right_angle=ar;
     if (st.stage==STAIR_APPROACH) {
-        if (CHASSIS_STAIR_DRIVE_ENABLE) {
+        if (g_stair.local_test) {
+            float forward=m->vx_set;
+            m->L_set=l->leg_L_set=r->leg_L_set=LOCAL_HEIGHT;
+            m->vx_set=m->wz_set=0.f;
+            if (g_stair.armed && forward==0.f) st.ready_neutral=1;
+            if (!g_stair.armed) st.ready_neutral=0;
+            if (!g_stair.moving && st.ready_neutral && forward>=.2f) {
+                g_stair.moving=1;st.run_since=now;
+            }
+            if (g_stair.moving) {
+                if (forward<.2f) return stop_approach(m,STAIR_CANCEL,now);
+                if (now-st.run_since>=STAIR_LOCAL_RUN_MS) return stop_approach(m,STAIR_TIMEOUT,now);
+                m->vx_set=fminf(forward,STAIR_LOCAL_VMAX_MPS);
+            }
+        } else if (CHASSIS_STAIR_DRIVE_ENABLE) {
             m->L_set=l->leg_L_set=r->leg_L_set=APPROACH_H;
             m->vx_set=clip(m->vx_set,1.0f);
             m->wz_set=0.f;
         }
         if (elapsed>5000U || dt>10U || l->leg_L>0.332 || r->leg_L>0.332) {
             g_stair.fault=dt>10U ? STAIR_TIMING : elapsed>5000U ? STAIR_TIMEOUT : STAIR_LIMIT;
+            if (g_stair.local_test) return stop_approach(m,g_stair.fault,now);
             if (CHASSIS_STAIR_DRIVE_ENABLE) {
                 m->vx_set=m->wz_set=0.f;
                 m->L_set=l->leg_L_set=r->leg_L_set=RL_DEFAULT_HEIGHT_M;
@@ -198,17 +346,34 @@ stair_output_t chassis_stair_prepare(chassis_move_t *m,const TwoBoardControlGimb
             enter(STAIR_DONE,now);
             return STAIR_PASS;
         }
-        if (!impact(m,&imu,now)) return STAIR_PASS;
+        int dynamic_hit=impact(m,&imu,now);
+        int stall_hit=detect_stall(m,now);
+        if (!dynamic_hit && !stall_hit) {
+            if (g_stair.local_test && g_stair.moving) {
+                if (!g_stair.armed) return stop_approach(m,STAIR_LIMIT,now);
+                if (now-st.run_since>350U && fabsf(g_stair.speed_mps)<.10f && !g_stair.stall_candidate) {
+                    if (!st.blocked) {st.blocked=1;st.blocked_since=now;}
+                    if (now-st.blocked_since>=600U) return stop_approach(m,STAIR_TIMEOUT,now);
+                } else st.blocked=0;
+            }
+            return STAIR_PASS;
+        }
+        g_stair.hit_kind=dynamic_hit ? STAIR_HIT_KNN : STAIR_HIT_STALL;
         g_stair.contact=1;
-        if (!CHASSIS_STAIR_DRIVE_ENABLE) return STAIR_PASS;
+        if (!g_stair.drive_enabled)
+            return g_stair.local_test?stop_approach(m,STAIR_OK,now):STAIR_PASS;
         /* Do not take over from a controller that has not completed its ramp
          * or from a stale/failed previous CAN output. */
         chassis_output_snapshot_t last;
         if (g_chassis_rl_ctrl.ramp_scale<1.f ||
             chassis_last_sent(&last)!=CHASSIS_OUTPUT_OK ||
-            last.owner!=CHASSIS_OWNER_RL || last.source!=CHASSIS_INPUT_CAN ||
+            last.owner!=CHASSIS_OWNER_RL || last.source!=chassis_selected_source ||
             (uint32_t)(xTaskGetTickCount()-last.tick)>CHASSIS_OUTPUT_MAX_AGE_TICKS)
-            return STAIR_PASS;
+            return g_stair.local_test?stop_approach(m,STAIR_FEEDBACK,now):STAIR_PASS;
+        g_stair.moving=0;
+        /* A confirmed stall starts at rest. Do not integrate residual approach speed. */
+        if (!dynamic_hit) st.speed=0.f;
+        /* Snapshot is CAN 1,2,3,4. apply() uses left ahead/back, right ahead/back. */
         st.tau[0]=clip(last.joint[2],MAX_TAU_NM);
         st.tau[1]=clip(last.joint[3],MAX_TAU_NM);
         st.tau[2]=clip(last.joint[1],MAX_TAU_NM);
@@ -249,13 +414,13 @@ stair_output_t chassis_stair_prepare(chassis_move_t *m,const TwoBoardControlGimb
         return fail(STAIR_TRACKING);
 
     float goal_a=g_stair.lean_angle,goal_l=LONG_M;
-    uint32_t duration=240U;
+    uint32_t duration=STAIR_CONTACT_MS;
     switch (st.stage) {
     case STAIR_CONTACT: break;
     case STAIR_SUPPORT: duration=0; break;
-    case STAIR_SWING: goal_a=BACK_SWING; duration=360U; break;
-    case STAIR_RETRACT: goal_a=BACK_SWING;goal_l=SHORT_M;duration=260U;break;
-    case STAIR_LAND: goal_a=g_stair.land_angle;goal_l=SHORT_M;duration=220U;break;
+    case STAIR_SWING: goal_a=BACK_SWING; duration=STAIR_SWING_MS; break;
+    case STAIR_RETRACT: goal_a=BACK_SWING;goal_l=SHORT_M;duration=STAIR_RETRACT_MS;break;
+    case STAIR_LAND: goal_a=g_stair.land_angle;goal_l=SHORT_M;duration=STAIR_LAND_MS;break;
     default: return fail(STAIR_CANCEL);
     }
     float u=duration ? ease(elapsed,duration) : 1.f;
@@ -309,7 +474,7 @@ void chassis_stair_apply(chassis_move_t *m)
     joint_motor_t *motors[4]={&m->Joint_Left_Ahead,&m->Joint_Left_Back,
                               &m->Joint_Right_Ahead,&m->Joint_Right_Back};
     float target[4],next[4];
-    if (!CHASSIS_STAIR_DRIVE_ENABLE || st.stage<STAIR_CONTACT || st.stage>STAIR_LAND) return;
+    if (!g_stair.drive_enabled || st.stage<STAIR_CONTACT || st.stage>STAIR_LAND) return;
     for (unsigned i=0;i<2;i++) {
         Leg_state_t *leg=legs[i];
         float sign=i ? 1.f : -1.f;
@@ -331,7 +496,7 @@ void chassis_stair_apply(chassis_move_t *m)
         if (!isfinite(e) || !isfinite(fb->Speed) || fabsf(e)>0.55f ||
             fabsf(fb->Speed)>25.f || fb->Status!=1U) {fail(STAIR_TRACKING);return;}
         /* Same raw encoder/torque convention as RL (both policy signs cancel). */
-        float cmd=clip(40.f*e-1.4f*fb->Speed,MAX_TAU_NM);
+        float cmd=clip(STAIR_JOINT_KP*e-STAIR_JOINT_KD*fb->Speed,MAX_TAU_NM);
         next[i]=st.tau[i]+clip(cmd-st.tau[i],slew);
     }
     for (unsigned i=0;i<4;i++) motors[i]->set_Tp=st.tau[i]=next[i];

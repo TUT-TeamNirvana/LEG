@@ -4,7 +4,7 @@
 #include "rm26_leg_parameters.h"
 #include "ClimbKNN.h"
 #define CHASSIS_STAIR_DRIVE_ENABLE 1
-enum {CHASSIS_INPUT_OFF,CHASSIS_INPUT_CAN,CHASSIS_ZERO_FORCE,CHASSIS_RL_CONTROL,
+enum {CHASSIS_INPUT_OFF,CHASSIS_INPUT_CAN,CHASSIS_INPUT_LOCAL,CHASSIS_ZERO_FORCE,CHASSIS_RL_CONTROL,
       CLIMB_THE_STAIRS,ZERO_FORCE,STANDING,FALL_DOWN,LEGS_TURN,LEGS_SHORT,
       CHASSIS_OWNER_POSITION,CHASSIS_OWNER_RL,CHASSIS_OUTPUT_OK,
       RL_PHASE_ACTIVE,RL_PHASE_TRIP};
@@ -16,12 +16,13 @@ typedef struct {Joint_Motor_t *chassis_motor_measure;float set_Tp;} joint_motor_
 typedef struct {double leg_L,leg_phi0,leg_d_L,hip_q1,hip_q2;float leg_L_set,leg_phi0_set,hip_q1_set,hip_q2_set;
     int inverse_status,inverse_valid,model_valid;rm26_leg_model_t model;} Leg_state_t;
 typedef struct {double kf_dx,wheel_dx,wheel_dx_Gap;} state_t;
-typedef struct {int mode,legL_mode;} TwoBoardControlGimbal_t;
+typedef struct {int mode,legL_mode;float roll_set;} TwoBoardControlGimbal_t;
 typedef struct {int chassis_mode,chassis_state,chassis_climb_stage;float ClimbFlag,vx_set,wz_set,L_set;
     Leg_state_t Left_Leg,Right_Leg;state_t Leg_State;
     joint_motor_t Joint_Left_Back,Joint_Left_Ahead,Joint_Right_Ahead,Joint_Right_Back,Wheel_Left,Wheel_Right;} chassis_move_t;
 typedef struct {int owner,source;uint32_t tick;float joint[4];} chassis_output_snapshot_t;
 static int chassis_selected_source=CHASSIS_INPUT_CAN;
+static uint8_t chassis_selected_stair_action;
 static struct {float ramp_scale;} g_chassis_rl_ctrl={1};
 static INS_data_t imu;
 static int INS_balance_read(INS_data_t *i){*i=imu;return 1;}
@@ -39,8 +40,8 @@ static TwoBoardControlGimbal_t cmd;
 __declspec(dllexport) void begin(int h,double speed,double *pre){
     memset(&car,0,sizeof(car)); reset(&car);
     car.chassis_mode=CHASSIS_RL_CONTROL;cmd=(TwoBoardControlGimbal_t){7,h==150?1:3};
-    car.Joint_Left_Back.chassis_motor_measure=motors;
-    car.Joint_Left_Ahead.chassis_motor_measure=motors+1;
+    car.Joint_Left_Ahead.chassis_motor_measure=motors;
+    car.Joint_Left_Back.chassis_motor_measure=motors+1;
     car.Joint_Right_Ahead.chassis_motor_measure=motors+2;
     car.Joint_Right_Back.chassis_motor_measure=motors+3;
     for(int i=0;i<2;i++){
@@ -58,13 +59,13 @@ __declspec(dllexport) void tick(int ms,double *x,double *out){
     for(int i=0;i<2;i++){
         Leg_state_t *leg=i?&car.Right_Leg:&car.Left_Leg;
         Joint_Motor_t *q=motors+2*i;
-        leg->hip_q1=q[i].Position;leg->hip_q2=q[1-i].Position;
+        leg->hip_q1=q[1].Position;leg->hip_q2=q[0].Position;
         rm26_leg_pose_t pose={0};float dl=0,da=0;
         leg->model_valid=rm26_leg_solve(&leg->model,q[0].Position,q[1].Position,q[0].Speed,q[1].Speed,&pose,&dl,&da)==0;
         leg->leg_L=pose.length;leg->leg_phi0=pose.theta;leg->leg_d_L=dl;
     }
     int drive=chassis_stair_prepare(&car,&cmd,ms);
-    joint_motor_t *joints[]={&car.Joint_Left_Back,&car.Joint_Left_Ahead,&car.Joint_Right_Ahead,&car.Joint_Right_Back};
+    joint_motor_t *joints[]={&car.Joint_Left_Ahead,&car.Joint_Left_Back,&car.Joint_Right_Ahead,&car.Joint_Right_Back};
     for(int j=0;j<4;j++) joints[j]->set_Tp=0;
     if(drive==STAIR_POSITION) chassis_stair_apply(&car);
     for(int j=0;j<4;j++) out[j]=joints[j]->set_Tp;

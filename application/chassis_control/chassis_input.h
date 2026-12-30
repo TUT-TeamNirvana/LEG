@@ -24,6 +24,7 @@ void chassis_input_status(chassis_input_status_t *out);
 
 extern TwoBoardControlGimbal_t local_dr16_input, gimbal_can_input;
 extern chassis_input_source_t chassis_selected_source;
+extern uint8_t chassis_selected_stair_action;
 extern float chassis_selected_height_m;
 extern float chassis_selected_rl_height_m;
 extern int8_t chassis_selected_spin_direction;

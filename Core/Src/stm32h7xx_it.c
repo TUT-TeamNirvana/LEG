@@ -283,6 +283,12 @@ void USART1_IRQHandler(void)
   /* USER CODE END USART1_IRQn 1 */
 }
 
+void EXTI15_10_IRQHandler(void)
+{
+  HAL_GPIO_EXTI_IRQHandler(ACC_INT_Pin);
+  HAL_GPIO_EXTI_IRQHandler(GYRO_INT_Pin);
+}
+
 /**
   * @brief This function handles DMA1 stream7 global interrupt.
   */

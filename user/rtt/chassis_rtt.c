@@ -1,4 +1,5 @@
 #include "chassis_rtt.h"
+#include "chassis_stair.h"
 #include "chassis_rl_controller.h"
 #include "chassis_rl_shadow.h"
 #include "Small_Stool_test/small_stool.h"
@@ -14,6 +15,84 @@
 
 extern bmi088_real_data_t bmi088_real_data;
 extern QEKF_INS_t QEKF_INS;
+
+/* Channel 3, little-endian ST02. Single writer in the chassis task, no
+ * formatting, no waiting. Sequence includes records skipped by a full ring. */
+static uint8_t stair_buffer[32768] __attribute__((section(".rtt"), aligned(32)));
+static int stair_ready;
+void chassis_stair_rtt_init(void)
+{
+    stair_ready=SEGGER_RTT_ConfigUpBuffer(3,"STAIR",stair_buffer,sizeof(stair_buffer),
+                                            SEGGER_RTT_MODE_NO_BLOCK_SKIP)>=0;
+}
+void chassis_stair_rtt_sample(const chassis_move_t *m)
+{
+    static struct {
+        char id[4];
+        uint32_t seq,ms,drops,elapsed;
+        uint8_t stage,fault,flags,source,owner,gate,step_cm,rl_phase;
+        int16_t wheel[2];
+        float vx,height,confidence,speed,ax,az,pitch,roll,wy,filtered,wheel_dx,wheel_gap;
+        float length[2],angle[2],ref_l,ref_a,forward,wheel_x,gap,load[2];
+        float q[4],dq[6],joint[4],torque[4];
+        float filtered_speed,approach_cmd,wheel_mps[2],wheel_nm[2];
+        uint16_t stall_ms,impact_ms;
+        uint8_t hit_kind,stall_mask,stall_candidate,reserved;
+    } r={.id={'S','T','0','2'}};
+    _Static_assert(sizeof(r)==228,"ST02 decoder layout");
+    static uint32_t last,tail;
+    static uint8_t recording;
+    uint32_t now=HAL_GetTick();
+    if (!stair_ready) return;
+    if (g_stair.local_test && g_stair.stage!=STAIR_DONE && g_stair.stage!=STAIR_FAULT) {
+        recording=1;tail=now;
+    }
+    if (!recording) return;
+    if (now-tail>500U) {recording=0;return;}
+    if (now-last<2U && r.stage==g_stair.stage && r.fault==g_stair.fault &&
+        r.stall_candidate==g_stair.stall_candidate &&
+        ((r.flags>>3)&1U)==g_stair.detecting) return;
+    last=now;
+    chassis_state_snapshot_t s;
+    chassis_output_snapshot_t o;
+    if (!chassis_control_get_state(&s) || !chassis_control_get_output(&o)) return;
+    ++r.seq;r.ms=now;r.elapsed=g_stair.elapsed_ms;
+    r.stage=g_stair.stage;r.fault=g_stair.fault;
+    r.flags=g_stair.drive_enabled | (g_stair.armed<<1) | (g_stair.moving<<2) |
+            (g_stair.detecting<<3) | (g_stair.contact<<4) | (g_stair.support<<5) |
+            (g_stair.landed<<6) | (g_stair.local_test<<7);
+    r.source=o.source;r.owner=o.owner;r.gate=g_chassis_output_status;
+    r.step_cm=g_stair.step_cm;r.rl_phase=chassis_rl_controller_phase();
+    r.wheel[0]=o.wheel_left;r.wheel[1]=o.wheel_right;
+    r.vx=s.vx_command;r.height=s.height_command;r.confidence=g_stair.confidence;
+    r.speed=.5f*(s.dq[5]-s.dq[4])*.0635f;r.ax=s.imu.ax;r.az=s.imu.az;
+    r.pitch=-s.imu.angle_pitch;r.roll=s.imu.angle_roll;r.wy=s.imu.wy;
+    r.filtered=m->Leg_State.kf_dx;r.wheel_dx=m->Leg_State.wheel_dx;
+    r.wheel_gap=m->Leg_State.wheel_dx_Gap;
+    r.length[0]=m->Left_Leg.leg_L;r.length[1]=m->Right_Leg.leg_L;
+    r.angle[0]=g_stair.left_angle;r.angle[1]=g_stair.right_angle;
+    r.ref_l=g_stair.length_ref;r.ref_a=g_stair.angle_ref;
+    r.forward=g_stair.forward_m;r.wheel_x=g_stair.wheel_x_m;r.gap=g_stair.wheel_clearance_m;
+    r.load[0]=g_stair.left_load;r.load[1]=g_stair.right_load;
+    memcpy(r.q,s.q,sizeof(r.q));memcpy(r.dq,s.dq,sizeof(r.dq));
+    memcpy(r.joint,o.joint,sizeof(r.joint));
+    r.torque[0]=m->Joint_Right_Back.chassis_motor_measure->Torque;
+    r.torque[1]=m->Joint_Right_Ahead.chassis_motor_measure->Torque;
+    r.torque[2]=m->Joint_Left_Ahead.chassis_motor_measure->Torque;
+    r.torque[3]=m->Joint_Left_Back.chassis_motor_measure->Torque;
+    r.filtered_speed=g_stair.filtered_speed;
+    r.approach_cmd=g_stair.approach_cmd;
+    for (unsigned i=0;i<2;i++) {
+        r.wheel_mps[i]=g_stair.wheel_mps[i];
+        r.wheel_nm[i]=g_stair.wheel_nm[i];
+    }
+    r.stall_ms=g_stair.stall_ms;
+    r.impact_ms=g_stair.impact_ms;
+    r.hit_kind=g_stair.hit_kind;
+    r.stall_mask=g_stair.stall_mask;
+    r.stall_candidate=g_stair.stall_candidate;
+    if (SEGGER_RTT_Write(3,&r,sizeof(r))!=sizeof(r)) ++r.drops;
+}
 
 /* Channel 2, non-blocking. Channel 0 is for chassis text and 1 for SystemView.
  * The lower priority test task copies one complete INS iteration with no
@@ -54,6 +133,74 @@ static void imu_rtt_poll(void)
     SEGGER_RTT_Write(2, &sample, sizeof(sample));
 }
 
+/* Keep short strokes and support visible independently of the slow LR log.
+ * Only copy under the lock. The test task formats and writes non-blocking. */
+static void righting_rtt_poll(uint32_t ms)
+{
+    static const char *const stages[] = {"IDLE", "SIDE", "FLIP", "TUCK", "STAB", "SUPPORT"};
+    static uint32_t last, drops;
+    static uint8_t active, stage, assist, pushing, sweeping, blending;
+    static char line[448];
+    if (chassis_rl_controller_phase() != RL_PHASE_RIGHTING) {
+        active = 0;
+        return;
+    }
+    chassis_righting_diag_t rd;
+    chassis_state_snapshot_t s;
+    float cmd[4], fb[4];
+    taskENTER_CRITICAL();
+    chassis_rl_get_righting_diag(&rd);
+    uint8_t push = rd.assist_push != 0.f;
+    if (active && ms - last < 20U && stage == rd.stage && assist == rd.assist_active &&
+        pushing == push && sweeping == rd.sweeping && blending == rd.blending) {
+        taskEXIT_CRITICAL();
+        return;
+    }
+    if (chassis_rl_controller_phase() != RL_PHASE_RIGHTING || !chassis_control_get_state(&s) ||
+        s.mode != CHASSIS_RL_CONTROL || xTaskGetTickCount() - s.tick > CHASSIS_OUTPUT_MAX_AGE_TICKS) {
+        taskEXIT_CRITICAL();
+        return;
+    }
+    fb[0] = get_joint_left_back_measure_point()->Torque;
+    fb[1] = get_joint_left_ahead_measure_point()->Torque;
+    fb[2] = get_joint_right_back_measure_point()->Torque;
+    fb[3] = get_joint_right_ahead_measure_point()->Torque;
+    for (unsigned i = 0; i < 4; ++i) cmd[i] = g_chassis_rl_ctrl.joint_cmd[i];
+    taskEXIT_CRITICAL();
+    active = 1;
+    last = ms;
+    stage = rd.stage;
+    assist = rd.assist_active;
+    pushing = push;
+    sweeping = rd.sweeping;
+    blending = rd.blending;
+    const char *stg = stage < sizeof(stages)/sizeof(stages[0]) ? stages[stage] : "UNK";
+    for (unsigned i = 0; i < 4; ++i) {
+        cmd[i] *= g_rl_joint_torque_sign[i];
+        fb[i] *= g_rl_joint_torque_sign[i];
+    }
+    int n = snprintf(line, sizeof(line),
+        "RG t=%lu stg=%s bl=%u stb=%lu stl=%lu trv=%ld g=%ld,%ld,%ld w=%ld,%ld "
+        "quiet=%lu retries=%u assist=%u mixPermil=%ld rb_mNm=%ld "
+        "dir=%d sweep=%u pf_mrad=%ld push_mNm=%ld q_mrad=%ld,%ld ref_mrad=%ld,%ld "
+        "goal_mrad=%ld,%ld cmd_mNm=%ld,%ld,%ld,%ld fb_mNm=%ld,%ld,%ld,%ld drops=%lu\n",
+        (unsigned long)ms, stg, blending, (unsigned long)rd.stable_ms, (unsigned long)rd.stalled_ms,
+        lroundf(rd.max_travel * 1000.f),
+        lroundf(s.gravity[0]*1000.f), lroundf(s.gravity[1]*1000.f), lroundf(s.gravity[2]*1000.f),
+        lroundf(-s.imu.wx*1000.f), lroundf(-s.imu.wy*1000.f),
+        (unsigned long)rd.tuck_quiet_ms, rd.assist_count, assist,
+        lroundf(rd.wheel_mix*1000.f), lroundf(rd.rollback_nm*1000.f),
+        (int)rd.assist_dir, sweeping, lroundf(rd.pitch_filt*1000.f), lroundf(rd.assist_push*1000.f),
+        lroundf(rd.measured_center[0]*1000.f), lroundf(rd.measured_center[1]*1000.f),
+        lroundf(rd.ref_center[0]*1000.f), lroundf(rd.ref_center[1]*1000.f),
+        lroundf(rd.assist_center[0]*1000.f), lroundf(rd.assist_center[1]*1000.f),
+        lroundf(cmd[0]*1000.f), lroundf(cmd[1]*1000.f), lroundf(cmd[2]*1000.f), lroundf(cmd[3]*1000.f),
+        lroundf(fb[0]*1000.f), lroundf(fb[1]*1000.f), lroundf(fb[2]*1000.f), lroundf(fb[3]*1000.f),
+        (unsigned long)drops);
+    if (n <= 0 || n >= (int)sizeof(line) || SEGGER_RTT_Write(0, line, (unsigned)n) != (unsigned)n)
+        ++drops;
+}
+
 static void format_foot(char buf[32], int valid, const float *xy)
 {
     if (valid && isfinite(xy[0]) && isfinite(xy[1]))
@@ -77,6 +224,7 @@ void chassis_rtt_poll(void)
     static char line[384];
     chassis_input_status_t rc;
     chassis_input_status(&rc);
+    righting_rtt_poll(rc.ms);
     if (prev.online && !rc.online) {
         ++drops;
         loss_age = rc.age_ms;
@@ -138,6 +286,13 @@ void chassis_rtt_poll(void)
         lroundf(v_l * 1000), lroundf(v_r * 1000),
         fresh ? lroundf(s.wz_command * 1000) : 0L, fresh ? lroundf(-s.imu.wz * 1000) : 0L);
     if (n > 0 && n < (int)sizeof(line)) SEGGER_RTT_Write(0, line, (unsigned)n);
+    if (g_stair.local_test) {
+        n=snprintf(line,sizeof(line),"STAIR150 t=%lu drive=%u stage=%u fault=%u ready=%u moving=%u hit=%u kind=%u mask=%02x stall_ms=%u\n",
+            (unsigned long)rc.ms,g_stair.drive_enabled,g_stair.stage,g_stair.fault,
+            g_stair.armed,g_stair.moving,g_stair.contact,g_stair.hit_kind,
+            g_stair.stall_mask,g_stair.stall_ms);
+        if (n>0 && n<(int)sizeof(line)) SEGGER_RTT_Write(0,line,(unsigned)n);
+    }
     if (rl_running) {
         /* Undo LR sign reversal to match the policy's right-handed FLU axes. */
         const float mdeg_per_rad = 57295.7795f;
@@ -156,23 +311,6 @@ void chassis_rtt_poll(void)
             lroundf(-s.imu.wz * 1000.f), lroundf((policy_vx-trim) * 1000.f),
             lroundf(trim * 1000.f), lroundf(policy_vx * 1000.f),
             (unsigned long)boost_ticks, lroundf(last_boost * 1000.f));
-        if (n > 0 && n < (int)sizeof(line)) SEGGER_RTT_Write(0, line, (unsigned)n);
-    }
-    if (fresh && s.mode == CHASSIS_RL_CONTROL && rl_phase == RL_PHASE_RIGHTING) {
-        static const char *const rg_stg[] = {"IDLE", "SIDE", "FLIP", "TUCK", "STAB", "SUPPORT"};
-        chassis_righting_diag_t rd;
-        chassis_rl_get_righting_diag(&rd);
-        const char *stg = rd.stage < sizeof(rg_stg)/sizeof(rg_stg[0]) ? rg_stg[rd.stage] : "UNK";
-        n = snprintf(line, sizeof(line),
-            "RG t=%lu stg=%s bl=%u stb=%lu stl=%lu trv=%ld g=%ld,%ld,%ld w=%ld,%ld quiet=%lu retries=%u assist=%u mixPermil=%ld rb_mNm=%ld\n",
-            (unsigned long)rc.ms, stg, rd.blending,
-            (unsigned long)rd.stable_ms, (unsigned long)rd.stalled_ms,
-            lroundf(rd.max_travel * 1000.0f),
-            lroundf(s.gravity[0] * 1000.0f), lroundf(s.gravity[1] * 1000.0f),
-            lroundf(s.gravity[2] * 1000.0f),
-            lroundf(-s.imu.wx * 1000.0f), lroundf(-s.imu.wy * 1000.0f),
-            (unsigned long)rd.tuck_quiet_ms, (unsigned)rd.assist_count, (unsigned)rd.assist_active,
-            lroundf(rd.wheel_mix * 1000.f), lroundf(rd.rollback_nm * 1000.f));
         if (n > 0 && n < (int)sizeof(line)) SEGGER_RTT_Write(0, line, (unsigned)n);
     }
     if (!QEKF_INS.UpdateCount || rc.ms < 3000U) {

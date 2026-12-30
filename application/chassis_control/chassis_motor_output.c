@@ -43,10 +43,9 @@ void chassis_motor_output_send(void)
     uint8_t offline = !chassis_motors_ready();
     (void)chassis_control_get_output(&requested);
     chassis_input_status(&input);
-    /* Explicit zero-force switch positions override even a previous hold snapshot. */
+    /* The selector rejects MID/MID unless the local stair transition was valid. */
     uint8_t blocked = requested.source == CHASSIS_INPUT_OFF ||
-                      (input.online && (input.left == RC_SW_DOWN ||
-                       (input.left == RC_SW_MID && input.right == RC_SW_MID))) ||
+                      (input.online && input.left == RC_SW_DOWN) ||
                       requested.source != input.source;
     chassis_output_status_t status = chassis_output_gate(&requested, (uint32_t)xTaskGetTickCount(),
                                                  offline, blocked, &sent);

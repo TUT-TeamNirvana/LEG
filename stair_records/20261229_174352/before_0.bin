@@ -1,0 +1,29 @@
+LR t=200 n=0 age=200 rc=0 L=0 R=0 can=0 src=OFF mode=WAIT motors=00 CH1=0 Hset_mm=-1 Lmm=NA Rmm=NA gate=NO_TX W=0,0 JmNm=0,0,0,0 drops=0 lastAge=0 phase=- rlFault=0 bal=0 rpm=0,0 vmmps=0,0 yawCmd_mrad_s=0 yaw_mrad_s=0
+IMU t=200 attempts=1 IDs=1e,00 errors=00,00 spi_errors=0
+LR t=400 n=0 age=400 rc=0 L=0 R=0 can=0 src=OFF mode=WAIT motors=00 CH1=0 Hset_mm=-1 Lmm=NA Rmm=NA gate=NO_TX W=0,0 JmNm=0,0,0,0 drops=0 lastAge=0 phase=- rlFault=0 bal=0 rpm=0,0 vmmps=0,0 yawCmd_mrad_s=0 yaw_mrad_s=0
+IMU t=400 attempts=1 IDs=1e,00 errors=00,00 spi_errors=0
+LR t=600 n=0 age=600 rc=0 L=0 R=0 can=0 src=OFF mode=WAIT motors=00 CH1=0 Hset_mm=-1 Lmm=NA Rmm=NA gate=NO_TX W=0,0 JmNm=0,0,0,0 drops=0 lastAge=0 phase=- rlFault=0 bal=0 rpm=0,0 vmmps=0,0 yawCmd_mrad_s=0 yaw_mrad_s=0
+IMU t=600 attempts=1 IDs=1e,00 errors=00,00 spi_errors=0
+LR t=800 n=0 age=800 rc=0 L=0 R=0 can=0 src=OFF mode=WAIT motors=3c CH1=0 Hset_mm=-1 Lmm=NA Rmm=NA gate=WAIT W=0,0 JmNm=0,0,0,0 drops=0 lastAge=0 phase=- rlFault=0 bal=0 rpm=0,0 vmmps=0,0 yawCmd_mrad_s=0 yaw_mrad_s=0
+IMU t=800 attempts=1 IDs=1e,00 errors=00,00 spi_errors=0
+LR t=1000 n=0 age=1000 rc=0 L=0 R=0 can=0 src=OFF mode=WAIT motors=3c CH1=0 Hset_mm=-1 Lmm=NA Rmm=NA gate=WAIT W=0,0 JmNm=0,0,0,0 drops=0 lastAge=0 phase=- rlFault=0 bal=0 rpm=0,0 vmmps=0,0 yawCmd_mrad_s=0 yaw_mrad_s=0
+IMU t=1000 attempts=1 IDs=1e,00 errors=00,00 spi_errors=0
+LR t=1200 n=0 age=1200 rc=0 L=0 R=0 can=0 src=OFF mode=WAIT motors=3c CH1=0 Hset_mm=-1 Lmm=NA Rmm=NA gate=WAIT W=0,0 JmNm=0,0,0,0 drops=0 lastAge=0 phase=- rlFault=0 bal=0 rpm=0,0 vmmps=0,0 yawCmd_mrad_s=0 yaw_mrad_s=0
+IMU t=1200 attempts=1 IDs=1e,0f errors=00,00 spi_errors=0
+LR t=1400 n=0 age=1400 rc=0 L=0 R=0 can=0 src=OFF mode=WAIT motors=3c CH1=0 Hset_mm=-1 Lmm=NA Rmm=NA gate=WAIT W=0,0 JmNm=0,0,0,0 drops=0 lastAge=0 phase=- rlFault=0 bal=0 rpm=0,0 vmmps=0,0 yawCmd_mrad_s=0 yaw_mrad_s=0
+IMU t=1400 attempts=1 IDs=1e,0f errors=00,00 spi_errors=0
+LR t=1600 n=0 age=1600 rc=0 L=0 R=0 can=0 src=OFF mode=WAIT motors=3c CH1=0 Hset_mm=-1 Lmm=NA Rmm=NA gate=WAIT W=0,0 JmNm=0,0,0,0 drops=0 lastAge=0 phase=- rlFault=0 bal=0 rpm=0,0 vmmps=0,0 yawCmd_mrad_s=0 yaw_mrad_s=0
+IMU t=1600 attempts=1 IDs=1e,0f errors=00,00 spi_errors=0
+LR t=1800 n=0 age=1800 rc=0 L=0 R=0 can=0 src=OFF mode=ZERO motors=3f CH1=0 Hset_mm=-1 Lmm=112,-23 Rmm=70,-87 gate=OFFLINE W=0,0 JmNm=0,0,0,0 drops=0 lastAge=0 phase=- rlFault=0 bal=0 rpm=0,0 vmmps=0,0 yawCmd_mrad_s=0 yaw_mrad_s=-2
+IMU t=1800 attempts=1 IDs=1e,0f errors=00,00 spi_errors=0
+LR t=2000 n=0 age=2000 rc=0 L=0 R=0 can=0 src=OFF mode=ZERO motors=3f CH1=0 Hset_mm=-1 Lmm=112,-23 Rmm=70,-87 gate=OFFLINE W=0,0 JmNm=0,0,0,0 drops=0 lastAge=0 phase=- rlFault=0 bal=0 rpm=0,0 vmmps=0,0 yawCmd_mrad_s=0 yaw_mrad_s=1
+IMU t=2000 attempts=1 IDs=1e,0f errors=00,00 spi_errors=0
+LR t=2200 n=0 age=2200 rc=0 L=0 R=0 can=0 src=OFF mode=ZERO motors=3f CH1=0 Hset_mm=-1 Lmm=112,-23 Rmm=70,-87 gate=OFFLINE W=0,0 JmNm=0,0,0,0 drops=0 lastAge=0 phase=- rlFault=0 bal=0 rpm=0,0 vmmps=0,0 yawCmd_mrad_s=0 yaw_mrad_s=-4
+IMU t=2200 attempts=1 IDs=1e,0f errors=00,00 spi_errors=0
+LR t=2400 n=0 age=2400 rc=0 L=0 R=0 can=0 src=OFF mode=ZERO motors=3f CH1=0 Hset_mm=-1 Lmm=112,-23 Rmm=70,-87 gate=OFFLINE W=0,0 JmNm=0,0,0,0 drops=0 lastAge=0 phase=- rlFault=0 bal=0 rpm=0,0 vmmps=0,0 yawCmd_mrad_s=0 yaw_mrad_s=-1
+IMU t=2400 attempts=1 IDs=1e,0f errors=00,00 spi_errors=0
+LR t=2600 n=0 age=2600 rc=0 L=0 R=0 can=0 src=OFF mode=ZERO motors=3f CH1=0 Hset_mm=-1 Lmm=112,-23 Rmm=70,-87 gate=OFFLINE W=0,0 JmNm=0,0,0,0 drops=0 lastAge=0 phase=- rlFault=0 bal=0 rpm=0,0 vmmps=0,0 yawCmd_mrad_s=0 yaw_mrad_s=-4
+IMU t=2600 attempts=1 IDs=1e,0f errors=00,00 spi_errors=0
+LR t=2800 n=0 age=2800 rc=0 L=0 R=0 can=0 src=OFF mode=ZERO motors=3f CH1=0 Hset_mm=-1 Lmm=112,-23 Rmm=70,-87 gate=OFFLINE W=0,0 JmNm=0,0,0,0 drops=0 lastAge=0 phase=- rlFault=0 bal=0 rpm=0,0 vmmps=0,0 yawCmd_mrad_s=0 yaw_mrad_s=2
+IMU t=2800 attempts=1 IDs=1e,0f errors=00,00 spi_errors=0
+RG t=5939 stg=TUCK bl=0 stb=0 stl=0 trv=0 g=-13,94,-996 w=-1,11 quiet=0 retries=0 assist=0 mixPermil=0 rb_mNm=0

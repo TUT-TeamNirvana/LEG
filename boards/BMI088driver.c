@@ -1,7 +1,11 @@
 #include "BMI088driver.h"
 #include "BMI088reg.h"
 #include "BMI088Middleware.h"
-#include "bsp_spi.h"
+#include "spi.h"
+#include "FreeRTOS.h"
+#include "task.h"
+#include "queue.h"
+#include <string.h>
 
 volatile bmi088_diag_t bmi088_diag;
 float BMI088_ACCEL_SEN = BMI088_ACCEL_3G_SEN;
@@ -21,13 +25,6 @@ float BMI088_GYRO_SEN = BMI088_GYRO_2000_SEN;
         (data) = BMI088_read_write_byte(0x55);  \
         BMI088_ACCEL_NS_H();                    \
     }
-#define BMI088_accel_read_muli_reg(reg, data, len) \
-    {                                              \
-        BMI088_ACCEL_NS_L();                       \
-        BMI088_read_write_byte((reg) | 0x80);      \
-        BMI088_read_muli_reg(reg, data, len);      \
-        BMI088_ACCEL_NS_H();                       \
-    }
 
 #define BMI088_gyro_write_single_reg(reg, data) \
     {                                           \
@@ -41,16 +38,9 @@ float BMI088_GYRO_SEN = BMI088_GYRO_2000_SEN;
         BMI088_read_single_reg((reg), &(data)); \
         BMI088_GYRO_NS_H();                     \
     }
-#define BMI088_gyro_read_muli_reg(reg, data, len)   \
-    {                                               \
-        BMI088_GYRO_NS_L();                         \
-        BMI088_read_muli_reg((reg), (data), (len)); \
-        BMI088_GYRO_NS_H();                         \
-    }
 
 static void BMI088_write_single_reg(uint8_t reg, uint8_t data);
 static void BMI088_read_single_reg(uint8_t reg, uint8_t *return_data);
-static void BMI088_read_muli_reg(uint8_t reg, uint8_t *buf, uint8_t len);
 static uint8_t bmi088_accel_init(void);
 static uint8_t bmi088_gyro_init(void);
 
@@ -215,53 +205,216 @@ uint8_t bmi088_gyro_init(void)
 
     return BMI088_NO_ERROR;
 }
-/**
-************************************************************************
-* @brief:      	BMI088_read(float gyro[3], float accel[3], float *temperate)
-* @param:       gyro - 陀螺仪数据数组 (x, y, z)
-* @param:       accel - 加速度计数据数组 (x, y, z)
-* @param:       temperate - 温度数据指针
-* @retval:     	1 on valid gyro ID and successful SPI transfers, 0 on read failure
-* @details:    	读取BMI088传感器数据，包括加速度、陀螺仪和温度
-************************************************************************
-**/
-uint8_t BMI088_read(float gyro[3], float accel[3], float *temperate)
+
+/* The EXTI and SPI2 IRQs have equal priority. Only one CS may be low.
+ * Both DMA IRQs run first so HAL has released both streams at SPI EOT. */
+enum { STOPPED, IDLE, READ_ACCEL, READ_TEMP, READ_GYRO };
+static volatile uint8_t transfer = STOPPED;
+static volatile uint16_t pending_pins;
+
+/* DMA1/2 cannot access DTCM. Each buffer owns a complete M7 cache line. */
+__attribute__((section(".AXI_SRAM"), aligned(32))) static uint8_t tx[32];
+__attribute__((section(".AXI_SRAM"), aligned(32))) static uint8_t rx[32];
+
+typedef struct {
+    uint8_t accel[6], temp[2], gyro[6];
+    uint8_t accel_valid, gyro_id;
+    TickType_t accel_tick, gyro_tick;
+} raw_sample_t;
+
+static raw_sample_t latest;
+static QueueHandle_t samples;
+#define SAMPLE_TIMEOUT pdMS_TO_TICKS(5)
+
+static void deselect(void)
 {
-    uint8_t buf[8] = {0, 0, 0, 0, 0, 0};
-    int16_t bmi088_raw_temp;
-    uint32_t errors = bmi088_diag.spi_errors;
+    BMI088_ACCEL_NS_H();
+    BMI088_GYRO_NS_H();
+}
 
-    BMI088_accel_read_muli_reg(BMI088_ACCEL_XOUT_L, buf, 6);
+static void publish_from_isr(void)
+{
+    BaseType_t wake = pdFALSE;
+    xQueueOverwriteFromISR(samples, &latest, &wake);
+    portYIELD_FROM_ISR(wake);
+}
 
-    bmi088_raw_temp = (int16_t)((buf[1]) << 8) | buf[0];
-    accel[0] = bmi088_raw_temp * BMI088_ACCEL_SEN;
-    bmi088_raw_temp = (int16_t)((buf[3]) << 8) | buf[2];
-    accel[1] = bmi088_raw_temp * BMI088_ACCEL_SEN;
-    bmi088_raw_temp = (int16_t)((buf[5]) << 8) | buf[4];
-    accel[2] = bmi088_raw_temp * BMI088_ACCEL_SEN;
+static void fail_from_isr(void)
+{
+    transfer = STOPPED;
+    deselect();
+    ++bmi088_diag.spi_errors;
+    latest.accel_valid = 0;
+    publish_from_isr();
+}
 
-    BMI088_gyro_read_muli_reg(BMI088_GYRO_CHIP_ID, buf, 8);
-    uint8_t gyro_ok = buf[0] == BMI088_GYRO_CHIP_ID_VALUE;
-    if(gyro_ok)
+static void start_transfer(uint8_t kind, uint8_t reg, uint16_t length)
+{
+    transfer = kind;
+    tx[0] = reg | 0x80U;
+    SCB_CleanDCache_by_Addr(tx, sizeof(tx));
+    SCB_InvalidateDCache_by_Addr(rx, sizeof(rx));
+    if (kind == READ_GYRO)
+        BMI088_GYRO_NS_L();
+    else
+        BMI088_ACCEL_NS_L();
+
+    if (HAL_SPI_TransmitReceive_DMA(&hspi2, tx, rx, length) != HAL_OK)
+        fail_from_isr();
+}
+
+static void service_pending(void)
+{
+    /* Coalesce repeated edges while busy. A simultaneous accel update
+     * should be available to the gyro frame that wakes the 1 kHz EKF. */
+    if (pending_pins & ACC_INT_Pin)
     {
-        bmi088_raw_temp = (int16_t)((buf[3]) << 8) | buf[2];
-        gyro[0] = bmi088_raw_temp * BMI088_GYRO_SEN;
-        bmi088_raw_temp = (int16_t)((buf[5]) << 8) | buf[4];
-        gyro[1] = bmi088_raw_temp * BMI088_GYRO_SEN;
-        bmi088_raw_temp = (int16_t)((buf[7]) << 8) | buf[6];
-        gyro[2] = bmi088_raw_temp * BMI088_GYRO_SEN;
+        pending_pins &= ~ACC_INT_Pin;
+        start_transfer(READ_ACCEL, BMI088_ACCEL_XOUT_L, 8);
     }
-    BMI088_accel_read_muli_reg(BMI088_TEMP_M, buf, 2);
-
-    bmi088_raw_temp = (int16_t)((buf[0] << 3) | (buf[1] >> 5));
-
-    if (bmi088_raw_temp > 1023)
+    else if (pending_pins & GYRO_INT_Pin)
     {
-        bmi088_raw_temp -= 2048;
+        pending_pins &= ~GYRO_INT_Pin;
+        start_transfer(READ_GYRO, BMI088_GYRO_CHIP_ID, 9);
+    }
+}
+
+void HAL_GPIO_EXTI_Callback(uint16_t pin)
+{
+    if (transfer == STOPPED || (pin != ACC_INT_Pin && pin != GYRO_INT_Pin))
+        return;
+
+    pending_pins |= pin;
+    if (transfer == IDLE)
+        service_pending();
+}
+
+void HAL_SPI_TxRxCpltCallback(SPI_HandleTypeDef *hspi)
+{
+    if (hspi != &hspi2 || transfer == STOPPED || transfer == IDLE)
+        return;
+
+    deselect();
+    SCB_InvalidateDCache_by_Addr(rx, sizeof(rx));
+    switch (transfer)
+    {
+        case READ_ACCEL:
+            /* Accel SPI reads include a dummy byte after the address. */
+            memcpy(latest.accel, rx + 2, sizeof(latest.accel));
+            start_transfer(READ_TEMP, BMI088_TEMP_M, 4);
+            return;
+        case READ_TEMP:
+            memcpy(latest.temp, rx + 2, sizeof(latest.temp));
+            latest.accel_tick = xTaskGetTickCountFromISR();
+            latest.accel_valid = 1;
+            ++bmi088_diag.accel_frames;
+            break;
+        case READ_GYRO:
+            /* Gyro burst starts at CHIP_ID (0x00), then XYZ at 0x02. */
+            latest.gyro_id = rx[1];
+            memcpy(latest.gyro, rx + 3, sizeof(latest.gyro));
+            latest.gyro_tick = xTaskGetTickCountFromISR();
+            if (latest.gyro_tick - latest.accel_tick > SAMPLE_TIMEOUT)
+                latest.accel_valid = 0;
+            ++bmi088_diag.gyro_frames;
+            publish_from_isr();
+            break;
+    }
+    transfer = IDLE;
+    service_pending();
+}
+
+void HAL_SPI_ErrorCallback(SPI_HandleTypeDef *hspi)
+{
+    if (hspi == &hspi2 && transfer != STOPPED)
+        fail_from_isr();
+}
+
+void BMI088_start_dma(void)
+{
+    static StaticQueue_t queue;
+    static uint8_t storage[sizeof(raw_sample_t)];
+    samples = xQueueCreateStatic(1, sizeof(raw_sample_t), storage, &queue);
+    memset(tx, 0x55, sizeof(tx));
+
+    taskENTER_CRITICAL();
+    transfer = IDLE;
+    /* An active-low DRDY may already be asserted after register setup. */
+    if (HAL_GPIO_ReadPin(ACC_INT_GPIO_Port, ACC_INT_Pin) == GPIO_PIN_RESET)
+        __HAL_GPIO_EXTI_GENERATE_SWIT(ACC_INT_Pin);
+    if (HAL_GPIO_ReadPin(GYRO_INT_GPIO_Port, GYRO_INT_Pin) == GPIO_PIN_RESET)
+        __HAL_GPIO_EXTI_GENERATE_SWIT(GYRO_INT_Pin);
+    taskEXIT_CRITICAL();
+}
+
+static void recover_stream(DMA_HandleTypeDef *stream)
+{
+    /* SPI_CloseTransfer can clear the request before HAL_SPI_Abort sees it. */
+    if (HAL_DMA_GetState(stream) == HAL_DMA_STATE_BUSY)
+        HAL_DMA_Abort(stream);
+    if (HAL_DMA_GetState(stream) == HAL_DMA_STATE_ERROR)
+        HAL_DMA_Init(stream);
+}
+
+static void recover_dma(void)
+{
+    /* HAL abort may block. Keep it in task context with new starts gated. */
+    transfer = STOPPED;
+    deselect();
+    HAL_StatusTypeDef status = HAL_SPI_Abort(&hspi2);
+    recover_stream(hspi2.hdmarx);
+    recover_stream(hspi2.hdmatx);
+
+    xQueueReset(samples);
+    /* A failed abort keeps DRDY gated until the next timeout retries recovery. */
+    if (status != HAL_OK || HAL_DMA_GetState(hspi2.hdmarx) != HAL_DMA_STATE_READY ||
+        HAL_DMA_GetState(hspi2.hdmatx) != HAL_DMA_STATE_READY)
+        return;
+
+    taskENTER_CRITICAL();
+    latest.accel_valid = 0;
+    pending_pins = 0;
+    transfer = IDLE;
+    taskEXIT_CRITICAL();
+}
+
+static void decode_axes(const uint8_t *bytes, float scale, float axes[3])
+{
+    for (unsigned i = 0; i < 3; ++i)
+    {
+        int16_t value = (int16_t)(bytes[2 * i] | ((uint16_t)bytes[2 * i + 1] << 8));
+        axes[i] = value * scale;
+    }
+}
+
+uint8_t BMI088_wait_sample(bmi088_real_data_t *sample)
+{
+    raw_sample_t frame;
+    if (xQueueReceive(samples, &frame, SAMPLE_TIMEOUT) != pdPASS)
+    {
+        ++bmi088_diag.timeouts;
+        recover_dma();
+        return 0;
+    }
+    if (transfer == STOPPED)
+    {
+        recover_dma();
+        return 0;
     }
 
-    *temperate = bmi088_raw_temp * BMI088_TEMP_FACTOR + BMI088_TEMP_OFFSET;
-    return gyro_ok && errors == bmi088_diag.spi_errors;
+    /* The 800 Hz accelerometer is held between its own DRDY edges. */
+    TickType_t now = xTaskGetTickCount();
+    if (!frame.accel_valid || frame.gyro_id != BMI088_GYRO_CHIP_ID_VALUE ||
+        now - frame.accel_tick > SAMPLE_TIMEOUT || now - frame.gyro_tick > SAMPLE_TIMEOUT)
+        return 0;
+
+    decode_axes(frame.accel, BMI088_ACCEL_SEN, sample->accel);
+    decode_axes(frame.gyro, BMI088_GYRO_SEN, sample->gyro);
+    int16_t temp = (int16_t)((frame.temp[0] << 3) | (frame.temp[1] >> 5));
+    if (temp > 1023)
+        temp -= 2048;
+    sample->temp = temp * BMI088_TEMP_FACTOR + BMI088_TEMP_OFFSET;
+    return 1;
 }
 
 static void BMI088_write_single_reg(uint8_t reg, uint8_t data)
@@ -274,17 +427,4 @@ static void BMI088_read_single_reg(uint8_t reg, uint8_t *return_data)
 {
     BMI088_read_write_byte(reg | 0x80);
     *return_data = BMI088_read_write_byte(0x55);
-}
-
-static void BMI088_read_muli_reg(uint8_t reg, uint8_t *buf, uint8_t len)
-{
-    BMI088_read_write_byte(reg | 0x80);
-
-    while (len != 0)
-    {
-
-        *buf = BMI088_read_write_byte(0x55);
-        buf++;
-        len--;
-    }
 }
