@@ -36,20 +36,8 @@
   <component name="ChangeListManager">
     <list default="true" id="0a29c237-9bcf-4a72-bee1-90ead9209112" name="更改" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Task/chassis_task.c" beforeDir="false" afterPath="$PROJECT_DIR$/Task/chassis_task.c" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/application/chassis_control/chassis_stair.c" beforeDir="false" afterPath="$PROJECT_DIR$/application/chassis_control/chassis_stair.c" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/application/chassis_control/chassis_stair.h" beforeDir="false" afterPath="$PROJECT_DIR$/application/chassis_control/chassis_stair.h" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/docs/chassis_stair.md" beforeDir="false" afterPath="$PROJECT_DIR$/docs/chassis_stair.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/docs/stair150_local.md" beforeDir="false" afterPath="$PROJECT_DIR$/docs/stair150_local.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/system_view/SEGGER_RTT_Conf.h" beforeDir="false" afterPath="$PROJECT_DIR$/system_view/SEGGER_RTT_Conf.h" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/stair_sim/dynamics.py" beforeDir="false" afterPath="$PROJECT_DIR$/tests/stair_sim/dynamics.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/stair_sim/host_stair.c" beforeDir="false" afterPath="$PROJECT_DIR$/tests/stair_sim/host_stair.c" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/stair_sim/mesh_sw.py" beforeDir="false" afterPath="$PROJECT_DIR$/tests/stair_sim/mesh_sw.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/stair_sim/simulate.py" beforeDir="false" afterPath="$PROJECT_DIR$/tests/stair_sim/simulate.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/user/rtt/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/user/rtt/README.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/user/rtt/chassis_rtt.c" beforeDir="false" afterPath="$PROJECT_DIR$/user/rtt/chassis_rtt.c" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/user/rtt/read_rtt.py" beforeDir="false" afterPath="$PROJECT_DIR$/user/rtt/read_rtt.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/user/rtt/stair_log.py" beforeDir="false" afterPath="$PROJECT_DIR$/user/rtt/stair_log.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />

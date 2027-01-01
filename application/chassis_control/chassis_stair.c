@@ -21,9 +21,9 @@
 #define SHORT_WHEEL_MARGIN_M 0.015f
 #define SWING_SHORT_M 0.270f
 #define SWING_TUCK_MS 130U
-#define STAIR_PUSH_NM 0.45f
+#define STAIR_PUSH_NM 0.90f
 #define CONTACT_PREDICT_S 0.040f
-#define CONTACT_WHEEL_MAX_NM 0.50f
+#define CONTACT_WHEEL_MAX_NM 1.10f
 #define HALF_PI_F   1.57079633f
 #define TWO_PI_F    6.28318531f
 #define APPROACH_H  0.390f
@@ -689,7 +689,8 @@ stair_output_t chassis_stair_prepare(chassis_move_t *m,const TwoBoardControlGimb
         goal_l=SWING_SHORT_M;
         duration=STAIR_SWING_MS;
         float u=ease(elapsed,duration);
-        g_stair.swing_tuck_allowed=inside && g_stair.motion_valid;
+        g_stair.swing_tuck_allowed=inside && g_stair.motion_valid &&
+            (elapsed>=120U || st.raw_forward>.18f);
         if (g_stair.swing_tuck_allowed && st.swing_tuck_ms<SWING_TUCK_MS) {
             st.swing_tuck_ms+=dt;
             if (st.swing_tuck_ms>SWING_TUCK_MS) st.swing_tuck_ms=SWING_TUCK_MS;
@@ -699,7 +700,7 @@ stair_output_t chassis_stair_prepare(chassis_move_t *m,const TwoBoardControlGimb
         g_stair.angle_ref=fmaxf(g_stair.angle_ref,
                                fminf(a+.30f,st.from_a+(goal_a-st.from_a)*u));
         g_stair.length_ref=st.from_l+(goal_l-st.from_l)*g_stair.swing_tuck;
-        float keep=1.f-ease(elapsed,70U);
+        float keep=1.f-ease(elapsed,180U);
         g_stair.push_nm=g_stair.contact_wheel_nm=STAIR_PUSH_NM*keep;
         g_stair.bias_nm[0]=st.swing_bias[0]*keep;
         g_stair.bias_nm[1]=st.swing_bias[1]*keep;
