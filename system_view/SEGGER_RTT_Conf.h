@@ -79,7 +79,7 @@ Revision: $Rev: 24316 $
 // Up-channel 1: SystemView
 //
 #ifndef   SEGGER_RTT_MAX_NUM_UP_BUFFERS
-  #define SEGGER_RTT_MAX_NUM_UP_BUFFERS             (4)     // 0 text, 1 SystemView, 2 IMU, 3 stair
+  #define SEGGER_RTT_MAX_NUM_UP_BUFFERS             (5)     // 0 text, 1 SystemView, 2 IMU, 3 stair, 4 manual
 #endif
 //
 // Most common case:

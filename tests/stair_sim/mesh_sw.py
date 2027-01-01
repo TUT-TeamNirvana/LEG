@@ -1,7 +1,8 @@
 import numpy as np, json
 from pathlib import Path
 P=Path(__file__).resolve().parent
-root=P/'mesh_local'
+import os
+root=Path(os.environ.get('STAIR_MESH_DIR',P/'mesh_local'))
 parts=json.loads((root/'parts.json').read_text(encoding='utf8'))
 def load(i):
     name,m,n,hidden,config=parts[i]

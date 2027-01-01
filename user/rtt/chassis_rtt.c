@@ -16,14 +16,74 @@
 extern bmi088_real_data_t bmi088_real_data;
 extern QEKF_INS_t QEKF_INS;
 
-/* Channel 3, little-endian ST02. Single writer in the chassis task, no
+/* Channel 3, little-endian ST09. Single writer in the chassis task, no
  * formatting, no waiting. Sequence includes records skipped by a full ring. */
 static uint8_t stair_buffer[32768] __attribute__((section(".rtt"), aligned(32)));
+/* Independent continuous manual observation. Single chassis-task writer. */
+static uint8_t manual_buffer[16384] __attribute__((section(".rtt"), aligned(32)));
 static int stair_ready;
+static int manual_ready;
 void chassis_stair_rtt_init(void)
 {
     stair_ready=SEGGER_RTT_ConfigUpBuffer(3,"STAIR",stair_buffer,sizeof(stair_buffer),
                                             SEGGER_RTT_MODE_NO_BLOCK_SKIP)>=0;
+    manual_ready=SEGGER_RTT_ConfigUpBuffer(4,"MANUAL",manual_buffer,sizeof(manual_buffer),
+                                             SEGGER_RTT_MODE_NO_BLOCK_SKIP)>=0;
+}
+
+/* Samples continue in every chassis mode, including zero-force and stair
+ * fault, once the chassis task has completed its motor startup wait. */
+void chassis_manual_rtt_sample(const chassis_move_t *m)
+{
+    static struct {
+        char id[4];
+        uint32_t seq,ms,drops,state_tick;
+        uint8_t mode,state,source,owner,model_mask,online_mask,imu_finite,period_ms;
+        uint8_t output_gate,stair_stage,stair_fault,reserved;
+        float q[4],dq[4],torque[4],command[4];
+        float length[2],local_angle[2],length_rate[2];
+        float pitch,roll,wy,wheel[2],ax,az;
+    } r={.id={'M','N','0','1'}};
+    _Static_assert(sizeof(r)==148,"MN01 decoder layout");
+    static uint32_t last;
+    uint32_t now=HAL_GetTick();
+    if (!manual_ready || now-last<10U) return;
+    last=now;
+    chassis_state_snapshot_t s;
+    chassis_output_snapshot_t o;
+    if (!chassis_control_get_state(&s) || !chassis_control_get_output(&o)) return;
+    ++r.seq;
+    r.ms=now;
+    r.state_tick=s.tick;
+    r.mode=(uint8_t)s.mode;r.state=(uint8_t)s.state;
+    r.source=(uint8_t)o.source;r.owner=(uint8_t)o.owner;
+    r.output_gate=(uint8_t)g_chassis_output_status;
+    r.stair_stage=(uint8_t)g_stair.stage;r.stair_fault=(uint8_t)g_stair.fault;
+    r.model_mask=(s.left_model_valid?1U:0U)|(s.right_model_valid?2U:0U);
+    r.online_mask=0;
+    const joint_motor_t *joints[4]={&m->Joint_Left_Ahead,&m->Joint_Left_Back,
+                                    &m->Joint_Right_Ahead,&m->Joint_Right_Back};
+    const uint8_t toes[4]={CHASSIS_MOTOR5_TOE,CHASSIS_MOTOR6_TOE,
+                           CHASSIS_MOTOR4_TOE,CHASSIS_MOTOR3_TOE};
+    for (unsigned i=0;i<4;i++) {
+        r.q[i]=s.q[i];r.dq[i]=s.dq[i];
+        r.torque[i]=joints[i]->chassis_motor_measure->Torque;
+        if (!toe_is_error(toes[i]) && joints[i]->chassis_motor_measure->Status==1U)
+            r.online_mask|=(uint8_t)(1U<<i);
+    }
+    /* Store commands in the same LA, LB, RA, RB order as feedback. */
+    r.command[0]=o.joint[2];r.command[1]=o.joint[3];
+    r.command[2]=o.joint[1];r.command[3]=o.joint[0];
+    r.length[0]=(float)m->Left_Leg.leg_L;r.length[1]=(float)m->Right_Leg.leg_L;
+    r.local_angle[0]=(float)m->Left_Leg.leg_phi0;r.local_angle[1]=(float)m->Right_Leg.leg_phi0;
+    r.length_rate[0]=(float)m->Left_Leg.leg_d_L;r.length_rate[1]=(float)m->Right_Leg.leg_d_L;
+    r.pitch=-s.imu.angle_pitch;r.roll=s.imu.angle_roll;r.wy=s.imu.wy;
+    r.wheel[0]=-s.dq[4]*0.0635f;r.wheel[1]=s.dq[5]*0.0635f;
+    r.ax=s.imu.ax;r.az=s.imu.az;
+    r.imu_finite=isfinite(r.pitch) && isfinite(r.roll) && isfinite(r.wy) &&
+                 isfinite(r.ax) && isfinite(r.az);
+    r.period_ms=10U;
+    if (SEGGER_RTT_Write(4,&r,sizeof(r))!=sizeof(r)) ++r.drops;
 }
 void chassis_stair_rtt_sample(const chassis_move_t *m)
 {
@@ -37,25 +97,62 @@ void chassis_stair_rtt_sample(const chassis_move_t *m)
         float q[4],dq[6],joint[4],torque[4];
         float filtered_speed,approach_cmd,wheel_mps[2],wheel_nm[2];
         uint16_t stall_ms,impact_ms;
-        uint8_t hit_kind,stall_mask,stall_candidate,reserved;
-    } r={.id={'S','T','0','2'}};
-    _Static_assert(sizeof(r)==228,"ST02 decoder layout");
+        uint8_t hit_kind,stall_mask,stall_candidate,fast_stall_ms;
+        float com_margin;
+        int16_t contact_mNm;
+        uint8_t retract_allowed,reserved;
+        int16_t pitch_ref_mrad,rate_ref_mrad_s,pred_mrad,used_mrad;
+        int16_t retain_permille[2],bias_mNm[2];
+        uint8_t capture_phase,limit_mask,period_ms,free_kib;
+        int16_t stance_cNm[2],down_cNm[2],transfer_mm,ba_mm,hip_mm;
+        int16_t world_mrad,relative_mrad,push_mNm,lead_mrad;
+        uint8_t gate_mask,transferred;
+        int16_t leg_rate_mm_s[2],leg_pred_mm[2],brake_permille[2];
+        int16_t support_req_cNm[2],support_out_cNm[2],swing_out_cNm[2];
+        uint8_t hold_ref,reserved2[3];
+        int16_t raw_forward_mm,disagreement_mm_s,motion_mm_s,geometry_mm;
+        uint8_t motion_valid,geometry_state,reserved3[2];
+        int16_t uncertainty_mm,skew_mm_s,progress_permille,drive_permille;
+        uint8_t motion_reason,capture_reason,reserved4[2];
+        int16_t swing_permille,tuck_permille,stable_ms,entry_vx_mm_s;
+        uint8_t entry_flags,transfer_checks,swing_checks,swing_tuck_allowed;
+    } r={.id={'S','T','0','9'}};
+    _Static_assert(sizeof(r)==344,"ST09 decoder layout");
     static uint32_t last,tail;
-    static uint8_t recording;
+    static uint8_t recording,retry_event;
     uint32_t now=HAL_GetTick();
     if (!stair_ready) return;
     if (g_stair.local_test && g_stair.stage!=STAIR_DONE && g_stair.stage!=STAIR_FAULT) {
         recording=1;tail=now;
     }
     if (!recording) return;
-    if (now-tail>500U) {recording=0;return;}
-    if (now-last<2U && r.stage==g_stair.stage && r.fault==g_stair.fault &&
-        r.stall_candidate==g_stair.stall_candidate &&
-        ((r.flags>>3)&1U)==g_stair.detecting) return;
-    last=now;
+    if (now-tail>1500U) {recording=retry_event=0;return;}
+    unsigned space=SEGGER_RTT_GetAvailWriteSpace(3);
+    int critical=retry_event || r.stage!=g_stair.stage || r.fault!=g_stair.fault ||
+                 r.limit_mask!=g_stair.limit_mask || r.transferred!=g_stair.transferred;
+    int event=critical || r.stall_candidate!=g_stair.stall_candidate ||
+              r.retract_allowed!=g_stair.retract_allowed || ((r.flags>>3)&1U)!=g_stair.detecting ||
+              r.capture_phase!=g_stair.capture_phase || ((r.flags>>1)&1U)!=g_stair.armed ||
+              ((r.flags>>2)&1U)!=g_stair.moving ||
+              r.motion_reason!=g_stair.motion_reason || r.capture_reason!=g_stair.capture_reason ||
+              r.geometry_state!=g_stair.geometry_state ||
+              r.swing_tuck_allowed!=g_stair.swing_tuck_allowed;
+    /* Drain the queue during approach. Favour contact and stage edges when
+     * the probe falls behind. Leave eight slots for transitions and trips. */
+    unsigned period=(g_stair.stage>=STAIR_CONTACT && g_stair.stage<=STAIR_LAND) ? 2U :
+                    g_stair.stage==STAIR_APPROACH && !g_stair.moving ? 10U :
+                    now-tail>250U ? 8U : 4U;
+    if (space<12288U && period<4U) period=4U;
+    if (space<8192U && period<8U) period=8U;
+    if (!event && now-last<period) return;
+    if (!critical && space<9U*sizeof(r)) {
+        if (now-last>=period) { ++r.seq; ++r.drops; last=now; }
+        return;
+    }
     chassis_state_snapshot_t s;
     chassis_output_snapshot_t o;
     if (!chassis_control_get_state(&s) || !chassis_control_get_output(&o)) return;
+    last=now;
     ++r.seq;r.ms=now;r.elapsed=g_stair.elapsed_ms;
     r.stage=g_stair.stage;r.fault=g_stair.fault;
     r.flags=g_stair.drive_enabled | (g_stair.armed<<1) | (g_stair.moving<<2) |
@@ -82,16 +179,76 @@ void chassis_stair_rtt_sample(const chassis_move_t *m)
     r.torque[3]=m->Joint_Left_Back.chassis_motor_measure->Torque;
     r.filtered_speed=g_stair.filtered_speed;
     r.approach_cmd=g_stair.approach_cmd;
-    for (unsigned i=0;i<2;i++) {
-        r.wheel_mps[i]=g_stair.wheel_mps[i];
-        r.wheel_nm[i]=g_stair.wheel_nm[i];
-    }
+    /* The trigger snapshot freezes at contact. Continue measuring wheel
+     * motion and CAN torque through contact, the fault and rebound. */
+    r.wheel_mps[0]=-s.dq[4]*0.0635f;
+    r.wheel_mps[1]= s.dq[5]*0.0635f;
+    r.wheel_nm[0]=-m->Wheel_Left.chassis_motor_measure->Torque;
+    r.wheel_nm[1]= m->Wheel_Right.chassis_motor_measure->Torque;
     r.stall_ms=g_stair.stall_ms;
     r.impact_ms=g_stair.impact_ms;
     r.hit_kind=g_stair.hit_kind;
     r.stall_mask=g_stair.stall_mask;
     r.stall_candidate=g_stair.stall_candidate;
-    if (SEGGER_RTT_Write(3,&r,sizeof(r))!=sizeof(r)) ++r.drops;
+    r.fast_stall_ms=g_stair.fast_stall_ms;
+    r.com_margin=g_stair.com_margin_m;
+    r.contact_mNm=(int16_t)lroundf(g_stair.contact_wheel_nm*1000.f);
+    r.retract_allowed=g_stair.retract_allowed;
+    r.pitch_ref_mrad=(int16_t)lroundf(1000.f*g_stair.pitch_ref);
+    r.rate_ref_mrad_s=(int16_t)lroundf(1000.f*g_stair.pitch_rate_ref);
+    r.pred_mrad=(int16_t)lroundf(1000.f*g_stair.pitch_pred);
+    r.used_mrad=(int16_t)lroundf(1000.f*g_stair.pitch_used);
+    for (unsigned i=0;i<2;i++) {
+        r.retain_permille[i]=(int16_t)lroundf(1000.f*g_stair.retain[i]);
+        r.bias_mNm[i]=(int16_t)lroundf(1000.f*g_stair.bias_nm[i]);
+        r.stance_cNm[i]=(int16_t)lroundf(100.f*g_stair.stance_nm[i]);
+        r.down_cNm[i]=(int16_t)lroundf(100.f*g_stair.down_nm[i]);
+        r.leg_rate_mm_s[i]=(int16_t)lroundf(fmaxf(-32767.f,fminf(32767.f,1000.f*g_stair.leg_rate[i])));
+        r.leg_pred_mm[i]=(int16_t)lroundf(fmaxf(-32767.f,fminf(32767.f,1000.f*g_stair.leg_pred[i])));
+        r.brake_permille[i]=(int16_t)lroundf(1000.f*g_stair.brake[i]);
+        r.support_req_cNm[i]=(int16_t)lroundf(100.f*g_stair.support_req[i]);
+        r.support_out_cNm[i]=(int16_t)lroundf(100.f*g_stair.support_out[i]);
+        r.swing_out_cNm[i]=(int16_t)lroundf(100.f*g_stair.swing_out[i]);
+    }
+    r.capture_phase=g_stair.capture_phase;
+    r.limit_mask=g_stair.limit_mask;
+    r.period_ms=(uint8_t)period;
+    r.free_kib=(uint8_t)(space/1024U);
+    r.transfer_mm=(int16_t)lroundf(1000.f*g_stair.transfer_margin);
+    r.ba_mm=(int16_t)lroundf(1000.f*g_stair.ba_gap);
+    r.hip_mm=(int16_t)lroundf(1000.f*g_stair.hip_x);
+    r.world_mrad=(int16_t)lroundf(1000.f*g_stair.world_error);
+    r.relative_mrad=(int16_t)lroundf(1000.f*g_stair.relative_error);
+    r.push_mNm=(int16_t)lroundf(1000.f*g_stair.push_nm);
+    r.lead_mrad=(int16_t)lroundf(1000.f*g_stair.leg_lead);
+    r.gate_mask=g_stair.gate_mask;
+    r.transferred=g_stair.transferred;
+    r.hold_ref=g_stair.hold_ref;
+    r.raw_forward_mm=(int16_t)lroundf(fmaxf(-32767.f,fminf(32767.f,1000.f*g_stair.raw_forward)));
+    r.disagreement_mm_s=(int16_t)lroundf(fmaxf(0.f,fminf(32767.f,1000.f*g_stair.speed_disagreement)));
+    r.motion_mm_s=(int16_t)lroundf(fmaxf(-32767.f,fminf(32767.f,1000.f*g_stair.motion_speed)));
+    r.geometry_mm=(int16_t)lroundf(fmaxf(-32767.f,fminf(32767.f,1000.f*g_stair.geometry_residual)));
+    r.motion_valid=g_stair.motion_valid;
+    r.geometry_state=g_stair.geometry_state;
+    r.uncertainty_mm=(int16_t)lroundf(1000.f*g_stair.position_uncertainty);
+    r.skew_mm_s=(int16_t)lroundf(fmaxf(0.f,fminf(32767.f,1000.f*g_stair.wheel_skew)));
+    r.progress_permille=(int16_t)lroundf(1000.f*g_stair.reference_progress);
+    r.drive_permille=(int16_t)lroundf(1000.f*g_stair.capture_drive);
+    r.motion_reason=g_stair.motion_reason;
+    r.capture_reason=g_stair.capture_reason;
+    r.swing_permille=(int16_t)lroundf(1000.f*g_stair.swing_path);
+    r.tuck_permille=(int16_t)lroundf(1000.f*g_stair.swing_tuck);
+    r.stable_ms=(int16_t)(g_stair.stable_ms>32767U ? 32767U : g_stair.stable_ms);
+    r.entry_vx_mm_s=(int16_t)lroundf(fmaxf(-32767.f,fminf(32767.f,1000.f*g_stair.entry_vx)));
+    r.entry_flags=g_stair.entry_flags;
+    r.transfer_checks=g_stair.transfer_checks;
+    r.swing_checks=g_stair.swing_checks;
+    r.swing_tuck_allowed=g_stair.swing_tuck_allowed;
+    retry_event=0;
+    if (SEGGER_RTT_Write(3,&r,sizeof(r))!=sizeof(r)) {
+        ++r.drops;
+        retry_event=critical;
+    }
 }
 
 /* Channel 2, non-blocking. Channel 0 is for chassis text and 1 for SystemView.
@@ -287,10 +444,10 @@ void chassis_rtt_poll(void)
         fresh ? lroundf(s.wz_command * 1000) : 0L, fresh ? lroundf(-s.imu.wz * 1000) : 0L);
     if (n > 0 && n < (int)sizeof(line)) SEGGER_RTT_Write(0, line, (unsigned)n);
     if (g_stair.local_test) {
-        n=snprintf(line,sizeof(line),"STAIR150 t=%lu drive=%u stage=%u fault=%u ready=%u moving=%u hit=%u kind=%u mask=%02x stall_ms=%u\n",
+        n=snprintf(line,sizeof(line),"STAIR150 t=%lu drive=%u stage=%u fault=%u ready=%u moving=%u hit=%u kind=%u mask=%02x stall_ms=%u fast_ms=%u step_cm=%u\n",
             (unsigned long)rc.ms,g_stair.drive_enabled,g_stair.stage,g_stair.fault,
             g_stair.armed,g_stair.moving,g_stair.contact,g_stair.hit_kind,
-            g_stair.stall_mask,g_stair.stall_ms);
+            g_stair.stall_mask,g_stair.stall_ms,g_stair.fast_stall_ms,g_stair.step_cm);
         if (n>0 && n<(int)sizeof(line)) SEGGER_RTT_Write(0,line,(unsigned)n);
     }
     if (rl_running) {

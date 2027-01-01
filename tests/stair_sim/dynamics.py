@@ -9,7 +9,7 @@ def build_host():
     lr='\n'.join(line for ext in ('h','c') for line in (c/('chassis_stair.'+ext)).read_text(encoding='utf-8-sig').splitlines() if not line.startswith('#include'))
     source=(P/'host_stair.c').read_text().replace('/* INSERT_LR */',lr)
     dll=Path(s.tmp.name)/'lr.dll'
-    subprocess.run(['gcc','-shared','-O2','-I',str(s.A),'-x','c','-',*[str(s.A/(i+'.c')) for i in ('rm26_leg_model','rm26_leg_parameters','ClimbKNN')],'-o',str(dll)],input=source.encode(),check=True)
+    subprocess.run(['gcc','-shared','-O2','-I',str(s.A),'-I',str(c),'-x','c','-',*[str(s.A/(i+'.c')) for i in ('rm26_leg_model','rm26_leg_parameters','ClimbKNN')],'-o',str(dll)],input=source.encode(),check=True)
     lib=ct.CDLL(str(dll))
     ptr=np.ctypeslib.ndpointer(np.float64,flags='C_CONTIGUOUS')
     lib.begin.argtypes=[ct.c_int,ct.c_double,ptr]
@@ -27,7 +27,7 @@ def vec(v):
     return f'{v[0]} 0 {v[1]}'
 
 def prepare():
-    with (P.parents[2]/'仿真参数/各部分质心惯量张量_总装坐标.csv').open(encoding='utf-8-sig') as f:
+    with (s.mass_dir/'各部分质心惯量张量_总装坐标.csv').open(encoding='utf-8-sig') as f:
         rows=list(csv.DictReader(f))
     leaf={r['对象']:moment(r) for r in rows if r['类型']=='零件实例'}
     totals={'body':moment(rows[0])}
@@ -106,7 +106,7 @@ def model(h,sub=4,mu=.8,arm=.002,plate=.3,gas_n=0):
     <geom name="step" type="box" pos="1 0 {h/2000}" size="1 1 {h/2000}" contype="1" conaffinity="2" priority="0"/>
     {xml}</body></worldbody><equality>{''.join(eq)}</equality><tendon>{''.join(tendons)}</tendon><actuator>{''.join(motors)}</actuator></mujoco>""")
 
-host=build_host()
+host=None if s.python_only else build_host()
 totals,clouds,raw,pre,nodes,sites=prepare()
 print(raw,pre,[(k,round(v[0],4)) for k,v in totals.items()])
 
@@ -122,7 +122,7 @@ def run(m,h,v,sub=4,gas_n=0,init=1,probe=False,**kw):
     tau=pre*init
     host.begin(h,v,tau)
     last=d.qvel[:2].copy()
-    out=np.zeros(11)
+    out=np.zeros(12)
     trace=[]
     start=None
     for ms in range(2501):
@@ -155,9 +155,11 @@ def run(m,h,v,sub=4,gas_n=0,init=1,probe=False,**kw):
             out[4:9]=[4+(dt>=360)+(dt>=620),0,np.nan,a,length*.001]
         tau=out[:4].copy()
         d.qfrc_applied[idx]=tau*sign
+        for k in (0,1):
+            d.qfrc_applied[m.joint('wheel'+str(k)).dofadr[0]]=out[11]
         w=d.xpos[wheels][:,[0,2]]
         if start is not None and ms>start:
-            out[9:]=[atan2(x-w[0,0],z-w[0,1]),np.linalg.norm(w[0]-[x,z])]
+            out[9:11]=[atan2(x-w[0,0],z-w[0,1]),np.linalg.norm(w[0]-[x,z])]
         err=np.linalg.norm(w[0]-[x,z]+out[10]*np.array([sin(out[9]),cos(out[9])]))
         touch=top=other=0
         support_n=0.

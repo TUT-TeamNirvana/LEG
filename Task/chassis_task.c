@@ -140,6 +140,7 @@ void chassis_task(void *pvParameters)
         chassis_control_run(chassis_control_loop);
         chassis_control_publish(&chassis_move);
         chassis_stair_rtt_sample(&chassis_move);
+        chassis_manual_rtt_sample(&chassis_move);
 	//当有一个关节电机不正常则重新初始化
 	if(chassis_move.Joint_Left_Ahead.chassis_motor_measure->Status!=1||
 		 chassis_move.Joint_Left_Back.chassis_motor_measure->Status!=1||

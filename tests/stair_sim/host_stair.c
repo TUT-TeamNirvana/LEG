@@ -3,6 +3,7 @@
 #include <string.h>
 #include "rm26_leg_parameters.h"
 #include "ClimbKNN.h"
+#include "wheel_drive.h"
 #define CHASSIS_STAIR_DRIVE_ENABLE 1
 enum {CHASSIS_INPUT_OFF,CHASSIS_INPUT_CAN,CHASSIS_INPUT_LOCAL,CHASSIS_ZERO_FORCE,CHASSIS_RL_CONTROL,
       CLIMB_THE_STAIRS,ZERO_FORCE,STANDING,FALL_DOWN,LEGS_TURN,LEGS_SHORT,
@@ -12,7 +13,7 @@ enum {CHASSIS_INPUT_OFF,CHASSIS_INPUT_CAN,CHASSIS_INPUT_LOCAL,CHASSIS_ZERO_FORCE
 #define CHASSIS_OUTPUT_MAX_AGE_TICKS 10
 typedef struct {float angle_pitch,angle_roll,wy,wz,ax,az;} INS_data_t;
 typedef struct {float Position,Speed,Torque,speed_rads;int Status;} Joint_Motor_t;
-typedef struct {Joint_Motor_t *chassis_motor_measure;float set_Tp;} joint_motor_t;
+typedef struct {Joint_Motor_t *chassis_motor_measure;float set_Tp,Tp;int16_t set_current;} joint_motor_t;
 typedef struct {double leg_L,leg_phi0,leg_d_L,hip_q1,hip_q2;float leg_L_set,leg_phi0_set,hip_q1_set,hip_q2_set;
     int inverse_status,inverse_valid,model_valid;rm26_leg_model_t model;} Leg_state_t;
 typedef struct {double kf_dx,wheel_dx,wheel_dx_Gap;} state_t;
@@ -50,8 +51,34 @@ __declspec(dllexport) void begin(int h,double speed,double *pre){
         rm26_leg_model_init(&leg->model,&p->linkage,p->input,p->input+1);
     }
     start_attempt(cmd.legL_mode,0);st.speed=speed;
+    st.contact_pitch=0.f;
+    st.contact_length=LONG_M;
+    g_stair.lean_angle=acosf((h*.001f+drop(0.f)-RADIUS_M)/LONG_M);
+    g_stair.retain[0]=g_stair.retain[1]=1.f;
+    for(int i=0;i<2;i++) st.preload[i]=0.5f*(pre[2*i]-pre[2*i+1]);
     for(int i=0;i<4;i++) st.tau[i]=clip(pre[i],MAX_TAU_NM);
     g_stair.length_ref=LONG_M;g_stair.angle_ref=0;enter(STAIR_CONTACT,0);
+}
+/* Optional measured contact initial pose for offline tests. */
+__declspec(dllexport) void seed_contact(double p,double a,double length){
+    st.contact_pitch=g_stair.pitch_used=p;
+    st.contact_angle=a;
+    st.contact_length=length;
+    st.wheel_cx=0.f;
+    st.hip0_x=length*sinf(a);
+    st.prev_angle=a;
+    st.prev_hip_rel=st.hip0_x;
+    st.wheel_c_speed=0.f;
+    st.hip_speed=0.f;
+    st.wheel_anchored=0U;
+    st.wheel_liftoff=0U;
+    st.liftoff_ms=0U;
+    st.hold_blend=0.f;
+    st.edge_offset=clip(length*sinf(a),.020f);
+    g_stair.lean_angle=acosf((g_stair.step_cm*.01f+drop(0.f)-RADIUS_M)/length);
+    g_stair.angle_ref=a;
+    g_stair.length_ref=length;
+    enter(STAIR_CONTACT,0);
 }
 __declspec(dllexport) void tick(int ms,double *x,double *out){
     for(int j=0;j<4;j++) motors[j]=(Joint_Motor_t){x[j],x[4+j],x[8+j],0,1};
@@ -72,4 +99,5 @@ __declspec(dllexport) void tick(int ms,double *x,double *out){
     out[4]=g_stair.stage;out[5]=g_stair.fault;out[6]=g_stair.forward_m;
     out[7]=g_stair.angle_ref;out[8]=g_stair.length_ref;out[9]=g_stair.left_angle;
     out[10]=car.Left_Leg.leg_L;
+    out[11]=g_stair.contact_wheel_nm;
 }

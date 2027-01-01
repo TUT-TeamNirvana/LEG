@@ -1,5 +1,6 @@
 """Offline sagittal sweep. Run with Python on Windows, gcc on PATH."""
 import ctypes as ct
+import os
 import csv, subprocess, tempfile
 from pathlib import Path
 import numpy as np
@@ -9,18 +10,23 @@ import matplotlib.pyplot as plt
 
 P=Path(__file__).resolve().parent
 A=P.parents[1]/'algorithm'
-tmp=tempfile.TemporaryDirectory()
-dll=Path(tmp.name)/'model.dll'
-subprocess.run(['gcc','-shared','-O2','-Wall','-I',str(A),str(P/'bridge.c'),
-                str(A/'rm26_leg_model.c'),str(A/'rm26_leg_parameters.c'),'-o',str(dll)],check=True)
-lib=ct.CDLL(str(dll))
-lib.sample.argtypes=[ct.c_int,ct.c_double,ct.c_double,ct.POINTER(ct.c_double)]
+python_only=os.environ.get('STAIR_PY_ONLY')=='1'
+if python_only:
+    import planar_ik as lib
+else:
+    tmp=tempfile.TemporaryDirectory()
+    dll=Path(tmp.name)/'model.dll'
+    subprocess.run(['gcc','-shared','-O2','-Wall','-I',str(A),str(P/'bridge.c'),
+                    str(A/'rm26_leg_model.c'),str(A/'rm26_leg_parameters.c'),'-o',str(dll)],check=True)
+    lib=ct.CDLL(str(dll))
+    lib.sample.argtypes=[ct.c_int,ct.c_double,ct.c_double,ct.POINTER(ct.c_double)]
 from _ctypes import FreeLibrary
 sin,cos=np.sin,np.cos
 R=65.
 # O E K B A C D W
 links=np.array([[0,2],[0,3],[3,4],[4,1],[1,5],[5,6],[6,2],[2,7]])
-with (P.parents[2]/'仿真参数'/'总装各部分质量与主惯量.csv').open(encoding='utf-8-sig') as f:
+mass_dir=Path(os.environ.get('STAIR_MASS_DIR',P.parents[2]/'仿真参数'))
+with (mass_dir/'总装各部分质量与主惯量.csv').open(encoding='utf-8-sig') as f:
     parts=list(csv.DictReader(f))
 hip_y=float(next(r for r in parts if '22t链轮.1短连杆-1' in r['对象路径'] and r['层级']=='2')['质心Y mm'])
 body=np.array([[float(r['质心Z mm']),float(r['质心Y mm'])-hip_y] for r in parts
