@@ -81,7 +81,7 @@
 #define RL_WHEEL_STATIC_DEADBAND_RADS   0.15f
 #endif
 #ifndef RL_ZERO_SPEED_TRIM_ENABLE
-#define RL_ZERO_SPEED_TRIM_ENABLE       0
+#define RL_ZERO_SPEED_TRIM_ENABLE       1
 #endif
 #define RL_RAMP_MS                 500U
 #define RL_SPIN_REVERSE_RAD_S      1.0f

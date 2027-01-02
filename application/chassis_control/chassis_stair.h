@@ -8,7 +8,7 @@
 #define CHASSIS_STAIR_DRIVE_ENABLE 0
 #endif
 /* DR16 uses selector 3 (200 mm) for observation and action trials. */
-#define STAIR_LOCAL_VMAX_MPS 0.55f
+#define STAIR_LOCAL_VMAX_MPS 0.80f
 #define STAIR_LOCAL_HOLD_MS 600U
 #define STAIR_LOCAL_RUN_MS 2000U
 #define STAIR_KNN_CONF_MAX 0.90f

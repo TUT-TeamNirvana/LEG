@@ -20,6 +20,13 @@ CSV 中 `q_la/q_lb/q_ra/q_rb` 和 `dq_*` 为左前、左后、右前、右后关
 
 ## BMI088 静止测试
 
+车架支撑调平后可用 `--level` 做 A 组。它同时采集通道 2 的 IMU2 和通道 0 的底盘状态。CSV 中 `gravity_x/y/z` 是归一化四元数计算的车体系单位重力方向，`nose_up_deg` 为抬头正的等效俯仰角，`gyro_norm_rad_s` 为去偏后三轴角速度模长。原始 `gx/gy/gz` 列仍是陀螺仪读数。示例使用新文件名，采集后在同名 `.csv.lr.log` 中检查 `src=OFF`、`mode=ZERO` 和实际下发指令，结合末 20 秒的收敛标志和波动统计记录水平基线。
+
+```powershell
+$levelFile = 'build/level-A-' + (Get-Date -Format yyyyMMdd-HHmmss) + '.csv'
+python -B user/rtt/read_rtt.py build/cmake/Debug/Balanced-infantry.elf --verify --frequency 4000000 --level $levelFile --timeout 30
+```
+
 通道 2 使用独立的 8192 字节 DTCM 环形缓冲区，发送 124 字节的 IMU2 二进制帧。测试任务每隔至少 20 ms 复制一次读数，通常每秒约 48 条。解算更新率由板上 `updates` 增量和时间戳计算。通道 0 启动时额外报告初始化次数、加速度计和陀螺仪 ID、错误码及 HAL SPI 传输错误计数。正常的两个 ID 依次是 `1e,0f`。
 
 使用对应 ELF 和 pyOCD 采集数据。保持板子静止，待温控和姿态稳定后再选取分析窗口。分析脚本依赖 NumPy，默认取最后 60 秒。

@@ -264,7 +264,10 @@ static void shadow_task(void *arg)
         int allow_trim = s.local_drive && s.mode == CHASSIS_RL_CONTROL &&
             chassis_rl_controller_phase() == RL_PHASE_ACTIVE &&
             g_rl_jump.stage == RL_JUMP_STAGE_IDLE && !jump_finished &&
-            s.wz_command == 0.f && (uint32_t)(now - s.tick) <= CHASSIS_OUTPUT_MAX_AGE_TICKS &&
+            /* Only correct drift with both commands centered. This also
+             * leaves deliberate low-speed starts on the normal policy path. */
+            s.vx_command == 0.f && s.wz_command == 0.f &&
+            (uint32_t)(now - s.tick) <= CHASSIS_OUTPUT_MAX_AGE_TICKS &&
             s.gravity[2] < -0.975f && fabsf(s.imu.wx) < 1.0f &&
             fabsf(s.imu.wy) < 1.0f && fabsf(s.imu.wz) < 0.50f;
         float trim = chassis_zero_speed_step(&hold, s.tick, allow_trim,

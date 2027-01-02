@@ -3,6 +3,7 @@
 
 #define TRIM_MAX 0.120f        /* m/s */
 #define TRIM_RATE 0.25f        /* m/s per second */
+#define TRIM_DEADBAND 0.010f   /* m/s */
 #define TRIM_KP 0.30f
 #define TRIM_KI 0.85f
 #define START_BOOST 0.045f     /* m/s */
@@ -104,7 +105,7 @@ float chassis_zero_speed_step(zero_speed_t *s, uint32_t tick, int enabled,
     /* Keep learned bias at rest. Ignore encoder noise and cap both the
      * integrator and command so the policy remains responsible for balance. */
     float error = -s->filtered;
-    if (fabsf(error) < 0.004f) error = 0.0f;
+    if (fabsf(error) < TRIM_DEADBAND) error = 0.0f;
     /* Conditional integration against both the amplitude and slew limits.
      * Use only remaining PI headroom, but always allow bias to unwind. */
     float p = TRIM_KP * error;
