@@ -13,7 +13,7 @@
 #define WHEEL_ENTER_COS 0.65f
 #define WHEEL_EXIT_COS  0.60f
 #define ASSIST_CAUGHT_COS 0.8660254f
-#define WHEEL_FADE_MS 25.f
+#define WHEEL_FADE_MS 60.f
 #define ROLLBACK_KD 0.55f
 #define ROLLBACK_MAX_NM 0.75f
 #define PITCH_LOOKAHEAD_S 0.060f
@@ -51,8 +51,8 @@ typedef struct {
 static const righting_pd_t gains[] = {
     [RIGHTING_STAGE_SIDE]      = {65.f, 2.5f, 20.f, 3.5f},
     [RIGHTING_STAGE_FLIP]      = {58.f, 2.8f, 18.f, 3.2f},
-    [RIGHTING_STAGE_TUCK]      = {52.f, 2.8f, 18.f, 3.2f},
-    [RIGHTING_STAGE_STABILIZE] = {50.f, 3.0f, 18.f, 3.0f},
+    [RIGHTING_STAGE_TUCK]      = {52.f, 2.8f, 18.f, 1.8f},
+    [RIGHTING_STAGE_STABILIZE] = {50.f, 3.0f, 18.f, 1.5f},
     [RIGHTING_STAGE_SUPPORT]   = {52.f, 2.8f, 18.f, 0.0f},
 };
 
@@ -188,7 +188,7 @@ static void plan_swing(const righting_state_t *s, const float down[3],
         }
         break;
     case RIGHTING_STAGE_TUCK:
-        *center -= 1.18f * limit(pitch, 1.30f);
+        *center -= 0.90f * limit(pitch, 0.85f);
         break;
     case RIGHTING_STAGE_STABILIZE:
         *center -= 1.18f * limit(pitch, 0.45f);
@@ -366,7 +366,7 @@ righting_result_t chassis_righting_step(righting_state_t *s, uint32_t now,
         if (s->wheel_engaged) {
             if (stage == RIGHTING_STAGE_SUPPORT) {
                 target_mix = 1.f;
-            } else if (stage == RIGHTING_STAGE_TUCK && max_leg_err > 0.85f) {
+            } else if (stage == RIGHTING_STAGE_TUCK && max_leg_err > 0.50f) {
                 target_mix = 0.f;
             } else {
                 target_mix = (elapsed >= 25U || max_leg_err <= 0.35f) ? 1.f : 0.f;

@@ -35,16 +35,8 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="0a29c237-9bcf-4a72-bee1-90ead9209112" name="更改" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/application/chassis_control/chassis_rl_controller.h" beforeDir="false" afterPath="$PROJECT_DIR$/application/chassis_control/chassis_rl_controller.h" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/application/chassis_control/chassis_rl_shadow.c" beforeDir="false" afterPath="$PROJECT_DIR$/application/chassis_control/chassis_rl_shadow.c" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/application/chassis_control/chassis_stair.c" beforeDir="false" afterPath="$PROJECT_DIR$/application/chassis_control/chassis_stair.c" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/application/chassis_control/chassis_stair.h" beforeDir="false" afterPath="$PROJECT_DIR$/application/chassis_control/chassis_stair.h" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/application/chassis_control/chassis_zero_speed.c" beforeDir="false" afterPath="$PROJECT_DIR$/application/chassis_control/chassis_zero_speed.c" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/docs/chassis_stair.md" beforeDir="false" afterPath="$PROJECT_DIR$/docs/chassis_stair.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/docs/stair150_local.md" beforeDir="false" afterPath="$PROJECT_DIR$/docs/stair150_local.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/user/rtt/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/user/rtt/README.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/user/rtt/read_rtt.py" beforeDir="false" afterPath="$PROJECT_DIR$/user/rtt/read_rtt.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/application/chassis_control/chassis_righting.c" beforeDir="false" afterPath="$PROJECT_DIR$/application/chassis_control/chassis_righting.c" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/righting_test.exe" beforeDir="false" afterPath="$PROJECT_DIR$/build/righting_test.exe" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
